@@ -20,16 +20,17 @@ def ejer3():
     tabla = {'bajo':17,'medio':59}
     ruta = Path('Datasets_modi') / "lagos_arg.csv"
     ruta2 = Path('datasets') / "lagos_arg.csv"
-    with open(ruta, "r+", encoding="utf-8") as f, ruta2.open(ruta2, "r",encoding="utf-8") as h:
-        escritor = csv.writer(h)
-        lector = csv.DictReader(f)
+    with ruta.open(mode="r+", encoding="utf-8") as f, ruta2.open(mode= "r",encoding="utf-8") as h:
+        escritor = csv.writer(f)
+        lector = csv.reader(h)
         texto = next(lector)
-        texto['Sup Tamaño'] = ''
+        texto.append('Sup tamaño')
         escritor.writerow(texto)
         for row in lector:
-            num = row['Sup Tamaño']
+            print(row)
+            num = row[2]
             num = calculo(num,tabla) if (num != "") else "bajo"
-            row['Sup Tamaño'] = num
+            row.append(num)
             escritor.writerow(row)
             
 
