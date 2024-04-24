@@ -54,7 +54,7 @@ def ejercicio2():
         for row in reader:
             row = recorrer(row)
             writer.writerow(row) 
-
+        
 
 
 
