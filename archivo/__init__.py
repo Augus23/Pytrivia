@@ -69,6 +69,18 @@ def ejercicio2():
 
 
 
+def puntoA(row):
+    
+    for i in range(len(row)):
+        if row[i] == "///" or  row[i] == "-":
+            row[i] = "0"
+
+    return row
+    
+
+
+
+
 def ejercicio4() : 
     from pathlib import Path
     import csv 
@@ -79,9 +91,11 @@ def ejercicio4() :
         original = csv.reader(o)
         modificado = csv.writer(m)
 
+        for row in original:
+            row = puntoA(row)
+            modificado.writerow(row)
 
-
-
+  
                 
 
 
