@@ -67,7 +67,7 @@ def ejercicio2():
             row = recorrer(row)
             writer.writerow(row) 
 
-def addElevation(row):
+def add_elevation(row):
     ELEVATION = 6
     if(row[ELEVATION] != '' and row[ELEVATION].isnumeric):
         if(int(row[ELEVATION])<=131):
@@ -80,7 +80,7 @@ def addElevation(row):
         row.append("-")
     return row
     
-def addProv(row):
+def add_prov(row):
     import pathlib
     import csv
     
@@ -119,8 +119,8 @@ def ejercicio1():
         writer.writerow(header)
 
         for row in reader:
-            row = addElevation(row)
-            row = addProv(row)
+            row = add_elevation(row)
+            row = add_prov(row)
             writer.writerow(row)
 
 def ejercicio4() : 
