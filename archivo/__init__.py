@@ -69,10 +69,17 @@ def ejercicio2():
 
 
 
+def ejercicio4() : 
+    from pathlib import Path
+    import csv 
+    ruta_original = Path('datasets') / "c2022_tp_c_resumen_adaptado.csv"
+    ruta_modificada = Path('Datasets_modi') / "c2022_tp_c_resumen_adaptado.csv"
+
+    with ruta_original.open(mode = "r", encoding = 'utf-8') as  o, ruta_modificada.open(mode = "r+", encoding = 'utf-8') as m:
+        original = csv.reader(o)
+        modificado = csv.writer(m)
 
 
-
-            
 
 
                 
