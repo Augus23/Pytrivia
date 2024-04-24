@@ -123,7 +123,7 @@ def ejercicio1():
             row = add_prov(row)
             writer.writerow(row)
 
-def puntoA(row):
+def modificar(row):
     
     for i in range(len(row)):
         if row[i] == "///" or  row[i] == "-":
@@ -132,7 +132,21 @@ def puntoA(row):
     return row
     
 
+def calcularPorcentaje(total,cantCalle):
 
+    if total and cantCalle != "0":
+        por = (float(total)/float(cantCalle))*100
+        return por
+    else:
+        return "0" 
+
+
+def agregar(row):
+
+    porcentaje = calcularPorcentaje(row[1],row[4])
+    row.append(str(porcentaje))
+
+    return row
 
 
 def ejercicio4() : 
@@ -145,11 +159,15 @@ def ejercicio4() :
         original = csv.reader(o)
         modificado = csv.writer(m)
 
+        header = next(original)
+        header.append("Porcentaje de población de situación de calle")
+        modificado.writerow(header)
+
         for row in original:
-            row = puntoA(row)
+            row = modificar(row)
+            row = agregar(row)
             modificado.writerow(row)
 
-  
                 
 
 
