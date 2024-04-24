@@ -67,7 +67,61 @@ def ejercicio2():
             row = recorrer(row)
             writer.writerow(row) 
 
+def addElevation(row):
+    ELEVATION = 6
+    if(row[ELEVATION] != '' and row[ELEVATION].isnumeric):
+        if(int(row[ELEVATION])<=131):
+            row.append("bajo")
+        elif(int(row[ELEVATION])<=903):
+            row.append("medio")
+        else:
+            row.append("alto")
+    else:
+        row.append("-")
+    return row
+    
+def addProv(row):
+    import pathlib
+    import csv
+    
+    CITY = 13
 
+    province_path = pathlib.Path('datasets') / 'ar.csv'
+    prov_file = province_path.open(mode='r',encoding='utf-8')
+    prov = csv.reader(prov_file)
+
+    for line in prov:
+        if(row[CITY] == line[0]):
+            row.append(line[5])
+            return row
+    return row
+        
+    
+
+def ejercicio1():
+    import pathlib
+    import csv
+
+    airports_path = pathlib.Path('datasets') / 'ar-airports.csv'
+    modified_path = pathlib.Path('Datasets_modi') / 'ar-airports.csv'
+
+
+    with (
+            airports_path.open(mode='r',encoding='utf-8') as air_file,
+            modified_path.open(mode='w',encoding='utf-8') as mod_file
+        ):
+        reader = csv.reader(air_file)
+        writer = csv.writer(mod_file)
+
+        header = next(reader)
+        header.append("elevation_name")
+        header.append("prov_name")
+        writer.writerow(header)
+
+        for row in reader:
+            row = addElevation(row)
+            row = addProv(row)
+            writer.writerow(row)
 
 
 
