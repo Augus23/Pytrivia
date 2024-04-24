@@ -36,7 +36,7 @@ def ejer3():
 
 def recorrer(row):
     posee_conectividad = False
-    for elem in range(4,12):
+    for elem in range(4,13):
         if row[elem] == '--':
             row[elem] = 'NO'
         else: posee_conectividad = True
