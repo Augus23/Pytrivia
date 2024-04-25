@@ -11,8 +11,27 @@ def gms_to_gd(grados, minutos, segundos):
     dd = grados + (minutos / 60) + (segundos / 3600)
     return dd
 
+def devolver_numeros(cadena):
+    numbers = ['0','1','2','3','4','5','6','7','8','9']
+    lista= []
+    x = 0
+    for i in range(len(cadena)):
+        if cadena[i] not in numbers:
+            cadenita = cadena[x:i]
+            if(cadenita != ''):
+              lista.append(cadenita)
+            x = i+1
+    return lista
+            
+
 def separacion(oracion):
-    oracion = oracion.split('°'," ' ",'"',"S",'O')
+    oracion = oracion.split(" ")
+    lat = oracion[0]
+    long = oracion[1]
+    lista = devolver_numeros(lat)
+    lista2 = devolver_numeros(long)
+    
+
 
 def ejer3():
     from pathlib import Path
@@ -27,8 +46,9 @@ def ejer3():
         texto.append('Sup tamaño')
         escritor.writerow(texto)
         for row in lector:
-            print(row)
             num = row[2]
+            coordenadas = row[len(row)-1]
+            separacion(coordenadas)
             num = calculo(num,tabla) if (num != "") else "bajo"
             row.append(num)
             escritor.writerow(row)
