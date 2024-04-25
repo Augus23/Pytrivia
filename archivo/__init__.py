@@ -100,22 +100,21 @@ def add_elevation(row):
         row.append("-")
     return row
     
-def add_prov(row):
+def add_prov():
     import pathlib
     import csv
-    
-    CITY = 13
 
     province_path = pathlib.Path('datasets') / 'ar.csv'
     prov_file = province_path.open(mode='r',encoding='utf-8')
     prov = csv.reader(prov_file)
 
+    next(prov)
+    list = []
+    
     for line in prov:
-        if(row[CITY] == line[0]):
-            row.append(line[5])
-            return row
-    row.append("Sin provincias")
-    return row
+        listAux = [line[0],line[5]]
+        list.append(listAux)
+    return list
         
     
 
@@ -123,9 +122,12 @@ def ejercicio1():
     import pathlib
     import csv
 
+    CITY = 13
+
     airports_path = pathlib.Path('datasets') / 'ar-airports.csv'
     modified_path = pathlib.Path('Datasets_modi') / 'ar-airports.csv'
 
+    prov_list = add_prov()
 
     with (
             airports_path.open(mode='r',encoding='utf-8') as air_file,
@@ -141,7 +143,12 @@ def ejercicio1():
 
         for row in reader:
             row = add_elevation(row)
-            row = add_prov(row)
+            prov = "No provincia"
+            for i in range(len(prov_list)):
+                if row[CITY] in prov_list[i][0]:
+                    prov = prov_list[i][1]
+                    break
+            row.append(prov)
             writer.writerow(row)
 
 def modificar(row):
