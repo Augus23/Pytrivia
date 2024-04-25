@@ -94,6 +94,7 @@ def add_prov(row):
         if(row[CITY] == line[0]):
             row.append(line[5])
             return row
+    row.append("Sin provincias")
     return row
         
     
