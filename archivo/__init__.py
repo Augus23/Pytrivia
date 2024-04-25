@@ -163,8 +163,8 @@ def modificar(row):
 def calcularPorcentaje(total,cantCalle):
 
     if total and cantCalle != "0":
-        por = (float(total)/float(cantCalle))*100
-        return por
+        por = (float(cantCalle)/float(total))*100
+        return round(por,4)
     else:
         return "0" 
 
