@@ -46,9 +46,9 @@ def ejer3():
     tabla = {'bajo':17,'medio':59}
     modificados = Path('Datasets_modi') / "lagos_arg.csv"
     originales = Path('datasets') / "lagos_arg.csv"
-    with originales.open(mode="r+", encoding="utf-8") as f, modificados.open(mode= "r",encoding="utf-8") as h:
-        escritor = csv.writer(f)
-        lector = csv.reader(h)
+    with originales.open(mode="r", encoding="utf-8") as f, modificados.open(mode= "w",encoding="utf-8") as h:
+        escritor = csv.writer(h)
+        lector = csv.reader(f)
         texto = next(lector)
         texto.append('Sup tamaño')
         escritor.writerow(texto)
@@ -56,7 +56,7 @@ def ejer3():
             km = row[2]
             coordenadas = row[Coordenadas]
             separacion(coordenadas)
-            km = calculo(km,tabla) if (num != "") else "bajo"
+            km = calculo(km,tabla) if (km != "") else "bajo"
             row.append(km)
             escritor.writerow(row)
             
