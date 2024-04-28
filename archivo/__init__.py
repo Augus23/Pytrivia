@@ -104,15 +104,22 @@ def add_prov():
 
     province_path = Path('datasets') / 'ar.csv'
     prov_file = province_path.open(mode='r',encoding='utf-8')
-    prov = csv.reader(prov_file)
-
-    next(prov)
-    list = []
+    prov = csv.DictReader(prov_file)
     
-    for line in prov:
-        listAux = [line[0],line[5]]
-        list.append(listAux)
-    return list
+    dict = {}
+    for row in prov:
+        city = row['city']
+        prov = row['admin_name']
+        dict[city] = prov
+    return dict
+
+    #next(prov)
+    #list = []
+    
+    #for line in prov:
+    #    listAux = [line[0],line[5]]
+    #    list.append(listAux)
+    #return list
         
     
 
@@ -123,8 +130,8 @@ def ejercicio1():
     airports_path = Path('datasets') / 'ar-airports.csv'
     modified_path = Path('Datasets_modi') / 'ar-airports.csv'
 
-    prov_list = add_prov()
-
+    prov_dict = add_prov()
+    
     with (
             airports_path.open(mode='r',encoding='utf-8') as air_file,
             modified_path.open(mode='w',encoding='utf-8') as mod_file
@@ -139,12 +146,12 @@ def ejercicio1():
 
         for row in reader:
             row = add_elevation(row)
-            prov = "No provincia"
-            for i in range(len(prov_list)):
-                if row[CITY] in prov_list[i][0]:
-                    prov = prov_list[i][1]
-                    break
-            row.append(prov)
+            row.append(prov_dict[row[CITY]]) if row[CITY] in prov_dict else row.append("None")
+            #for i in range(len(prov_list)):
+            #    if row[CITY] in prov_list[i][0]:
+            #        prov = prov_list[i][1]
+            #        break
+            #row.append(prov)
             writer.writerow(row)
 
 def modificar(row):
