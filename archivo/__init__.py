@@ -2,6 +2,9 @@ from pathlib import Path
 import csv
 
 def calculo(valor,tabla):
+    """Esta funcion recibe 2 valores, valor es el tamaño en km cuadrados del lago
+    y tabla es los criterios con los que se mide si el lago es:bajo, mediano o grande.
+    Esta funcion solo compara y devuelve en un string que tamaño tiene ese lago"""
     valor = int(valor)
     aux = 'Grande'
     if tabla['bajo'] > valor:
@@ -10,6 +13,9 @@ def calculo(valor,tabla):
         aux = 'medio'
     return aux
 def gms_to_gd(grados, minutos, segundos):
+    """Esta funcion recibe 3 parametros, los 3 son numeros,
+    Son grados minutos y segundos, los recibe en formato gms y los
+    transforma en gd"""
     dd = grados + (minutos / 60) + (segundos / 3600)
     return dd
 
@@ -36,22 +42,22 @@ def separacion(oracion):
 
 
 def ejer3():
-    
+    Coordenadas = 5
     tabla = {'bajo':17,'medio':59}
-    ruta = Path('Datasets_modi') / "lagos_arg.csv"
-    ruta2 = Path('datasets') / "lagos_arg.csv"
-    with ruta.open(mode="r+", encoding="utf-8") as f, ruta2.open(mode= "r",encoding="utf-8") as h:
+    modificados = Path('Datasets_modi') / "lagos_arg.csv"
+    originales = Path('datasets') / "lagos_arg.csv"
+    with originales.open(mode="r+", encoding="utf-8") as f, modificados.open(mode= "r",encoding="utf-8") as h:
         escritor = csv.writer(f)
         lector = csv.reader(h)
         texto = next(lector)
         texto.append('Sup tamaño')
         escritor.writerow(texto)
         for row in lector:
-            num = row[2]
-            coordenadas = row[len(row)-1]
+            km = row[2]
+            coordenadas = row[Coordenadas]
             separacion(coordenadas)
-            num = calculo(num,tabla) if (num != "") else "bajo"
-            row.append(num)
+            km = calculo(km,tabla) if (num != "") else "bajo"
+            row.append(km)
             escritor.writerow(row)
             
 
