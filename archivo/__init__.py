@@ -1,3 +1,5 @@
+from pathlib import Path
+import csv
 
 def calculo(valor,tabla):
     valor = int(valor)
@@ -34,8 +36,7 @@ def separacion(oracion):
 
 
 def ejer3():
-    from pathlib import Path
-    import csv
+    
     tabla = {'bajo':17,'medio':59}
     ruta = Path('Datasets_modi') / "lagos_arg.csv"
     ruta2 = Path('datasets') / "lagos_arg.csv"
@@ -70,8 +71,7 @@ def recorrer(row):
 
 
 def ejercicio2():
-    from pathlib import Path
-    import csv
+    
     original_route = Path('datasets') / "Conectividad_Internet.csv"
     modified_route = Path('Datasets_modi') / "Conectividad_Internet.csv"
 
@@ -101,10 +101,8 @@ def add_elevation(row):
     return row
     
 def add_prov():
-    import pathlib
-    import csv
 
-    province_path = pathlib.Path('datasets') / 'ar.csv'
+    province_path = Path('datasets') / 'ar.csv'
     prov_file = province_path.open(mode='r',encoding='utf-8')
     prov = csv.reader(prov_file)
 
@@ -119,13 +117,11 @@ def add_prov():
     
 
 def ejercicio1():
-    import pathlib
-    import csv
 
     CITY = 13
 
-    airports_path = pathlib.Path('datasets') / 'ar-airports.csv'
-    modified_path = pathlib.Path('Datasets_modi') / 'ar-airports.csv'
+    airports_path = Path('datasets') / 'ar-airports.csv'
+    modified_path = Path('Datasets_modi') / 'ar-airports.csv'
 
     prov_list = add_prov()
 
@@ -178,8 +174,7 @@ def agregar(row):
 
 
 def ejercicio4() : 
-    from pathlib import Path
-    import csv 
+     
     ruta_original = Path('datasets') / "c2022_tp_c_resumen_adaptado.csv"
     ruta_modificada = Path('Datasets_modi') / "c2022_tp_c_resumen_adaptado.csv"
 
