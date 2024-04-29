@@ -22,20 +22,10 @@ def gms_to_gd(grados, minutos, segundos):
     dd = grados + (minutos / 60) + (segundos / 3600)
     return dd
 
-def devolver_numeros(cadena):
-    numbers = ['0','1','2','3','4','5','6','7','8','9']
-    lista= []
-    x = 0
-    for i in range(len(cadena)):
-        if cadena[i] not in numbers:
-            cadenita = cadena[x:i]
-            if(cadenita != ''):
-              lista.append(cadenita)
-            x = i+1
-    return lista
-            
-
 def separacion(oracion):
+    """Esta funcion recibe unas coordenadas en formato gms por parametro. Lo que hace
+    es: Separa en 2 listas la latitud de la longitud, y luego individualmente sacarle
+    los caracteres no numericos y transformarlas."""
     import re
     oracion = oracion.split(" ")
     lat = oracion[0]
@@ -44,7 +34,7 @@ def separacion(oracion):
     lista_long = re.findall(r'\d+', long)
     gd_lat = gms_to_gd(lista_lat[0],lista_lat[1],lista_lat[2])
     gd_long = gms_to_gd(lista_long[0],lista_long[1],lista_long[2])
-    coordenadas = str(gd_lat) + "||" + str(gd_long)
+    coordenadas = str(gd_lat) + "||" + str(gd_long) 
     return coordenadas
 
 
@@ -52,6 +42,9 @@ def separacion(oracion):
 
 
 def ejer3():
+    """Esta funcion Modifica el archivo lagos.csv, agregandole una columna
+    la cual indica que tamaño tiene el lago, y a su vez, cambia el formato
+    de la columna de coordenadas y lo divide con un caracter especial"""
     Coordenadas = 5
     tabla = {'bajo':17,'medio':59}
     modificados = Path('Datasets_modi') / "lagos_arg.csv"
