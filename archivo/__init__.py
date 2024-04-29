@@ -16,6 +16,9 @@ def gms_to_gd(grados, minutos, segundos):
     """Esta funcion recibe 3 parametros, los 3 son numeros,
     Son grados minutos y segundos, los recibe en formato gms y los
     transforma en gd"""
+    grados = float(grados)
+    minutos = float(minutos)
+    segundos = float(segundos)
     dd = grados + (minutos / 60) + (segundos / 3600)
     return dd
 
@@ -33,11 +36,18 @@ def devolver_numeros(cadena):
             
 
 def separacion(oracion):
+    import re
     oracion = oracion.split(" ")
     lat = oracion[0]
     long = oracion[1]
-    lista = devolver_numeros(lat)
-    lista2 = devolver_numeros(long)
+    lista_lat = re.findall(r'\d+', lat)
+    lista_long = re.findall(r'\d+', long)
+    gd_lat = gms_to_gd(lista_lat[0],lista_lat[1],lista_lat[2])
+    gd_long = gms_to_gd(lista_long[0],lista_long[1],lista_long[2])
+    coordenadas = str(gd_lat) + "||" + str(gd_long)
+    return coordenadas
+
+
     
 
 
@@ -55,8 +65,9 @@ def ejer3():
         for row in lector:
             km = row[2]
             coordenadas = row[Coordenadas]
-            separacion(coordenadas)
+            coordenadas = separacion(coordenadas)
             km = calculo(km,tabla) if (km != "") else "bajo"
+            row[Coordenadas] = coordenadas
             row.append(km)
             escritor.writerow(row)
             
