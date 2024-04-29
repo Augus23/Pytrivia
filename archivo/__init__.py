@@ -2,6 +2,9 @@ from pathlib import Path
 import csv
 
 def calculo(valor,tabla):
+    """Esta funcion recibe 2 valores, valor es el tamaño en km cuadrados del lago
+    y tabla es los criterios con los que se mide si el lago es:bajo, mediano o grande.
+    Esta funcion solo compara y devuelve en un string que tamaño tiene ese lago"""
     valor = int(valor)
     aux = 'Grande'
     if tabla['bajo'] > valor:
@@ -10,6 +13,12 @@ def calculo(valor,tabla):
         aux = 'medio'
     return aux
 def gms_to_gd(grados, minutos, segundos):
+    """Esta funcion recibe 3 parametros, los 3 son numeros,
+    Son grados minutos y segundos, los recibe en formato gms y los
+    transforma en gd"""
+    grados = float(grados)
+    minutos = float(minutos)
+    segundos = float(segundos)
     dd = grados + (minutos / 60) + (segundos / 3600)
     return dd
 
@@ -27,31 +36,39 @@ def devolver_numeros(cadena):
             
 
 def separacion(oracion):
+    import re
     oracion = oracion.split(" ")
     lat = oracion[0]
     long = oracion[1]
-    lista = devolver_numeros(lat)
-    lista2 = devolver_numeros(long)
+    lista_lat = re.findall(r'\d+', lat)
+    lista_long = re.findall(r'\d+', long)
+    gd_lat = gms_to_gd(lista_lat[0],lista_lat[1],lista_lat[2])
+    gd_long = gms_to_gd(lista_long[0],lista_long[1],lista_long[2])
+    coordenadas = str(gd_lat) + "||" + str(gd_long)
+    return coordenadas
+
+
     
 
 
 def ejer3():
-    
+    Coordenadas = 5
     tabla = {'bajo':17,'medio':59}
-    ruta = Path('Datasets_modi') / "lagos_arg.csv"
-    ruta2 = Path('datasets') / "lagos_arg.csv"
-    with ruta.open(mode="r+", encoding="utf-8") as f, ruta2.open(mode= "r",encoding="utf-8") as h:
-        escritor = csv.writer(f)
-        lector = csv.reader(h)
+    modificados = Path('Datasets_modi') / "lagos_arg.csv"
+    originales = Path('datasets') / "lagos_arg.csv"
+    with originales.open(mode="r", encoding="utf-8") as f, modificados.open(mode= "w",encoding="utf-8") as h:
+        escritor = csv.writer(h)
+        lector = csv.reader(f)
         texto = next(lector)
         texto.append('Sup tamaño')
         escritor.writerow(texto)
         for row in lector:
-            num = row[2]
-            coordenadas = row[len(row)-1]
-            separacion(coordenadas)
-            num = calculo(num,tabla) if (num != "") else "bajo"
-            row.append(num)
+            km = row[2]
+            coordenadas = row[Coordenadas]
+            coordenadas = separacion(coordenadas)
+            km = calculo(km,tabla) if (km != "") else "bajo"
+            row[Coordenadas] = coordenadas
+            row.append(km)
             escritor.writerow(row)
             
 
@@ -150,8 +167,7 @@ def ejercicio1():
 def modificar(row):
     
     for i in range(len(row)):
-        if row[i] == "///" or  row[i] == "-":
-            row[i] = "0"
+        row[i] = "0"  if row[i] == "///" or  row[i] == "-"else row[i]
 
     return row
     
