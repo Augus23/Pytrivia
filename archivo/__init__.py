@@ -163,8 +163,7 @@ def ejercicio1():
 def modificar(row):
     
     for i in range(len(row)):
-        if row[i] == "///" or  row[i] == "-":
-            row[i] = "0"
+        row[i] = "0"  if row[i] == "///" or  row[i] == "-"else row[i]
 
     return row
     
