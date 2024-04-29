@@ -161,7 +161,7 @@ def ejercicio1():
             writer.writerow(row)
 
 def modificar(row):
-    
+    """Esta función recibe una columna y la recorre para asi cambiar '///' o '-'por un '0'"""
     for i in range(len(row)):
         row[i] = "0"  if row[i] == "///" or  row[i] == "-"else row[i]
 
@@ -169,7 +169,8 @@ def modificar(row):
     
 
 def calcularPorcentaje(total,cantCalle):
-
+    """Esta función recibe como parametro 'total' que representa el total de la población y recibe también 'cantCalle' ambos enteros, 
+    luego los divido como reales y lo multipica por 100 para conseguir el porcentaje"""
     if total and cantCalle != "0":
         por = (float(cantCalle)/float(total))*100
         return round(por,4)
@@ -178,7 +179,7 @@ def calcularPorcentaje(total,cantCalle):
 
 
 def agregar(row):
-
+    """Esta función recibe una columna y calcula el porcentaje para luego agregarlos"""
     porcentaje = calcularPorcentaje(row[1],row[4])
     row.append(str(porcentaje))
 
@@ -186,7 +187,8 @@ def agregar(row):
 
 
 def ejercicio4() : 
-     
+    """Esta función primero agrega una columna para los porcentajes, luego las recorre 
+    todas llamando dos funciones que se encargan de modificar y agregar segun lo pedido"""
     ruta_original = Path('datasets') / "c2022_tp_c_resumen_adaptado.csv"
     ruta_modificada = Path('Datasets_modi') / "c2022_tp_c_resumen_adaptado.csv"
 
