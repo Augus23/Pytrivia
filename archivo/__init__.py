@@ -87,6 +87,8 @@ def ejercicio2():
             row = recorrer(row)
             writer.writerow(row) 
 
+"""Argego a la columna elevationa_name si su elevacion es bajo, media o alta, en caso de no estar 
+indicada se le agrega un "-"."""
 def add_elevation(row):
     ELEVATION = 6
     if(row[ELEVATION] != '' and row[ELEVATION].isnumeric):
@@ -100,6 +102,7 @@ def add_elevation(row):
         row.append("-")
     return row
     
+"""Creo un diccionario desde el archivo ar.csv con nombre de ciudad como clave y provincia como valor"""
 def add_prov():
 
     province_path = Path('datasets') / 'ar.csv'
@@ -111,17 +114,12 @@ def add_prov():
         city = row['city']
         prov = row['admin_name']
         dict[city] = prov
-    return dict
+    return dict    
 
-    #next(prov)
-    #list = []
-    
-    #for line in prov:
-    #    listAux = [line[0],line[5]]
-    #    list.append(listAux)
-    #return list
-        
-    
+"""Abro archivo ar-airports como lectura y creo uno nuevo como escritura agregandole las columnas
+elevation_name y prov_name. Por cada linea del archivo llamo a la funcion add_elevation para indicar su
+altitud y busco en la clave del diccionario creado en add_prov la ciudad del aeropuerto para asi asignarle
+su provincia"""
 
 def ejercicio1():
 
@@ -147,11 +145,6 @@ def ejercicio1():
         for row in reader:
             row = add_elevation(row)
             row.append(prov_dict[row[CITY]]) if row[CITY] in prov_dict else row.append("None")
-            #for i in range(len(prov_list)):
-            #    if row[CITY] in prov_list[i][0]:
-            #        prov = prov_list[i][1]
-            #        break
-            #row.append(prov)
             writer.writerow(row)
 
 def modificar(row):
