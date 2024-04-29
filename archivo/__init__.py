@@ -16,32 +16,35 @@ def gms_to_gd(grados, minutos, segundos):
     """Esta funcion recibe 3 parametros, los 3 son numeros,
     Son grados minutos y segundos, los recibe en formato gms y los
     transforma en gd"""
+    grados = float(grados)
+    minutos = float(minutos)
+    segundos = float(segundos)
     dd = grados + (minutos / 60) + (segundos / 3600)
     return dd
 
-def devolver_numeros(cadena):
-    numbers = ['0','1','2','3','4','5','6','7','8','9']
-    lista= []
-    x = 0
-    for i in range(len(cadena)):
-        if cadena[i] not in numbers:
-            cadenita = cadena[x:i]
-            if(cadenita != ''):
-              lista.append(cadenita)
-            x = i+1
-    return lista
-            
-
 def separacion(oracion):
+    """Esta funcion recibe unas coordenadas en formato gms por parametro. Lo que hace
+    es: Separa en 2 listas la latitud de la longitud, y luego individualmente sacarle
+    los caracteres no numericos y transformarlas."""
+    import re
     oracion = oracion.split(" ")
     lat = oracion[0]
     long = oracion[1]
-    lista = devolver_numeros(lat)
-    lista2 = devolver_numeros(long)
+    lista_lat = re.findall(r'\d+', lat)
+    lista_long = re.findall(r'\d+', long)
+    gd_lat = gms_to_gd(lista_lat[0],lista_lat[1],lista_lat[2])
+    gd_long = gms_to_gd(lista_long[0],lista_long[1],lista_long[2])
+    coordenadas = str(gd_lat) + "||" + str(gd_long) 
+    return coordenadas
+
+
     
 
 
 def ejer3():
+    """Esta funcion Modifica el archivo lagos.csv, agregandole una columna
+    la cual indica que tamaño tiene el lago, y a su vez, cambia el formato
+    de la columna de coordenadas y lo divide con un caracter especial"""
     Coordenadas = 5
     tabla = {'bajo':17,'medio':59}
     modificados = Path('Datasets_modi') / "lagos_arg.csv"
@@ -55,8 +58,9 @@ def ejer3():
         for row in lector:
             km = row[2]
             coordenadas = row[Coordenadas]
-            separacion(coordenadas)
+            coordenadas = separacion(coordenadas)
             km = calculo(km,tabla) if (km != "") else "bajo"
+            row[Coordenadas] = coordenadas
             row.append(km)
             escritor.writerow(row)
             
@@ -93,6 +97,8 @@ def ejercicio2():
             row = recorrer(row)
             writer.writerow(row) 
 
+"""Argego a la columna elevationa_name si su elevacion es bajo, media o alta, en caso de no estar 
+indicada se le agrega un "-"."""
 def add_elevation(row):
     ELEVATION = 6
     if(row[ELEVATION] != '' and row[ELEVATION].isnumeric):
@@ -106,6 +112,7 @@ def add_elevation(row):
         row.append("-")
     return row
     
+"""Creo un diccionario desde el archivo ar.csv con nombre de ciudad como clave y provincia como valor"""
 def add_prov():
 
     province_path = Path('datasets') / 'ar.csv'
@@ -117,17 +124,12 @@ def add_prov():
         city = row['city']
         prov = row['admin_name']
         dict[city] = prov
-    return dict
+    return dict    
 
-    #next(prov)
-    #list = []
-    
-    #for line in prov:
-    #    listAux = [line[0],line[5]]
-    #    list.append(listAux)
-    #return list
-        
-    
+"""Abro archivo ar-airports como lectura y creo uno nuevo como escritura agregandole las columnas
+elevation_name y prov_name. Por cada linea del archivo llamo a la funcion add_elevation para indicar su
+altitud y busco en la clave del diccionario creado en add_prov la ciudad del aeropuerto para asi asignarle
+su provincia"""
 
 def ejercicio1():
 
@@ -153,11 +155,6 @@ def ejercicio1():
         for row in reader:
             row = add_elevation(row)
             row.append(prov_dict[row[CITY]]) if row[CITY] in prov_dict else row.append("None")
-            #for i in range(len(prov_list)):
-            #    if row[CITY] in prov_list[i][0]:
-            #        prov = prov_list[i][1]
-            #        break
-            #row.append(prov)
             writer.writerow(row)
 
 def modificar(row):
