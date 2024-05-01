@@ -89,7 +89,11 @@ def ejercicio2():
     original_route = Path('datasets') / "Conectividad_Internet.csv"
     modified_route = Path('Datasets_modi') / "Conectividad_Internet.csv"
 
-    with original_route.open(mode = "r", encoding= 'utf-8') as read_file, modified_route.open(mode = "r+", encoding= 'utf-8') as write_file:
+    with (
+            original_route.open(mode = "r", encoding= 'utf-8') as read_file,
+            modified_route.open(mode = "w", encoding= 'utf-8') as write_file
+         ):
+        
         reader = csv.reader(read_file, delimiter=',')
         writer = csv.writer(write_file)
 
