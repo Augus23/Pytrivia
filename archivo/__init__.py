@@ -67,7 +67,9 @@ def ejer3():
 
 
 def recorrer(row):
+    """La funcion recorrer recibe una fila del archivo, la procesa, agrega la columna nueva y la escribe en el archivo"""
     posee_conectividad = False
+    # Solo recorre los elementos de la fila que pueden ser "--" o "si"
     for elem in range(4,13):
         if row[elem] == '--':
             row[elem] = 'NO'
@@ -81,7 +83,9 @@ def recorrer(row):
 
 
 def ejercicio2():
-    
+
+    """La funcion ejercicio2() modifica el archivo Conectividad_Internet, cambiando todos los "--" por "NO" y agregando una nueva columna posee_conectividad"""
+
     original_route = Path('datasets') / "Conectividad_Internet.csv"
     modified_route = Path('Datasets_modi') / "Conectividad_Internet.csv"
 
@@ -90,6 +94,7 @@ def ejercicio2():
         writer = csv.writer(write_file)
 
         header = next(reader)
+        # Agrego columna nueva
         header.append('posee_conectividad')
         writer.writerow(header)
 
