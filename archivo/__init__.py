@@ -7,8 +7,8 @@ def calculo(valor,tabla):
     Esta funcion solo compara y devuelve en un string que tamaño tiene ese lago"""
     valor = int(valor)
     aux = 'Grande'
-    if tabla['bajo'] > valor:
-        aux = 'bajo'
+    if tabla['chico'] > valor:
+        aux = 'chico'
     elif valor >= tabla['bajo'] and tabla['medio'] > valor:
         aux = 'medio'
     return aux
@@ -20,6 +20,7 @@ def gms_to_gd(grados, minutos, segundos):
     minutos = float(minutos)
     segundos = float(segundos)
     dd = grados + (minutos / 60) + (segundos / 3600)
+    dd = dd * -1
     return dd
 
 def separacion(oracion):
@@ -27,14 +28,14 @@ def separacion(oracion):
     es: Separa en 2 listas la latitud de la longitud, y luego individualmente sacarle
     los caracteres no numericos y transformarlas."""
     import re
-    oracion = oracion.split(" ")
+    oracion = oracion.split(" ") # separo la latitud de la longitud
     lat = oracion[0]
     long = oracion[1]
     lista_lat = re.findall(r'\d+', lat)
     lista_long = re.findall(r'\d+', long)
-    gd_lat = gms_to_gd(lista_lat[0],lista_lat[1],lista_lat[2])
+    gd_lat = gms_to_gd(lista_lat[0],lista_lat[1],lista_lat[2]) # transformo la latitud de formato gms a gd
     gd_long = gms_to_gd(lista_long[0],lista_long[1],lista_long[2])
-    coordenadas = str(gd_lat) + "||" + str(gd_long) 
+    coordenadas = str(gd_lat) + "||" + str(gd_long) # separo con el caracter || 
     return coordenadas
 
 
@@ -46,7 +47,7 @@ def ejer3():
     la cual indica que tamaño tiene el lago, y a su vez, cambia el formato
     de la columna de coordenadas y lo divide con un caracter especial"""
     Coordenadas = 5
-    tabla = {'bajo':17,'medio':59}
+    tabla = {'chico':17,'medio':59}
     modificados = Path('Datasets_modi') / "lagos_arg.csv"
     originales = Path('datasets') / "lagos_arg.csv"
     with originales.open(mode="r", encoding="utf-8") as f, modificados.open(mode= "w",encoding="utf-8") as h:
