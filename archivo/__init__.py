@@ -106,10 +106,11 @@ def ejercicio2():
         for row in reader:
             row = recorrer(row)
             writer.writerow(row) 
-
-"""Argego a la columna elevationa_name si su elevacion es bajo, media o alta, en caso de no estar 
-indicada se le agrega un "-"."""
 def add_elevation(row):
+
+    """Argego a la columna elevationa_name si su elevacion es bajo, media o alta, en caso de no estar 
+    indicada se le agrega un "-"."""
+
     ELEVATION = 6
     if(row[ELEVATION] != '' and row[ELEVATION].isnumeric):
         if(int(row[ELEVATION])<=131):
@@ -122,8 +123,9 @@ def add_elevation(row):
         row.append("-")
     return row
     
-"""Creo un diccionario desde el archivo ar.csv con nombre de ciudad como clave y provincia como valor"""
 def add_prov():
+
+    """Creo un diccionario desde el archivo ar.csv con nombre de ciudad como clave y provincia como valor"""
 
     province_path = Path('datasets') / 'ar.csv'
     prov_file = province_path.open(mode='r',encoding='utf-8')
@@ -136,12 +138,13 @@ def add_prov():
         dict[city] = prov
     return dict    
 
-"""Abro archivo ar-airports como lectura y creo uno nuevo como escritura agregandole las columnas
-elevation_name y prov_name. Por cada linea del archivo llamo a la funcion add_elevation para indicar su
-altitud y busco en la clave del diccionario creado en add_prov la ciudad del aeropuerto para asi asignarle
-su provincia"""
 
 def ejercicio1():
+
+    """Abro archivo ar-airports como lectura y creo uno nuevo como escritura agregandole las columnas
+    elevation_name y prov_name. Por cada linea del archivo llamo a la funcion add_elevation para indicar su
+    altitud y busco en la clave del diccionario creado en add_prov la ciudad del aeropuerto para asi asignarle
+    su provincia"""
 
     CITY = 13
 
@@ -212,8 +215,10 @@ def ejercicio4() :
             row = agregar(row)
             modificado.writerow(row)
 
-                
-
-
-
-
+def cumple(row,comparar,value):
+    """Cumple es una funcion que recibe una fila de provs_reader, comparar que puede tener valor 1 (mayor) o 2 (menor) y value con un valor ingresado por el usuario. La funcion devulve true si el valor es menor/mayor que la poblacion de una provincia"""
+    if comparar == "1":
+        if int(row["Total de población"]) > value:
+            return True
+    elif int(row["Total de población"]) < value:
+        return True
