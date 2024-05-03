@@ -4,7 +4,8 @@ Integrantes: Juan Andres Roche 46 636 885
              Franco Turrin 44 563 821
 Lo que se debe hacer para ejecutar el codigo desde cero:
 
-1. Para poder utilizar y correr el codigo, lo primero que tenemos que poseer es cualquier editor de codigo(Visual Studio Code, Notepad, etc). También debemos instalar alguna versión de Python igual o superior a la 3.11.2. 
+1. Descargar el código.
+2. Para poder utilizar y correr el codigo, lo primero que tenemos que poseer es cualquier editor de codigo(Visual Studio Code, Notepad, etc). También debemos instalar alguna versión de Python igual o superior a la 3.11.2. 
 2. Luego tenemos que crear un entorno virtual, dentro de la carpeta del proyecto abrir una terminal en esa ubicacion, usando el comando "python -m venv venv" creamos el entorno.
 3. Ademas debemos activar el entorno para poder instalar las librerias que vamos a necesitar, esto es diferente según si tengamos Linux o Windows. En caso de Windows el comando es "venv\Scripts\activate", y para Linux el comando es "source venv/bin/activate". 
 4. Sin desactivar el entorno, ahora tendremos que instalar las librerias que utilizaremos, las cuales son dos, Jupyter Notebook y Streamlit, para esto debemos realizar el comando, para Jupyter Notebook es "pip install jupyter" y para Streamlit "pip install streamlit".
