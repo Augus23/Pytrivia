@@ -1,0 +1,23 @@
+[
+    {
+        "Usuario": "Franco P",
+        "Nombre": "Monica Rivero",
+        "Mail": "Putabarata@gmail.com",
+        "date": "2024-03-05",
+        "genero": "Masculino"
+    },
+    {
+        "Usuario": "Curt Cobainfan",
+        "Nombre": "Rober rober",
+        "Mail": "Robertinogod@gmail.com",
+        "date": "2024-03-05",
+        "genero": "No binario"
+    },
+    {
+        "Usuario": "Nefitrolo",
+        "Nombre": "Neftali noseque",
+        "Mail": "Nefigay@hotmail.com",
+        "date": "2024-03-05",
+        "genero": "No binario"
+    }
+]
