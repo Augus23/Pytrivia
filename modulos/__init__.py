@@ -12,6 +12,7 @@ def calculo(valor,tabla):
     elif valor >= tabla['bajo'] and tabla['medio'] > valor:
         aux = 'medio'
     return aux
+
 def gms_to_gd(grados, minutos, segundos):
     """Esta funcion recibe 3 parametros, los 3 son numeros,
     Son grados minutos y segundos, los recibe en formato gms y los
@@ -38,17 +39,13 @@ def separacion(oracion):
     coordenadas = str(gd_lat) + "||" + str(gd_long) # separo con el caracter || 
     return coordenadas
 
-
-    
-
-
 def ejer3():
     """Esta funcion Modifica el archivo lagos.csv, agregandole una columna
     la cual indica que tamaño tiene el lago, y a su vez, cambia el formato
     de la columna de coordenadas y lo divide con un caracter especial"""
     Coordenadas = 5
     tabla = {'chico':17,'medio':59}
-    modificados = Path('Datasets_modi') / "lagos_arg.csv"
+    modificados = Path('datasets_modificados') / "lagos_arg.csv"
     originales = Path('datasets') / "lagos_arg.csv"
     with originales.open(mode="r", encoding="utf-8") as f, modificados.open(mode= "w",encoding="utf-8") as h:
         escritor = csv.writer(h)
@@ -65,8 +62,6 @@ def ejer3():
             row.append(km)
             escritor.writerow(row)
             
-
-
 def recorrer(row):
     """La funcion recorrer recibe una fila del archivo, la procesa, agrega la columna nueva y la escribe en el archivo"""
     posee_conectividad = False
@@ -80,15 +75,12 @@ def recorrer(row):
     else: row.append('NO')
     return row
 
-    
-
-
 def ejercicio2():
 
     """La funcion ejercicio2() modifica el archivo Conectividad_Internet, cambiando todos los "--" por "NO" y agregando una nueva columna posee_conectividad"""
 
     original_route = Path('datasets') / "Conectividad_Internet.csv"
-    modified_route = Path('Datasets_modi') / "Conectividad_Internet.csv"
+    modified_route = Path('datasets_modificados') / "Conectividad_Internet.csv"
 
     with (
             original_route.open(mode = "r", encoding= 'utf-8') as read_file,
@@ -106,6 +98,7 @@ def ejercicio2():
         for row in reader:
             row = recorrer(row)
             writer.writerow(row) 
+
 def add_elevation(row):
 
     """Argego a la columna elevationa_name si su elevacion es bajo, media o alta, en caso de no estar 
@@ -136,8 +129,10 @@ def add_prov():
         city = row['city']
         prov = row['admin_name']
         dict[city] = prov
-    return dict    
+    
+    prov_file.close()
 
+    return dict    
 
 def ejercicio1():
 
@@ -149,7 +144,7 @@ def ejercicio1():
     CITY = 13
 
     airports_path = Path('datasets') / 'ar-airports.csv'
-    modified_path = Path('Datasets_modi') / 'ar-airports.csv'
+    modified_path = Path('datasets_modificados') / 'ar-airports.csv'
 
     prov_dict = add_prov()
     
@@ -177,7 +172,6 @@ def modificar(row):
 
     return row
     
-
 def calcularPorcentaje(total,cantCalle):
     """Esta función recibe como parametro 'total' que representa el total de la población y recibe también 'cantCalle' ambos enteros, 
     luego los divido como reales y lo multipica por 100 para conseguir el porcentaje"""
@@ -187,7 +181,6 @@ def calcularPorcentaje(total,cantCalle):
     else:
         return "0" 
 
-
 def agregar(row):
     """Esta función recibe una columna y calcula el porcentaje para luego agregarlos"""
     porcentaje = calcularPorcentaje(row[1],row[4])
@@ -195,12 +188,11 @@ def agregar(row):
 
     return row
 
-
 def ejercicio4() : 
     """Esta función primero agrega una columna para los porcentajes, luego las recorre 
     todas llamando dos funciones que se encargan de modificar y agregar segun lo pedido"""
     ruta_original = Path('datasets') / "c2022_tp_c_resumen_adaptado.csv"
-    ruta_modificada = Path('Datasets_modi') / "c2022_tp_c_resumen_adaptado.csv"
+    ruta_modificada = Path('datasets_modificados') / "c2022_tp_c_resumen_adaptado.csv"
 
     with ruta_original.open(mode = "r", encoding = 'utf-8') as  o, ruta_modificada.open(mode = "w", encoding = 'utf-8') as m:
         original = csv.reader(o)
