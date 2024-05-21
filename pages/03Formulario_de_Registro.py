@@ -12,8 +12,8 @@ date = st.date_input("Ingrese una fecha",min_value=datetime(1900,1,1), max_value
 genero = st.selectbox("Genero", ["Masculino","Femenino","No binario","Otros"])
 button = st.button("Enviar")
 if button:
-    mens = verificacion.verificar_datos(Nombre,usuario,Mail)
-    if mens == "Se ha registrado de forma correcta":
+    Resultado = verificacion.verificar_datos(Nombre,usuario,Mail)
+    if Resultado[0]:
         Person = {}
         Person['Usuario'] = usuario
         Person['Nombre'] = Nombre
@@ -46,5 +46,5 @@ if button:
                 Personas = []
                 Personas.append(Person)
                 json.dump(Personas,form,indent=4)
-    st.write(mens)
+    st.markdown(Resultado[1])
 
