@@ -4,6 +4,25 @@ from datetime import datetime
 import os
 import paths
 from pytrivia import verificacion
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-color: Lightblue;
+        color: black;
+    }
+     .stMarkdown p {
+        color: black;
+    }
+    div.stButton > button {
+        color: white ;
+        background-color: #007BFF !important;  /* Cambia el color del fondo del botón */
+        border-color: #007BFF !important;      /* Cambia el color del borde del botón */
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 st.header("Registro")
 usuario = st.text_input('Nombre de Usuario',placeholder="Tunombre")
 Nombre = st.text_input('Nombre Completo',placeholder="Juan Pedro")
@@ -46,5 +65,8 @@ if button:
                 Personas = []
                 Personas.append(Person)
                 json.dump(Personas,form,indent=4)
-    st.markdown(Resultado[1])
+    if(Resultado[0]):
+        st.markdown(f''':green[{Resultado[1]}] text.''')
+    else:
+        st.markdown(f''':red[{Resultado[1]}]''')
 
