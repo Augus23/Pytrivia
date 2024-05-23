@@ -24,19 +24,19 @@ st.markdown(
     unsafe_allow_html=True
 )
 st.header("Registro")
-usuario = st.text_input('Nombre de Usuario',placeholder="Tunombre")
-Nombre = st.text_input('Nombre Completo',placeholder="Juan Pedro")
-Mail = st.text_input('Mail',placeholder="FrancoP@yahoo.com")
-date = st.date_input("Ingrese una fecha",min_value=datetime(1900,1,1), max_value=datetime(2024,3,5))
+usuario = st.text_input('Nombre de Usuario',placeholder="Nombre de usuario")
+nombre = st.text_input('Nombre Completo',placeholder="Nombre completo")
+mail = st.text_input('Mail',placeholder="FrancoP@yahoo.com")
+date = st.date_input("Ingrese una fecha",min_value=datetime(1900,1,1), max_value=datetime.today())
 genero = st.selectbox("Genero", ["Masculino","Femenino","No binario","Otros"])
 button = st.button("Enviar")
 if button:
-    Resultado = verificacion.verificar_datos(Nombre,usuario,Mail)
+    Resultado = verificacion.verificar_datos(nombre,usuario,mail)
     if Resultado[0]:
         Person = {}
         Person['Usuario'] = usuario
-        Person['Nombre'] = Nombre
-        Person['Mail'] = Mail
+        Person['Nombre'] = nombre
+        Person['Mail'] = mail
         Person['date'] = str(date)
         Person['genero'] = genero
         try:
