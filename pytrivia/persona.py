@@ -1,29 +1,11 @@
 class Persona():
     
-    def __init__(self,name,email,usuario,date,genero):
+    def __init__(self,tema,email,date,dif,resp):
         self._email = email
-        self._date = date
-        self._nom = name
-        self.usuario = usuario
-        self.genero = genero
- 
-    
-    @property  
-    def nom(self):
-        return self._nom   
-    
-    @nom.setter    
-    def nom(self, name):
-        self._nom = name
-
-    @property  
-    def date(self):
-        return self._date   
-    
-    @date.setter    
-    def date(self, fec):
-        self._date = fec
-    
+        self.date = date
+        self.tem = tema
+        self.dif = dif
+        self.cant = resp
     @property  
     def email(self):
         return self._email  
@@ -33,4 +15,4 @@ class Persona():
         self._email = mail
     
     def __str__(self) :
-        return (f"Su nombre es {self.nom} y su genero es {self.genero}")
+        return (f"Su nombre es {self.email} y la cantidad de respuestas correctas fue {self.cant}")
