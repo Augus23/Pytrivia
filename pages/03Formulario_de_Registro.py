@@ -60,7 +60,6 @@ if button:
                     json.dump(datos,form,indent=4)
             else:
                 with paths.file_route.open(mode="w")as form:
-                    json.dump(datos,form,indent=4)
                     Per = datos[i]
                     Per['Nombre'] = Person['Nombre']
                     Per['Usuario'] = Person['Usuario']
