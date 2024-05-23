@@ -29,17 +29,16 @@ if "game_state" not in st.session_state:
 if st.session_state.game_state["state"] == "NO_CREADO":
     with paths.file_route.open(mode='r') as f:
         data = json.load(f)
-    usuarios =["Nuevo"]
-    usuarios += [usuario['Mail'] for usuario in data]
+    usuarios = [usuario['Mail'] for usuario in data]
 
     st.header("Bienvenido al juego de Pytrivia") 
 
-    usuario = st.selectbox("Usuario",usuarios)
-    if usuario != "Nuevo":
-        opcion = st.selectbox("Temática",["-","Lagos","Censo","Conectividad a internet","Aeropuertos","Ciudades"])
-        if opcion != "-":
-            dificultad = st.selectbox("Difucultad",["-","Facil","Medio","Dificil"])   
-            if dificultad != "-":
+    usuario = st.selectbox("Usuario",usuarios,index=None,placeholder="Seleccione usuario")
+    if usuario != None:
+        opcion = st.selectbox("Temática",["Lagos","Censo","Conectividad a internet","Aeropuertos","Ciudades"],index=None,placeholder="Seleccione tematica")
+        if opcion != None:
+            dificultad = st.selectbox("Difucultad",["Facil","Medio","Dificil"],index=None,placeholder="Seleccione dificultad")   
+            if dificultad != None:
                 jugar = st.button("Jugar")
                 if jugar:
                     jugador = p.Persona(opcion,usuario,datetime.datetime.now(),dificultad,0)
@@ -70,7 +69,7 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
         st.rerun()
     if ranking:
         del st.session_state["game_state"]
-        st.switch_page("pages/03Formulario_de_Registro.py") # acomodar link y en los posible boton
+        st.switch_page("pages/03Formulario_de_Registro.py") # acomodar link
         
 
 
