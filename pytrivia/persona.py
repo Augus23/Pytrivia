@@ -1,5 +1,6 @@
 class Persona():
-    
+    """En esta clase se crea un objeto persona para poder guardar los 
+    datos del usuario en cada partida que juegue en el juego"""
     def __init__(self,tema,email,date,dif,resp):
         self._email = email
         self.date = date
