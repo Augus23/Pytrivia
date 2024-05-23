@@ -1,11 +1,16 @@
 import string
 
 def verificar_datos(nombre,usuario,email):
+    """Este modulo recibe los datos que ingresa el usuario y verifica que 
+    no tenga cosas que un usuario no deba tener. Por ejemplo, nombre con 
+    numeros, o un mail con caracteres que no sean @ o .
+    """
     mensaje = ""
     Respuesta= False
     # Validar nombre
     if len(nombre) > 3: # Un nombre no puede tener menos de tres caracteres(creo)
-        if not nombre.isalpha():
+        cumple = lambda nombre: all(c in string.ascii_letters  + " " for c in nombre)
+        if not cumple(nombre):
             mensaje += "Su nombre contiene caracteres no validos(@,/,#,2,3,etc)"
     else:
         mensaje = " Su nombre no cumple con el minimo de caracteres(4)"
@@ -18,15 +23,12 @@ def verificar_datos(nombre,usuario,email):
 
     # Validar email
     if len(email) > 7:
-        posibles = ("@",".")
-        ok = lambda nombre,car,car2: car in nombre and car2 in nombre
-        ok(email,posibles[0],posibles[1])
         if "@" not in email or "." not in email:
             mensaje+= " Su correo no posee los caracteres requeridos(@,.)"
         
         no_especiales =  lambda email: all(c in string.ascii_letters + string.digits + "@." for c in email)
         
-        if not no_especiales(email,posibles):
+        if not no_especiales(email):
             mensaje += " Su correo contiene caracteres inválidos"
     else:
         mensaje += " Su correo no cumple el minimo de caracteres"
