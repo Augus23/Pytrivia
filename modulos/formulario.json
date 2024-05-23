@@ -19,5 +19,12 @@
         "Mail": "hola@hola.hola",
         "date": "1999-11-23",
         "genero": "Masculino"
+    },
+    {
+        "Usuario": "asdsd",
+        "Nombre": "hola hola",
+        "Mail": "massi@hotmail.com",
+        "date": "2024-05-23",
+        "genero": "Masculino"
     }
 ]
