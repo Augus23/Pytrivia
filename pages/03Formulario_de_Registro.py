@@ -30,7 +30,7 @@ with st.form("formulario:"):
     mail = st.text_input('Mail',placeholder="FrancoP@yahoo.com")
     date = st.date_input("Ingrese una fecha",min_value=datetime(1900,1,1), max_value=datetime.today())
     genero = st.selectbox("Genero", ["Masculino","Femenino","No binario","Otros"])
-    button = st.button("Enviar")
+    button = st.form_submit_button("Enviar")
 if button:
     Resultado = verificacion.verificar_datos(nombre,usuario,mail)
     if Resultado[0]:
