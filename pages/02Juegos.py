@@ -3,6 +3,7 @@ import paths
 import json
 import csv
 from pytrivia import persona as p
+from pytrivia import ingame 
 import datetime
 import random
 import string
@@ -47,28 +48,10 @@ if st.session_state.game_state["state"] == "NO_CREADO":
                     st.rerun()
     else: 
         st.page_link("pages/03Formulario_de_Registro.py", label="Nuevo usuario", icon="📁")
+
 elif st.session_state.game_state["state"] == "NUEVO":
-    with st.form("questions"):
-        with st.container():
-            st.write("**Pregunta1**")
-            respuesta1 = st.radio("Respuesta1", [random.choice(string.ascii_letters) for _ in range(5)])
-        with st.container():
-            st.write("**Pregunta2**")
-            respuesta2 = st.radio("Respuesta2", [random.choice(string.ascii_letters) for _ in range(5)])
-        with st.container():
-            st.write("**Pregunta3**")
-            respuesta3 = st.radio("Respuesta3", [random.choice(string.ascii_letters) for _ in range(5)])
-        with st.container():
-            st.write("**Pregunta4**")
-            respuesta4 = st.radio("Respuesta4", [random.choice(string.ascii_letters) for _ in range(5)])
-        with st.container():
-            st.write("**Pregunta5**")
-            respuesta5 = st.radio("Respuesta5", [random.choice(string.ascii_letters) for _ in range(5)])
-        confirmar = st.form_submit_button("Confirmar respuestas")
-    if confirmar:
-        st.session_state.game_state["respuestas"] = [respuesta1, respuesta2, respuesta3, respuesta4, respuesta5]
-        st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
-        st.rerun()
+    ingame.iniciar(st.session_state.game_state["state"])
+
 elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
     st.write(f'Respuestas correctas: {st.session_state.game_state["user"].cant}')
     st.write(st.session_state.game_state["respuestas"])
