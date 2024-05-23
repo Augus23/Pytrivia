@@ -1,6 +1,8 @@
 import streamlit as st
 import paths
 import json
+from pytrivia import persona as p
+import datetime
 
 st.markdown(
     """
@@ -25,5 +27,10 @@ if usuario != "Nuevo":
     opcion = st.selectbox("Temática",["-","Lagos","Censo","Conectividad a internet","Aeropuertos","Ciudades"])
     if opcion != "-":
         dificultad = st.selectbox("Difucultad",["-","Facil","Medio","Dificil"])
+        if dificultad != "-":
+            jugar = st.button("Jugar")
+            if jugar:
+                jugador = p.Persona(opcion,usuario,datetime.datetime.now(),dificultad,0)
 else: 
     st.page_link("pages/03Formulario_de_Registro.py", label="Nuevo usuario", icon="📁")
+
