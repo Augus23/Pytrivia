@@ -1,9 +1,16 @@
 [
     {
-        "Usuario": "pepe",
-        "Nombre": "pepardo",
-        "Mail": "franco@gmail.com",
-        "date": "2002-10-01",
-        "genero": "No binario"
+        "Usuario": "massimop",
+        "Nombre": "massimop",
+        "Mail": "Massiparzanese@gmail.com",
+        "date": "2024-03-05",
+        "genero": "Masculino"
+    },
+    {
+        "Usuario": "R2D2",
+        "Nombre": "Robert",
+        "Mail": "Robert@gmail.com",
+        "date": "2024-03-05",
+        "genero": "Masculino"
     }
 ]

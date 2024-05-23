@@ -18,15 +18,12 @@ def verificar_datos(nombre,usuario,email):
 
     # Validar email
     if len(email) > 7:
-        posibles = ("@",".")
-        ok = lambda nombre,car,car2: car in nombre and car2 in nombre
-        ok(email,posibles[0],posibles[1])
         if "@" not in email or "." not in email:
             mensaje+= " Su correo no posee los caracteres requeridos(@,.)"
         
         no_especiales =  lambda email: all(c in string.ascii_letters + string.digits + "@." for c in email)
         
-        if not no_especiales(email,posibles):
+        if not no_especiales(email):
             mensaje += " Su correo contiene caracteres inválidos"
     else:
         mensaje += " Su correo no cumple el minimo de caracteres"
