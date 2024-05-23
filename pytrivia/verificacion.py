@@ -1,6 +1,10 @@
 import string
 
 def verificar_datos(nombre,usuario,email):
+    """Este modulo recibe los datos que ingresa el usuario y verifica que 
+    no tenga cosas que un usuario no deba tener. Por ejemplo, nombre con 
+    numeros, o un mail con caracteres que no sean @ o .
+    """
     mensaje = ""
     Respuesta= False
     # Validar nombre
