@@ -22,6 +22,7 @@ if "game_state" not in st.session_state:
     st.session_state["game_state"] = {
         "state": "NO_CREADO",
         "user": None,
+        "respuestas": [],
     }
 
 if st.session_state.game_state["state"] == "NO_CREADO":
@@ -48,17 +49,29 @@ if st.session_state.game_state["state"] == "NO_CREADO":
         st.page_link("pages/03Formulario_de_Registro.py", label="Nuevo usuario", icon="📁")
 elif st.session_state.game_state["state"] == "NUEVO":
     with st.form("questions"):
-        st.radio("Pregunta1",[random.choice(string.ascii_letters) for _ in range(5)])
-        st.radio("Pregunta2",[random.choice(string.ascii_letters) for _ in range(5)])
-        st.radio("Pregunta3",[random.choice(string.ascii_letters) for _ in range(5)])
-        st.radio("Pregunta4",[random.choice(string.ascii_letters) for _ in range(5)])
-        st.radio("Pregunta5",[random.choice(string.ascii_letters) for _ in range(5)])
-        respuesta = st.form_submit_button("Confirmar respuestas")
-    if respuesta:
+        with st.container():
+            st.write("**Pregunta1**")
+            respuesta1 = st.radio("Respuesta1", [random.choice(string.ascii_letters) for _ in range(5)])
+        with st.container():
+            st.write("**Pregunta2**")
+            respuesta2 = st.radio("Respuesta2", [random.choice(string.ascii_letters) for _ in range(5)])
+        with st.container():
+            st.write("**Pregunta3**")
+            respuesta3 = st.radio("Respuesta3", [random.choice(string.ascii_letters) for _ in range(5)])
+        with st.container():
+            st.write("**Pregunta4**")
+            respuesta4 = st.radio("Respuesta4", [random.choice(string.ascii_letters) for _ in range(5)])
+        with st.container():
+            st.write("**Pregunta5**")
+            respuesta5 = st.radio("Respuesta5", [random.choice(string.ascii_letters) for _ in range(5)])
+        confirmar = st.form_submit_button("Confirmar respuestas")
+    if confirmar:
+        st.session_state.game_state["respuestas"] = [respuesta1, respuesta2, respuesta3, respuesta4, respuesta5]
         st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
         st.rerun()
 elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
-    st.write("Mostrar todos los puntajes")
+    st.write(f'Respuestas correctas: {st.session_state.game_state["user"].cant}')
+    st.write(st.session_state.game_state["respuestas"])
     user = vars(st.session_state['game_state']['user']) # Me lo crea en diccionario para guardar en csv
     with paths.rank_route.open(mode="a",newline='') as file:  # Usar modo "a" para agregar al archivo
         writer = csv.DictWriter(file,fieldnames=user.keys())    
@@ -67,11 +80,14 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
             writer.writeheader()
         # Escribir los datos del usuario
         writer.writerow(user)
-    jugar = st.button("Volver a jugar") #Cuando hago click me lo crea por segunda vez
-    st.page_link("pages/03Formulario_de_Registro.py",label="Ver ranking") # acomodar link y en los posible boton
+    jugar = st.button("Volver a jugar") #Cuando hago click me guarda el usuario por segunda vez
+    ranking = st.button("Ver ranking")
     if jugar:
         st.session_state.game_state["state"] = "NUEVO"
         st.rerun()
+    if ranking:
+        del st.session_state["game_state"]
+        st.switch_page("pages/03Formulario_de_Registro.py") # acomodar link y en los posible boton
         
 
 
