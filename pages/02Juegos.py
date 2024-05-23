@@ -18,12 +18,16 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-
+#st.session_state.game_state["respuestas_usuario"] = resp_usuario.copy()
+#st.session_state.game_state["respuestas_correctas"] = resp.copy()
+#st.session_state.game_state["preguntas"] = quest.copy()
 if "game_state" not in st.session_state:
     st.session_state["game_state"] = {
         "state": "NO_CREADO",
         "user": None,
-        "respuestas": [],
+        "respuestas_usuario": [],
+        "respuestas_correctas": [],
+        "preguntas": [],
     }
 
 if st.session_state.game_state["state"] == "NO_CREADO":
@@ -49,11 +53,12 @@ if st.session_state.game_state["state"] == "NO_CREADO":
         st.page_link("pages/03Formulario_de_Registro.py", label="Nuevo usuario", icon="📁")
 
 elif st.session_state.game_state["state"] == "NUEVO":
-    ingame.iniciar(st.session_state.game_state["state"])
+    ingame.iniciar(st.session_state.game_state["user"])
 
 elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
-    st.write(f'Respuestas correctas: {st.session_state.game_state["user"].cant}')
-    st.write(st.session_state.game_state["respuestas"])
+    st.write(f'Respuestas correctas: {st.session_state.game_state["respuestas_correctas"]}')
+    st.write(st.session_state.game_state["respuestas_usuario"])
+    st.write(st.session_state.game_state["user"])
     user = vars(st.session_state['game_state']['user']) # Me lo crea en diccionario para guardar en csv
     with paths.rank_route.open(mode="a",newline='') as file:  # Usar modo "a" para agregar al archivo
         writer = csv.DictWriter(file,fieldnames=user.keys())    
