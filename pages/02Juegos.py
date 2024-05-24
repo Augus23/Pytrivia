@@ -25,7 +25,6 @@ if "game_state" not in st.session_state:
     st.session_state["game_state"] = {
         "state": "NO_CREADO",
         "user": None,
-        "respuestas_usuario": [],
         "respuestas_correctas": [],
         "preguntas": [],
     }
@@ -57,7 +56,7 @@ elif st.session_state.game_state["state"] == "NUEVO":
 
 elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
     st.write(f'Respuestas correctas: {st.session_state.game_state["respuestas_correctas"]}')
-    st.write(st.session_state.game_state["respuestas_usuario"])
+    st.write(st.session_state.game_state["resp_usuario"])
     st.write(st.session_state.game_state["user"])
     user = vars(st.session_state['game_state']['user']) # Me lo crea en diccionario para guardar en csv
     with paths.rank_route.open(mode="a",newline='') as file:  # Usar modo "a" para agregar al archivo
