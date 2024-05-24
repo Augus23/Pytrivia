@@ -10,15 +10,20 @@ def juego(usuario,pregunta,i,respuestas,incorrectas):
     resp_usuario = []
     correctas = []
     cant = 0
+    cant_incorrectas =0
     if usuario.dif == "Facil":
-        print(pregunta)
-        respuesta1 = st.radio("Respuesta1",[incorrectas[i],respuestas[i]],index=None)
-        resp_usuario.append(respuestas)
-        if respuesta1 in respuestas:
-            correctas.append[pregunta]
-            cant +=1
+         with st.form("Inicia el juego!"):
+            respuesta1 = st.radio("Respuesta1",[incorrectas[i],respuestas[i]],index=None)    
+            k = st.form_submit_button("Enviar Respuesta")
+         if k:
+            resp_usuario.append(respuestas)
+            if respuesta1 in respuestas:
+                correctas.append[pregunta]
+                cant =1
+            else:
+                cant_incorrectas = 1
     elif usuario.dif == "Medio":
         print(f"{pregunta[0]}, ______ ,{pregunta[2]},_____")
-    return respuesta1
+    return (cant,cant_incorrectas)
   
    

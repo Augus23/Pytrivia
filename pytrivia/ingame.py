@@ -26,14 +26,9 @@ def iniciar(usuario): #"Censo","Conectividad a internet","Aeropuertos","Ciudades
             resp = resp_quest[0]
             quest = resp_quest[1]
             inc = resp_quest[2]
-            i=0
-            print(inc)
-            with st.form("Inicia el juego!"):
-                while resp == None:
-                    cosas[i]= st.radio(f"Pregunta num {i}",[inc[i],resp[i]],index=None)
-                    i+=1
-                k = st.form_submit_button("Enviar Respuesta")
-            cant = cant * puntaje[dif]
+            for i in range(0,5,1):
+               cant= dificultad(usuario,quest,i,resp,inc)
+            aux = cant[0] * puntaje[dif]
         case "Ciudades":
             route = paths.cities_route
         
