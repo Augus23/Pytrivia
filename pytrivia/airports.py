@@ -13,7 +13,7 @@ def preguntasair(dificultad):
     respuestas = []
     incorrectas = []
     filasycolu = df_reduced_var.shape
-    for i in range(0,5,1):
+    for i in range(5):
         pregunta = {}
         colu = random.choice(range(filasycolu[1])) 
         row = random.choice(range(filasycolu[0])) 
@@ -26,7 +26,7 @@ def preguntasair(dificultad):
         pregunta[keys[colu]] = "" # Marco como vacía la correcta para no mostrarla accediendo con la columna correspondiendte
         preguntas.append(pregunta)
         if dificultad == "Facil":
-            for j in range(0,2,1): # Si la dif es facil selecciono preguntas para acompañar a la original y que el usuario seleccione
+            for j in range(2): # Si la dif es facil selecciono preguntas para acompañar a la original y que el usuario seleccione
                 aux = []
                 row = random.choice(range(filasycolu[0]))
                 while row in filas_repetidas:
