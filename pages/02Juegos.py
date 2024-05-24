@@ -53,7 +53,9 @@ if st.session_state.game_state["state"] == "NO_CREADO":
 
 elif st.session_state.game_state["state"] == "NUEVO":
     ingame.iniciar(st.session_state.game_state["user"])
-
+    if 'resp_usuario' in st.session_state.game_state:
+        st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
+        st.rerun()
 elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
     st.write(f'Respuestas correctas: {st.session_state.game_state["respuestas_correctas"]}')
     st.write(st.session_state.game_state["resp_usuario"])

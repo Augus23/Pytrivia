@@ -27,7 +27,7 @@ def iniciar(usuario): #"Censo","Conectividad a internet","Aeropuertos","Ciudades
             quest = resp_quest[1]
             inc = resp_quest[2]
             aux = dificultad.juego(usuario,quest,resp,inc)
-            aux = aux[0] * puntaje[dif]
+            aux = 1 * puntaje[dif]
         case "Ciudades":
             route = paths.cities_route
     st.session_state.game_state["respuestas_correctas"] = resp.copy()
