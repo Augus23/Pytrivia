@@ -74,13 +74,16 @@ coordenadas.apply(add_marker, option = opcion, axis=1)
 
 st_folium(m, width=700, height=1000)
 
+
+# Grafico de torta
+
 df_lakes_pie = df_lakes.groupby('Sup tamaño')['Ubicación'].nunique()
 
 labels = df_lakes_pie.index
 values = df_lakes_pie.values
 
 grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,
-                          hoverinfo= "all")] )
+                          hoverinfo= 'all')] )
 
 grafico_torta.update_layout(
     title="Grafico de torta dataset de lagos",
@@ -98,3 +101,12 @@ grafico_torta.update_traces(
 )
 
 st.plotly_chart(grafico_torta)
+
+# Grafico de burbujas
+df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
+
+bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
+                 size = 'Lagos',
+                 hover_name="Ubicación")
+
+st.plotly_chart(bubble_charts)
