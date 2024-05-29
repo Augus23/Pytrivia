@@ -31,7 +31,20 @@ m = folium.Map(
     name = 'es'
 )
 
-coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name']]
+coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name' , 'name']]
+
+opcion_bajo = st.checkbox("Bajo")
+opcion_medio = st.checkbox("Medio")
+opcion_alto = st.checkbox("Alto")
+
+opcion = []
+
+if opcion_bajo:
+    opcion.append("bajo")
+if opcion_medio:
+    opcion.append("medio")
+if opcion_alto:
+    opcion.append("alto")
 
 def definir_color(elevation):
     """ Esta..."""
@@ -43,15 +56,15 @@ def definir_color(elevation):
         case 'alto':
             return 'red'
 
-def add_marker(row):
+def add_marker(row, option):
     color = definir_color(row['elevation_name'])
-    folium.Marker(
+    if row['elevation_name'] in option:
+        folium.Marker(
         [row['latitude_deg'], row['longitude_deg']],
-        popup=row['elevation_name'],
+        popup=row['name'],
         icon=folium.Icon(color=color)
         ).add_to(m)
 
-coordenadas.apply(add_marker, axis=1)
+coordenadas.apply(add_marker, option = opcion, axis=1)
 
 st_folium(m, width=700, height=1000)
-
