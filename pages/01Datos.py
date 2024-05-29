@@ -3,31 +3,71 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import paths
 import numpy as np
+import folium
+from streamlit_folium import st_folium
+from streamlit_folium import folium_static
 st.markdown(
-    """
+    """ 
     <style>
     .stApp {
-        background-color: Lightblue;
+        background-color: black;
         color: black;
     }
      .stMarkdown p {
         color: black;
     }
     </style>
-    """,
+    """, 
     unsafe_allow_html=True
 )
 df_airports = pd.read_csv(paths.airports_route)
-st.write(df_airports)
-conteo_tipos = df_airports.prov_name.value_counts()
-st.write(conteo_tipos)
+df_lakes = pd.read_csv(paths.lakes_route)
 
-fig, ax = plt.subplots()
-conteo_tipos.plot(kind='bar', ax=ax)
-ax.set_xlabel('Provincias')
-ax.set_ylabel('Cantidad')
-ax.set_title('Cantidad de aeropuertos por provincia')
 
-# Mostrar el gráfico en la aplicación
-st.pyplot(fig)
+m = folium.Map(
+    location=(-33.457606, -65.346857),
+    control_scale=True,
+    zoom_start=5,
+    name = 'es'
+)
 
+st.header("Conociendo nuestros datos")
+st.subheader("Seleccione una elevacion para mostrar en el mapa")
+
+coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name' , 'name']]
+
+opcion_bajo = st.checkbox("Bajo")
+opcion_medio = st.checkbox("Medio")
+opcion_alto = st.checkbox("Alto")
+
+opcion = []
+
+if opcion_bajo:
+    opcion.append("bajo")
+if opcion_medio:
+    opcion.append("medio")
+if opcion_alto:
+    opcion.append("alto")
+
+def definir_color(elevation):
+    """ Esta..."""
+    match elevation:
+        case 'bajo':
+            return 'blue'
+        case 'medio':
+            return 'green'
+        case 'alto':
+            return 'red'
+
+def add_marker(row, option):
+    color = definir_color(row['elevation_name'])
+    if row['elevation_name'] in option:
+        folium.Marker(
+        [row['latitude_deg'], row['longitude_deg']],
+        popup=row['name'],
+        icon=folium.Icon(color=color)
+        ).add_to(m)
+
+coordenadas.apply(add_marker, option = opcion, axis=1)
+
+st_folium(m, width=700, height=1000)
