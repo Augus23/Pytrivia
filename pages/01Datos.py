@@ -79,8 +79,22 @@ df_lakes_pie = df_lakes.groupby('Sup tamaño')['Ubicación'].nunique()
 labels = df_lakes_pie.index
 values = df_lakes_pie.values
 
-grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.3,
-                          hoverinfo="label+percent")] )
+grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,
+                          hoverinfo= "all")] )
 
-grafico_torta.update_layout(title="no se")
-grafico_torta.show()
+grafico_torta.update_layout(
+    title="Grafico de torta dataset de lagos",
+    title_font=dict(size=20),
+    title_x=0.5,  # Centrar el título horizontalmente
+    width=800,
+    height=600,
+    font=dict(size=14)
+    )
+
+colors = ['gold', 'mediumturquoise', 'darkorange']
+grafico_torta.update_traces(
+    marker=dict(colors=colors),
+    textposition='inside'
+)
+
+st.plotly_chart(grafico_torta)
