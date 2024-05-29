@@ -1,11 +1,15 @@
 import streamlit as st
 import matplotlib.pyplot as plt
+import plotly.express as px
+import plotly.graph_objects as go
 import pandas as pd
 import paths
 import numpy as np
 import folium
 from streamlit_folium import st_folium
-from streamlit_folium import folium_static
+import plotly.graph_objects as go
+import plotly.express as px
+
 st.markdown(
     """ 
     <style>
@@ -71,3 +75,70 @@ def add_marker(row, option):
 coordenadas.apply(add_marker, option = opcion, axis=1)
 
 st_folium(m, width=700, height=1000)
+
+df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
+
+provincias = df_airports['prov_name'].unique()
+
+opcion = st.selectbox("Seleccione el tipo de aeropuerto que quiere saber sobre su cantidad por provincia: " , 
+                      ["Chico","Medio","Grande"])
+
+if opcion == "Chico":
+    tipo_aeropuerto = "small_airport"
+elif opcion == "Medio":
+    tipo_aeropuerto = "medium_airport"
+elif opcion == "Grande":
+    tipo_aeropuerto = "large_airport"
+
+df_filtered = df_airports[df_airports['type'] == tipo_aeropuerto]
+
+cantidades_por_provincia = df_filtered.groupby('prov_name').size().sort_values(ascending=False)
+
+fig_bar = go.Figure(data=go.Bar(x=cantidades_por_provincia.index, y=cantidades_por_provincia.values, 
+                    marker=dict(color='green')))
+
+fig_bar.update_layout(
+    title = "Cantidad de aeropuertos por Provincia de tipo " + opcion,
+    xaxis_title = 'Provincia',
+    yaxis_title = 'Cantidad',
+    xaxis = dict(tickangle=45)
+)
+
+st.plotly_chart(fig_bar)
+                    
+
+# Grafico de torta
+
+df_lakes_pie = df_lakes.groupby('Sup tamaño')['Ubicación'].nunique()
+
+labels = df_lakes_pie.index
+values = df_lakes_pie.values
+
+grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,
+                          hoverinfo= 'all')] )
+
+grafico_torta.update_layout(
+    title="Grafico de torta dataset de lagos",
+    title_font=dict(size=20),
+    title_x=0.5,  # Centrar el título horizontalmente
+    width=800,
+    height=600,
+    font=dict(size=14)
+    )
+
+colors = ['gold', 'mediumturquoise', 'darkorange']
+grafico_torta.update_traces(
+    marker=dict(colors=colors),
+    textposition='inside'
+)
+
+st.plotly_chart(grafico_torta)
+
+# Grafico de burbujas
+df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
+
+bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
+                 size = 'Lagos',
+                 hover_name="Ubicación")
+
+st.plotly_chart(bubble_charts)
