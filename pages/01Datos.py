@@ -5,7 +5,9 @@ import paths
 import numpy as np
 import folium
 from streamlit_folium import st_folium
-from streamlit_folium import folium_static
+import plotly.graph_objects as go
+import plotly.express as px
+
 st.markdown(
     """ 
     <style>
@@ -71,3 +73,14 @@ def add_marker(row, option):
 coordenadas.apply(add_marker, option = opcion, axis=1)
 
 st_folium(m, width=700, height=1000)
+
+df_lakes_pie = df_lakes.groupby('Sup tamaño')['Ubicación'].nunique()
+
+labels = df_lakes_pie.index
+values = df_lakes_pie.values
+
+grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.3,
+                          hoverinfo="label+percent")] )
+
+grafico_torta.update_layout(title="no se")
+grafico_torta.show()
