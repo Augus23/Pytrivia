@@ -31,3 +31,5 @@ ax.set_title('Cantidad de aeropuertos por provincia')
 # Mostrar el gráfico en la aplicación
 st.pyplot(fig)
 
+st.map(df_airports,'longitude_deg','longitude_deg',size=20,color= '#0044ff')
+
