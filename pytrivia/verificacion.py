@@ -1,4 +1,5 @@
 import string
+import re
 
 def verificar_datos(nombre,usuario,email):
     """Este modulo recibe los datos que ingresa el usuario y verifica que 
@@ -23,13 +24,9 @@ def verificar_datos(nombre,usuario,email):
 
     # Validar email
     if len(email) > 7:
-        if "@" not in email or "." not in email:
-            mensaje+= " Su correo no posee los caracteres requeridos(@,.)"
-        
-        no_especiales =  lambda email: all(c in string.ascii_letters + string.digits + "@." for c in email)
-        
-        if not no_especiales(email):
-            mensaje += " Su correo contiene caracteres inválidos"
+        regex = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$'
+        if not re.match(regex, email):
+            mensaje += "Correo invalido"
     else:
         mensaje += " Su correo no cumple el minimo de caracteres"
     if len(mensaje) == 0:
