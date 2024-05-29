@@ -23,9 +23,18 @@ st.markdown(
 df_airports = pd.read_csv(paths.airports_route)
 df_lakes = pd.read_csv(paths.lakes_route)
 df_poblation = pd.read_csv(paths.censo_route)
-#st.write(df_airports)
-#st.write(conteo_tipos)
 
+m = folium.Map(
+    location=(-33.457606, -65.346857),
+    control_scale=True,
+    zoom_start=5,
+    name = 'es'
+)
+
+st.write()
+st_folium(m, width=700, height=1000)
+
+"""
 opcion = st.selectbox("Seleccione el tipo de dato que quiere saber sobre su cantidad por provincia: " , 
                       ["Aeropuertos","Lagos","Poblacion"])
 
@@ -56,16 +65,6 @@ plt.xticks(rotation=45, ha='right')
 
 # Mostrar el gráfico en la aplicación
 st.pyplot(fig)
-
-m = folium.Map(
-    location=(-33.457606, -65.346857),
-    control_scale=True,
-    zoom_start=5,
-    name = 'es'
-)
-
-st_folium(m, width=1000, height=1000)
-
-
+"""
 
 
