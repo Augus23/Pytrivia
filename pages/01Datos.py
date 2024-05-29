@@ -31,7 +31,7 @@ m = folium.Map(
 
 st.multiselect()
 
-coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name']]
+coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name' , 'name']]
 
 opcion = st.selectbox("Seleccione la elevacion del aeropuerto que quira ver en el mapa " , 
                       ["Baja","Media","Alta"])
@@ -51,7 +51,7 @@ def add_marker(row):
     color = definir_color(row['elevation_name'])
     folium.Marker(
         [row['latitude_deg'], row['longitude_deg']],
-        popup=row['elevation_name'],
+        popup=row['name'],
         icon=folium.Icon(color=color)
         ).add_to(m)
 
