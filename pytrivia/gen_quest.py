@@ -9,7 +9,7 @@ def generate(df_reduced_var: pd.DataFrame):
     a el y sacar las preguntas que necesite, devolviendo 2 listas. 1 para el
     juego, y la otra para los modulos de las dificultades, para no repetir cosas"""
     filasycolu = df_reduced_var.shape
-    preguntas= []
+    preguntas = []
     filas_repetidas = []
     respuestas = []
     columnas = []
@@ -59,23 +59,19 @@ def gen_medium(respuesta):
         else:
             word_displayed = f'El numero se encuentra entre los valores {respuesta - 70} y {respuesta + 80}'
     elif all(char in string.ascii_letters + ' ' for char in respuesta):
-         # Pregunto si todos los car que la componen son letras o tienen un espacio en blanco
-         # Porque por ejem, los nombres tienen espacios en blanco o los nombres de ciudades 
+        # Pregunto si todos los car que la componen son letras o tienen un espacio en blanco
+        # Porque por ejem, los nombres tienen espacios en blanco o los nombres de ciudades 
         letra = []
         
         word_displayed = ''
         
         for num in range(0,(len(respuesta))):
-         
-         if num == 0 or num == (len(respuesta) - 1):
+            if num == 0 or num == (len(respuesta) - 1):
                 letra.append(respuesta[num])
-         
-         elif respuesta[num] == ' ':
+            elif respuesta[num] == ' ':
                 letra.append(' ')
-         
-         else:
+            else:
                 letra.append("_")
         word_displayed = "".join(letra)
-    
     return word_displayed
 

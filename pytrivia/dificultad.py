@@ -30,7 +30,7 @@ def juego(usuario,pregunta,respuestas,incorrectas):
             dif = st.session_state.game_state["user"].dif
             st.session_state.game_state["user"].cant = cant * puntaje[dif]
             st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
-            st.rerun()
+            st.experimental_rerun()
     elif usuario.dif == "Medio": 
         st.write(f"{pregunta[0]}")
         st.write(incorrectas[0])
