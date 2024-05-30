@@ -1,12 +1,13 @@
 import pandas as pd
 from pathlib import Path
 import random
-from pytrivia import gen_quest 
+from pytrivia import gen_quest
+import paths 
 def preguntasair(dificultad):
     """Se encarga de generar las preguntas para la tematica airports
     y devuelve una tupla con las respuestas, las preguntas y las respuestas 
     que son incorrectas(En el caso de elegir dificultad facil)"""
-    route =  Path('datasets_modificados') / "ar-airports.csv"
+    route = paths.airports_route
     df_airports = pd.read_csv(route)
     df_reduced_var = df_airports[['name','elevation_ft','municipality','elevation_name']].copy()
     df_reduced_var = df_reduced_var.dropna() # Me desago de las filas con valores Nulos
