@@ -32,6 +32,6 @@ def juego(usuario,pregunta,respuestas,incorrectas):
             st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
             st.rerun()
     elif usuario.dif == "Medio": 
-        st.write(f"{pregunta[0]}, ______ ,{pregunta[2]},_____")
-        
-   
+        st.write(f"{pregunta[0]}")
+        st.write(incorrectas[0])
+        st.text_input("Su respuesta")

@@ -24,4 +24,4 @@ def preguntasair(dificultad):
             for resp in preg_resp[0]:
                 pistas.append(gen_quest.gen_medium(resp))
             preg_resp.append(pistas)
-    return preg_resp # Devuelvo una lista con las respuestas de las 5 preguntas, las 5 preg y una lista de incorrectas
+    return preg_resp # Devuelvo una lista con las respuestas de las 5 preguntas, las 5 preg.
