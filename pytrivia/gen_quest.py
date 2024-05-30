@@ -1,6 +1,10 @@
 
 import random
 def generate(df_reduced_var):
+    """Genera las preguntas para el juego, para cada una de las temáticas
+    recibiendo el dataframe ya reducido por parametro y solo debe acceder
+    a el y sacar las preguntas que necesite, devolviendo 2 listas. 1 para el
+    juego, y la otra para los modulos de las dificultades, para no repetir cosas"""
     filasycolu = df_reduced_var.shape
     preguntas= []
     filas_repetidas = []
