@@ -33,5 +33,12 @@
         "Mail": "massi@hotmail.com",
         "date": "2024-05-23",
         "genero": "Masculino"
+    },
+    {
+        "Usuario": "Pedrocuca",
+        "Nombre": "Pedro Magliano",
+        "Mail": "Pedro_magliano@hotmal.com",
+        "date": "2024-05-30",
+        "genero": "Masculino"
     }
 ]
