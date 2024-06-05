@@ -10,7 +10,7 @@ def juego(usuario,pregunta,respuestas,incorrectas):
     if usuario.dif == "Facil": 
         with st.form("Inicia el juego!"):
             for i in range(5):
-                st.write(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
+                st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
                 st.write("Pistas:")
                 st.write(pregunta[i])
                 resp_usuario = st.radio( # Muesta las opciones posibles
@@ -35,3 +35,23 @@ def juego(usuario,pregunta,respuestas,incorrectas):
         st.write(f"{pregunta[0]}")
         st.write(incorrectas[0])
         st.text_input("Su respuesta")
+
+def mensajeCorrecto(respuesta):
+     """Esta funcion devuelve un mensaje con un fondo verde.
+     Se utiliza mas que nada para mostrar las respuestas correctas"""
+     mensaje =f"""
+        <div style="background-color: green; padding: 5px; border-radius: 5px;">
+        <p style="color: white;">{respuesta}</p>
+        </div>
+        """
+     return mensaje
+
+def mensajeIncorrecto(incorrecta):
+    """Esta funcion devuelve un mensaje con un fondo rojo.
+    Se utiliza mas que nada para mostrar las respuestas incorrectas"""
+    mensaje =f"""
+        <div style="background-color: red; padding: 5px; border-radius: 5px;">
+        <p style="color: white;">{incorrecta}</p>
+        </div>
+        """
+    return mensaje
