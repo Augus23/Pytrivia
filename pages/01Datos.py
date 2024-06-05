@@ -7,8 +7,8 @@ import paths
 import numpy as np
 import folium
 from streamlit_folium import st_folium
-import plotly.graph_objects as go
-import plotly.express as px
+import geopandas as gpd
+from shapely import wkt
 
 st.markdown(
     """ 
@@ -37,6 +37,8 @@ m = folium.Map(
 
 st.header("Conociendo nuestros datos")
 st.subheader("Seleccione una elevacion para mostrar en el mapa")
+
+# mapa de aeropuertos
 
 coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name' , 'name']]
 
@@ -75,6 +77,8 @@ def add_marker(row, option):
 coordenadas.apply(add_marker, option = opcion, axis=1)
 
 st_folium(m, width=700, height=1000)
+
+# grafico de barras elevacion aeropuertos
 
 df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
 
@@ -142,3 +146,61 @@ bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
                  hover_name="Ubicación")
 
 st.plotly_chart(bubble_charts)
+
+# mapa de lagos
+
+info_lakes = []
+
+for index,row in df_lakes.iterrows():
+    nombre = row['Nombre']
+    latitud, longitud = row['Coordenadas'].split('||')
+    tamaño = row['Sup tamaño']
+
+    info_lakes.append([nombre,float(latitud),float(longitud),tamaño]) 
+
+
+
+opcion_grande = st.checkbox("grande")
+opcion_medio = st.checkbox("medio")
+opcion_chico = st.checkbox("chico")
+
+opcion = []
+
+if opcion_chico:
+    opcion.append("chico")
+if opcion_medio:
+    opcion.append("medio")
+if opcion_grande:
+    opcion.append("Grande")
+
+
+def definir_color(tamaño):
+    """ Esta..."""
+    match tamaño:
+        case 'chico':
+            return 'blue'
+        case 'medio':
+            return 'green'
+        case 'Grande':
+            return 'red'
+
+mapa = folium.Map(
+    location=(-33.457605, -65.346858),
+    control_scale=True,
+    zoom_start=5,
+    name = 'es'
+)
+
+def add_marker(row, option):
+    color = definir_color(row[3])
+    if row[3] in option:
+        folium.Marker(
+        [row[1], row[2]],
+        popup=row[0],
+        icon=folium.Icon(color=color)
+        ).add_to(mapa)
+ 
+for lake in info_lakes:
+    add_marker(lake,opcion)
+
+st_folium(mapa, width=700, height=1000)
