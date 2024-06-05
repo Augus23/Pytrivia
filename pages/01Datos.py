@@ -142,16 +142,16 @@ if opcion_burbujas == "Lagos por provincia":
 
     df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
 
-    bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
+    bubble_charts = px.scatter(df_lakes_bubble,x="Provincias", y="Cantidad de Lagos",
                     size = 'Lagos',
-                    hover_name="Ubicación")
+                    hover_name="Provincia")
 
     bubble_charts.update_layout(xaxis_tickangle=-90)
     st.plotly_chart(bubble_charts)
 else:
     df_airports = df_airports.groupby('prov_name').size().reset_index(name = 'Airports')
 
-    df_airports_bubbles = px.scatter(df_airports,x="prov_name", y="Airports",
+    df_airports_bubbles = px.scatter(df_airports,x="Provincias", y="Cantidad de Aeropuertos",
                     size = 'Airports',
                     hover_name="prov_name")
 
