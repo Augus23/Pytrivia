@@ -142,17 +142,41 @@ if opcion_burbujas == "Lagos por provincia":
 
     df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
 
-    bubble_charts = px.scatter(df_lakes_bubble,x="Provincias", y="Cantidad de Lagos",
+    bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
                     size = 'Lagos',
-                    hover_name="Provincia")
+                    hover_name="Ubicación")
 
-    bubble_charts.update_layout(xaxis_tickangle=-90)
+    bubble_charts.update_layout(
+        title= "Grafico de Burbujas Interactivo",
+        xaxis_title='Provincia',
+        yaxis_title='Cantidad de lagos',
+        xaxis_tickangle=75,
+        plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='rgba(0,0,0,0)',
+        font=dict(
+            family="Arial",
+            size=12,
+            color="Black"
+        ))
     st.plotly_chart(bubble_charts)
 else:
     df_airports = df_airports.groupby('prov_name').size().reset_index(name = 'Airports')
 
-    df_airports_bubbles = px.scatter(df_airports,x="Provincias", y="Cantidad de Aeropuertos",
+    df_airports_bubbles = px.scatter(df_airports,x="prov_name", y="Airports",
                     size = 'Airports',
                     hover_name="prov_name")
+
+    df_airports_bubbles.update_layout(
+         title= "Grafico de Burbujas Interactivo",
+        xaxis_title='Provincia',
+        yaxis_title='Cantidad de Aeropuertos',
+        xaxis_tickangle=75,
+        plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='rgba(0,0,0,0)',
+        font=dict(
+            family="Arial",
+            size=12,
+            color="Black"
+    ))
 
     st.plotly_chart(df_airports_bubbles)
