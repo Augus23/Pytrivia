@@ -10,7 +10,7 @@ def juego(usuario,pregunta,respuestas,incorrectas):
     if usuario.dif == "Facil": 
         with st.form("Inicia el juego!"):
             for i in range(5):
-                st.write(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
+                st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
                 st.write("Pistas:")
                 st.write(pregunta[i])
                 resp_usuario = st.radio( # Muesta las opciones posibles
