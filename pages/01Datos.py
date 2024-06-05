@@ -137,18 +137,22 @@ st.plotly_chart(grafico_torta)
 # Grafico de burbujas
 opcion_burbujas = st.selectbox("Seleccione la tematica del grafico" , ["Lagos por provincia" , "Aeropuertos por provincia"])
 
-df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
+if opcion_burbujas == "Lagos por provincia":
+    df_lakes['Ubicación'] = df_lakes['Ubicación'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
 
-bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
-                 size = 'Lagos',
-                 hover_name="Ubicación")
+    df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
 
-st.plotly_chart(bubble_charts)
+    bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
+                    size = 'Lagos',
+                    hover_name="Ubicación")
 
-df_airports = df_airports.groupby('prov_name').size().reset_index(name = 'Airports')
+    bubble_charts.update_layout(xaxis_tickangle=-90)
+    st.plotly_chart(bubble_charts)
+else:
+    df_airports = df_airports.groupby('prov_name').size().reset_index(name = 'Airports')
 
-df_airports_bubbles = px.scatter(df_airports,x="prov_name", y="Airports",
-                 size = 'Airports',
-                 hover_name="prov_name")
+    df_airports_bubbles = px.scatter(df_airports,x="prov_name", y="Airports",
+                    size = 'Airports',
+                    hover_name="prov_name")
 
-st.plotly_chart(df_airports_bubbles)
+    st.plotly_chart(df_airports_bubbles)
