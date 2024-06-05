@@ -30,8 +30,28 @@ def juego(usuario,pregunta,respuestas,incorrectas):
             dif = st.session_state.game_state["user"].dif
             st.session_state.game_state["user"].cant = cant * puntaje[dif]
             st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
-            st.rerun()
+            st.experimental_rerun()
     elif usuario.dif == "Medio": 
-        st.write(f"{pregunta[0]}, ______ ,{pregunta[2]},_____")
-        
-   
+        st.write(f"{pregunta[0]}")
+        st.write(incorrectas[0])
+        st.text_input("Su respuesta")
+
+def mensajeCorrecto(respuesta):
+     """Esta funcion devuelve un mensaje con un fondo verde.
+     Se utiliza mas que nada para mostrar las respuestas correctas"""
+     mensaje =f"""
+        <div style="background-color: green; padding: 5px; border-radius: 5px;">
+        <p style="color: white;">{respuesta}</p>
+        </div>
+        """
+     return mensaje
+
+def mensajeIncorrecto(incorrecta):
+    """Esta funcion devuelve un mensaje con un fondo rojo.
+    Se utiliza mas que nada para mostrar las respuestas incorrectas"""
+    mensaje =f"""
+        <div style="background-color: red; padding: 5px; border-radius: 5px;">
+        <p style="color: white;">{incorrecta}</p>
+        </div>
+        """
+    return mensaje

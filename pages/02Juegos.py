@@ -6,8 +6,6 @@ from pytrivia import persona as p
 from pytrivia import ingame 
 from pytrivia import dificultad
 import datetime
-import random
-import string
 
 st.markdown(
     """
@@ -19,9 +17,7 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-#st.session_state.game_state["respuestas_usuario"] = resp_usuario.copy()
-#st.session_state.game_state["respuestas_correctas"] = resp.copy()
-#st.session_state.game_state["preguntas"] = quest.copy()
+
 if "game_state" not in st.session_state:
     st.session_state["game_state"] = {
         "state": "NO_CREADO",
@@ -30,6 +26,7 @@ if "game_state" not in st.session_state:
         "preguntas": [],
         "incorrectas": [],
         "resp_usuario": [],
+        "saved": False,
     }
 
 if st.session_state.game_state["state"] == "NO_CREADO":
@@ -50,7 +47,7 @@ if st.session_state.game_state["state"] == "NO_CREADO":
                     jugador = p.Persona(opcion,usuario,datetime.datetime.now(),dificultad,0)
                     st.session_state.game_state["state"] = "NUEVO"
                     st.session_state.game_state["user"] = jugador
-                    st.rerun()
+                    st.experimental_rerun()
     else: 
         st.page_link("pages/03Formulario_de_Registro.py", label="Nuevo usuario", icon="📁")
 
@@ -64,26 +61,25 @@ elif st.session_state.game_state["state"] == "EN_PROCESO":
         st.session_state.game_state["respuestas_correctas"],
         st.session_state.game_state["incorrectas"]
     )
+    
 elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
     st.write(f'Respuestas correctas: {st.session_state.game_state["respuestas_correctas"]}')
     st.write(st.session_state.game_state["resp_usuario"])
     st.write(st.session_state.game_state["user"])
-    user = vars(st.session_state['game_state']['user']) # Me lo crea en diccionario para guardar en csv
-    with paths.rank_route.open(mode="a",newline='') as file:  # Usar modo "a" para agregar al archivo
-        writer = csv.DictWriter(file,fieldnames=user.keys())    
-        # Escribir el encabezado si el archivo está vacío
-        if file.tell() == 0:
-            writer.writeheader()
-        # Escribir los datos del usuario
-        writer.writerow(user)
-    jugar = st.button("Volver a jugar") #Cuando hago click me guarda el usuario por segunda vez
-    ranking = st.button("Ver ranking")
-    if jugar:
+    if not st.session_state.game_state.get("saved", False):
+        user = vars(st.session_state['game_state']['user']) # Me lo crea en diccionario para guardar en csv
+        with paths.rank_route.open(mode="a",newline='') as file:  # Usar modo "a" para agregar al archivo
+            writer = csv.DictWriter(file,fieldnames=user.keys())    
+            # Escribir el encabezado si el archivo está vacío
+            if file.tell() == 0:
+                writer.writeheader()
+            # Escribir los datos del usuario
+            writer.writerow(user)
+        st.session_state.game_state["saved"] = True
+    if st.button("Volver a jugar"):
         st.session_state.game_state["state"] = "NUEVO"
-        st.rerun()
-    if ranking:
+        st.session_state.game_state["saved"] = False
+        st.experimental_rerun()
+    if st.button("Ver ranking"):
         del st.session_state["game_state"]
-        st.switch_page("pages/03Formulario_de_Registro.py") # acomodar link
-        
-
-
+        st.switch_page("pages/04Ranking.py") # acomodar link

@@ -1,5 +1,7 @@
 import streamlit as st
 import matplotlib.pyplot as plt
+import plotly.express as px
+import plotly.graph_objects as go
 import pandas as pd
 import paths
 import numpy as np
@@ -74,6 +76,36 @@ coordenadas.apply(add_marker, option = opcion, axis=1)
 
 st_folium(m, width=700, height=1000)
 
+df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
+
+provincias = df_airports['prov_name'].unique()
+
+opcion = st.selectbox("Seleccione el tipo de aeropuerto que quiere saber sobre su cantidad por provincia: " , 
+                      ["Chico","Medio","Grande"])
+
+if opcion == "Chico":
+    tipo_aeropuerto = "small_airport"
+elif opcion == "Medio":
+    tipo_aeropuerto = "medium_airport"
+elif opcion == "Grande":
+    tipo_aeropuerto = "large_airport"
+
+df_filtered = df_airports[df_airports['type'] == tipo_aeropuerto]
+
+cantidades_por_provincia = df_filtered.groupby('prov_name').size().sort_values(ascending=False)
+
+fig_bar = go.Figure(data=go.Bar(x=cantidades_por_provincia.index, y=cantidades_por_provincia.values, 
+                    marker=dict(color='green')))
+
+fig_bar.update_layout(
+    title = "Cantidad de aeropuertos por Provincia de tipo " + opcion,
+    xaxis_title = 'Provincia',
+    yaxis_title = 'Cantidad',
+    xaxis = dict(tickangle=45)
+)
+
+st.plotly_chart(fig_bar)
+                    
 
 # Grafico de torta
 
