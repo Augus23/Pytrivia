@@ -101,7 +101,9 @@ fig_bar.update_layout(
     title = "Cantidad de aeropuertos por Provincia de tipo " + opcion,
     xaxis_title = 'Provincia',
     yaxis_title = 'Cantidad',
-    xaxis = dict(tickangle=45)
+    xaxis = dict(tickangle=45),
+    plot_bgcolor='rgba(0,0,0,0)',
+    paper_bgcolor='rgba(0,0,0,0)'
 )
 
 st.plotly_chart(fig_bar)
@@ -123,6 +125,8 @@ grafico_torta.update_layout(
     title_x=0.5,  # Centrar el título horizontalmente
     width=800,
     height=600,
+    plot_bgcolor='rgba(0,0,0,0)',
+    paper_bgcolor='rgba(0,0,0,0)',
     font=dict(size=14)
     )
 
