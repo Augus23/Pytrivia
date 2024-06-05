@@ -81,5 +81,4 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
         st.session_state.game_state["saved"] = False
         st.experimental_rerun()
     if st.button("Ver ranking"):
-        del st.session_state["game_state"]
         st.switch_page("pages/04Ranking.py") # acomodar link
