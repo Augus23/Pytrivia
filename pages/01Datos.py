@@ -7,6 +7,7 @@ import paths
 import numpy as np
 import folium
 from streamlit_folium import st_folium
+from graphics import mapas
 
 st.markdown(
     """ 
@@ -22,9 +23,13 @@ st.markdown(
     """, 
     unsafe_allow_html=True
 )
+
 df_airports = pd.read_csv(paths.airports_route)
 df_lakes = pd.read_csv(paths.lakes_route)
 
+config = {
+    'displayModeBar': False  # Ocultar la barra de herramientas
+}
 
 m = folium.Map(
     location=(-35.457606, -65.346856),
@@ -47,32 +52,13 @@ opcion_alto = st.checkbox("Alto")
 opcion = []
 
 if opcion_bajo:
-    opcion.append("bajo")
+    opcion.append(1)
 if opcion_medio:
-    opcion.append("medio")
+    opcion.append(2)
 if opcion_alto:
-    opcion.append("alto")
+    opcion.append(3)
 
-def definir_color(elevation):
-    """ Esta..."""
-    match elevation:
-        case 'bajo':
-            return 'blue'
-        case 'medio':
-            return 'green'
-        case 'alto':
-            return 'red'
-
-def add_marker(row, option):
-    color = definir_color(row['elevation_name'])
-    if row['elevation_name'] in option:
-        folium.Marker(
-        [row['latitude_deg'], row['longitude_deg']],
-        popup=row['name'],
-        icon=folium.Icon(color=color)
-        ).add_to(m)
-
-coordenadas.apply(add_marker, option = opcion, axis=1)
+coordenadas.apply(mapas.add_marker, option = opcion, axis=1)
 
 st_folium(m, width=700, height=700)
 
@@ -98,22 +84,14 @@ opcion_chico = st.checkbox("chico")
 opcion = []
 
 if opcion_chico:
-    opcion.append("chico")
+    opcion.append(1)
 if opcion_medio:
-    opcion.append("medio")
+    opcion.append(2)
 if opcion_grande:
-    opcion.append("Grande")
+    opcion.append(3)
 
 
-def definir_color(tamaño):
-    """ Esta..."""
-    match tamaño:
-        case 'chico':
-            return 'blue'
-        case 'medio':
-            return 'green'
-        case 'Grande':
-            return 'red'
+
 
 mapa = folium.Map(
     location=(-35.457606, -65.346857),
@@ -122,17 +100,8 @@ mapa = folium.Map(
     name = 'Mapa de lagos'
 )
 
-def add_marker(row, option):
-    color = definir_color(row[3])
-    if row[3] in option:
-        folium.Marker(
-        [row[1], row[2]],
-        popup=row[0],
-        icon=folium.Icon(color=color)
-        ).add_to(mapa)
- 
 for lake in info_lakes:
-    add_marker(lake,opcion)
+    mapas.add_marker(lake,opcion)
 
 st_folium(mapa, width=700, height=700)
 
@@ -169,7 +138,7 @@ fig_bar.update_layout(
     paper_bgcolor='rgba(0,0,0,0)'
 )
 
-st.plotly_chart(fig_bar)
+st.plotly_chart(fig_bar, config=config)
                     
 
 # Grafico de torta
@@ -201,7 +170,7 @@ grafico_torta.update_traces(
     textposition='inside'
 )
 
-st.plotly_chart(grafico_torta)
+st.plotly_chart(grafico_torta, config=config)
 
 # Grafico de burbujas
 
@@ -230,7 +199,7 @@ if opcion_burbujas == "Lagos por provincia":
             size=12,
             color="Black"
         ))
-    st.plotly_chart(bubble_charts)
+    st.plotly_chart(bubble_charts, config=config)
 else:
     df_airports = df_airports.groupby('prov_name').size().reset_index(name = 'Airports')
 
@@ -251,4 +220,4 @@ else:
             color="Black"
     ))
 
-    st.plotly_chart(df_airports_bubbles)
+    st.plotly_chart(df_airports_bubbles, config=config)
