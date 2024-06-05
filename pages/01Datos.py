@@ -36,7 +36,7 @@ m = folium.Map(
 )
 
 st.header("Conociendo nuestros datos")
-st.subheader("Seleccione una elevacion para mostrar en el mapa")
+st.subheader("Seleccione una elevacion de aeropuerto para mostrar en el mapa")
 
 # mapa de aeropuertos
 
@@ -84,8 +84,9 @@ df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, A
 
 provincias = df_airports['prov_name'].unique()
 
-opcion = st.selectbox("Seleccione el tipo de aeropuerto que quiere saber sobre su cantidad por provincia: " , 
-                      ["Chico","Medio","Grande"])
+st.subheader("Seleccione la o las elevaciones que quiere ver en el grafico de barras")
+
+opcion = st.selectbox("",["Chico","Medio","Grande"])
 
 if opcion == "Chico":
     tipo_aeropuerto = "small_airport"
@@ -113,6 +114,8 @@ st.plotly_chart(fig_bar)
 
 # Grafico de torta
 
+st.subheader("Seleccione los tipos de lagos que quiere ver en el grafio de torta")
+
 df_lakes_pie = df_lakes.groupby('Sup tamaño')['Ubicación'].nunique()
 
 labels = df_lakes_pie.index
@@ -139,6 +142,9 @@ grafico_torta.update_traces(
 st.plotly_chart(grafico_torta)
 
 # Grafico de burbujas
+
+st.subheader("Grafico de burbujas")
+
 df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
 
 bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
@@ -148,6 +154,8 @@ bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
 st.plotly_chart(bubble_charts)
 
 # mapa de lagos
+
+st.subheader("Seleccione un tamaño de lago para mostrar en el mapa")
 
 info_lakes = []
 
