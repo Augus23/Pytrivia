@@ -74,7 +74,7 @@ def add_marker(row, option):
 
 coordenadas.apply(add_marker, option = opcion, axis=1)
 
-st_folium(m, width=700, height=1000)
+st_folium(m, width=700, height=500)
 
 df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
 
@@ -123,7 +123,7 @@ grafico_torta.update_layout(
     title="Grafico de torta dataset de lagos",
     title_font=dict(size=20),
     title_x=0.5,  # Centrar el título horizontalmente
-    width=800,
+    width=700,
     height=600,
     plot_bgcolor='rgba(0,0,0,0)',
     paper_bgcolor='rgba(0,0,0,0)',
