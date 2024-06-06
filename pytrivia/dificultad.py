@@ -49,12 +49,8 @@ def juego(usuario,pregunta,respuestas,incorrectas):
                     1
                     for i in range(5)
                     if (
-                    es_flotante(st.session_state.game_state['resp_usuario'][i]) and 
-                    es_flotante(respuestas[i]) and 
-                    float(st.session_state.game_state['resp_usuario'][i]) == float(respuestas[i])
-                ) or (not es_flotante(st.session_state.game_state['resp_usuario'][i]) and
-                    st.session_state.game_state['resp_usuario'][i].strip().upper() == respuestas[i].strip().upper()
-                )
+                    evaluar(st.session_state.game_state['resp_usuario'][i],respuestas[i])
+                ) or (no_numeros(st.session_state.game_state['resp_usuario'][i],respuestas[i]))
             )
             dif = st.session_state.game_state["user"].dif
             st.session_state.game_state["user"].cant = cant * puntaje[dif]
@@ -77,13 +73,8 @@ def juego(usuario,pregunta,respuestas,incorrectas):
                     1
                     for i in range(5)
                         if (
-                        es_flotante(st.session_state.game_state['resp_usuario'][i]) and 
-                        es_flotante(respuestas[i]) and 
-                        float(st.session_state.game_state['resp_usuario'][i]) == float(respuestas[i])
-                        ) or (
-                        not es_flotante(st.session_state.game_state['resp_usuario'][i]) and
-                        st.session_state.game_state['resp_usuario'][i].strip().upper() == respuestas[i].strip().upper()
-                        )
+                        evaluar(st.session_state.game_state['resp_usuario'][i],respuestas[i])
+                ) or (no_numeros(st.session_state.game_state['resp_usuario'][i],respuestas[i]))
                         )
             dif = st.session_state.game_state["user"].dif
             st.session_state.game_state["user"].cant = cant * puntaje[dif]
@@ -118,3 +109,9 @@ def es_flotante(cadena):
         return True
     except ValueError:
         return False
+def evaluar(respuestas,resp_usuario):
+    return( es_flotante(respuestas) and es_flotante(resp_usuario) 
+           and float(respuestas) == float(resp_usuario))
+def no_numeros(respuestas,resp_usuario):
+    return(not es_flotante(resp_usuario) and not es_flotante(respuestas)
+           and respuestas.strip().upper() and resp_usuario.strip().upper())

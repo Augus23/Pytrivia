@@ -23,11 +23,11 @@ if "game_state" in st.session_state and st.session_state.game_state["state"] != 
         st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
         st.write("Pistas:")
         st.write(st.session_state.game_state["preguntas"][i])
-        if (dificultad.es_flotante(st.session_state.game_state['resp_usuario'][i]) and 
-            dificultad.es_flotante(st.session_state.game_state['respuestas_correctas'][i]) and 
-            float(st.session_state.game_state['resp_usuario'][i]) == float(st.session_state.game_state['respuestas_correctas'][i])
-            ) or (not dificultad.es_flotante(st.session_state.game_state['resp_usuario'][i]) and
-                st.session_state.game_state['resp_usuario'][i].strip().upper() == st.session_state.game_state['respuestas_correctas'][i].strip().upper()
+        if (dificultad.evaluar(
+            st.session_state.game_state['resp_usuario'][i],
+            st.session_state.game_state['respuestas_correctas'][i])
+            )or (dificultad.no_numeros(st.session_state.game_state['resp_usuario'][i],
+                                        st.session_state.game_state['respuestas_correctas'][i])
             ):
             
             mensaje = dificultad.mensajeCorrecto(st.session_state.game_state["resp_usuario"][i])
@@ -53,21 +53,14 @@ st.write(f'Top {ranks} jugadores:')
 if boton and Dificultad != None:
     mask = df_rank.dif==Dificultad
     df_reduced = df_rank[mask].copy()
-    df_reduced = df_reduced.sort_values(by='cant',ascending=False)
-    df_reduced = df_reduced.reset_index(drop=True)
-    df_reduced.index = df_reduced.index + 1
-    row_colu = df_reduced.shape
-    if row_colu[0] > ranks:
-        st.dataframe(df_reduced.head(ranks))
-    else:
-        st.dataframe(df_reduced)
 else:
     df_reduced = df_rank.copy()
-    df_reduced = df_reduced.sort_values(by='cant',ascending=False)
-    df_reduced = df_reduced.reset_index(drop=True)
-    df_reduced.index = df_reduced.index + 1
-    row_colu = df_reduced.shape
-    if row_colu[0] > ranks:
-        st.dataframe(df_reduced.head(ranks))
-    else:
-        st.dataframe(df_reduced)
+
+df_reduced = df_reduced.sort_values(by='cant',ascending=False)
+df_reduced = df_reduced.reset_index(drop=True)
+df_reduced.index = df_reduced.index + 1
+row_colu = df_reduced.shape
+if row_colu[0] > ranks:
+    st.dataframe(df_reduced.head(ranks))
+else:
+    st.dataframe(df_reduced)

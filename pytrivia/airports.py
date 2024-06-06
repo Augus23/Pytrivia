@@ -23,11 +23,11 @@ def preguntasair(dificultad):
             for i in range(5):
                 nombre_columna = df_reduced_var.columns[colu_rep[0][i]]
                 iteraciones = df_reduced_var[nombre_columna].nunique()
-                iteraciones-=1
-                if(iteraciones < 5):
+                iteraciones -= 1
+                if(iteraciones < 3):
                     incorrectas = gen_quest.gen_facil(df_reduced_var,preg_resp[0],colu_rep[1],colu_rep[0][i],iteraciones)
                 else:
-                    incorrectas = gen_quest.gen_facil(df_reduced_var,preg_resp[0],colu_rep[1],colu_rep[0][i],5)
+                    incorrectas = gen_quest.gen_facil(df_reduced_var,preg_resp[0],colu_rep[1],colu_rep[0][i],3)
                 preg_resp.append(incorrectas)
         case 'Medio':
             pistas = []
