@@ -13,7 +13,7 @@ def generate(df_reduced_var: pd.DataFrame):
     filas_repetidas = []
     respuestas = []
     columnas = []
-    for i in range(5):
+    for i in range(0,5):
         pregunta = {}
         colu = random.choice(range(filasycolu[1])) 
         row = random.choice(range(filasycolu[0])) 
@@ -28,7 +28,7 @@ def generate(df_reduced_var: pd.DataFrame):
         preguntas.append(pregunta)
     return [respuestas,preguntas],[columnas,filas_repetidas]
 
-def gen_facil(df_reduced_var: pd.DataFrame,filas_repetidas:int,columnas,respuestas):
+def gen_facil(df_reduced_var: pd.DataFrame,respuesta,filas_repetidas,columnas,iteracioness):
     """Genera las demas opciones para la dificultad facil. La cual consta
     de seleccionar la opcion correcta. Por parámetro recibe: Las filas y columnas
     de el datafreme, el dataframe reducido, las filas repetidas. Para no repetir
@@ -38,10 +38,10 @@ def gen_facil(df_reduced_var: pd.DataFrame,filas_repetidas:int,columnas,respuest
     for j in range(5): # Si la dif es facil selecciono preguntas para acompañar a la original y que el usuario seleccione
         aux = []
         row = random.choice(range(filasycolu[0]))
-        while row in filas_repetidas or df_reduced_var.iloc[row,columnas[j]] in respuestas:
+        while row in filas_repetidas or df_reduced_var.iloc[row,columnas] in respuesta:
             row = random.choice(range(filasycolu[0]))
         filas_repetidas.append(row)
-        aux.append(df_reduced_var.iloc[row,columnas[j]])
+        aux.append(df_reduced_var.iloc[row,columnas])
         incorrectas.append(aux)
     return incorrectas
 
@@ -49,6 +49,7 @@ def gen_medium(respuesta):
     """Este Modulo genera lo que se debe mostrar en el juego cuando
     el usuario selecciona la dificultad media, Mostrando la primera y ultima letra
     si es una palabra, y un rango de valores si es un numero"""
+    word_displayed = ''
     if isinstance(respuesta, numbers.Number): # Pregunto si es un numero
         if respuesta < 10  :
             word_displayed = 'El numero se encuentra entre los valores 0 y 20'
@@ -58,6 +59,7 @@ def gen_medium(respuesta):
             word_displayed = f'El numero se encuentra entre los valores {respuesta - 10} y {respuesta + 20}'
         else:
             word_displayed = f'El numero se encuentra entre los valores {respuesta - 70} y {respuesta + 80}'
+        
     elif all(char in string.ascii_letters + ' ' for char in respuesta):
         # Pregunto si todos los car que la componen son letras o tienen un espacio en blanco
         # Porque por ejem, los nombres tienen espacios en blanco o los nombres de ciudades 
@@ -73,5 +75,6 @@ def gen_medium(respuesta):
             else:
                 letra.append("_")
         word_displayed = "".join(letra)
+        word_displayed +=f' Y tiene  {len(respuesta)} letras'
     return word_displayed
 

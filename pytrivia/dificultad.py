@@ -32,9 +32,65 @@ def juego(usuario,pregunta,respuestas,incorrectas):
             st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
             st.experimental_rerun()
     elif usuario.dif == "Medio": 
-        st.write(f"{pregunta[0]}")
-        st.write(incorrectas[0])
-        st.text_input("Su respuesta")
+        with st.form("Inicia el juego!"):
+            for i in range(5):
+                st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
+                st.write("Pistas:")
+                st.write(pregunta[i])
+                st.write(incorrectas[i])
+                resp_usuario = st.text_input("Respuesta",key=f"pregunta_{i}")
+                if len(st.session_state.game_state['resp_usuario']) < 5:
+                    st.session_state.game_state['resp_usuario'].append(resp_usuario)
+                else:
+                    st.session_state.game_state['resp_usuario'][i] = resp_usuario
+            submit_button = st.form_submit_button("Enviar")
+        if submit_button:
+            cant = sum(
+                    1
+                    for i in range(5)
+                    if (
+                    es_flotante(st.session_state.game_state['resp_usuario'][i]) and 
+                    es_flotante(respuestas[i]) and 
+                    float(st.session_state.game_state['resp_usuario'][i]) == float(respuestas[i])
+                ) or (not es_flotante(st.session_state.game_state['resp_usuario'][i]) and
+                    st.session_state.game_state['resp_usuario'][i].strip().upper() == respuestas[i].strip().upper()
+                )
+            )
+            dif = st.session_state.game_state["user"].dif
+            st.session_state.game_state["user"].cant = cant * puntaje[dif]
+            st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
+            st.experimental_rerun()
+    else:
+        with st.form("Inicia el juego!"):
+            for i in range(5):
+                st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
+                st.write("Pistas:")
+                st.write(pregunta[i])
+                resp_usuario = st.text_input("Respuesta",key=f"pregunta_{i}")
+                if len(st.session_state.game_state['resp_usuario']) < 5:
+                    st.session_state.game_state['resp_usuario'].append(resp_usuario)
+                else:
+                    st.session_state.game_state['resp_usuario'][i] = resp_usuario
+            submit_button = st.form_submit_button("Enviar")
+        if submit_button:
+            cant = sum(
+                    1
+                    for i in range(5)
+                        if (
+                        es_flotante(st.session_state.game_state['resp_usuario'][i]) and 
+                        es_flotante(respuestas[i]) and 
+                        float(st.session_state.game_state['resp_usuario'][i]) == float(respuestas[i])
+                        ) or (
+                        not es_flotante(st.session_state.game_state['resp_usuario'][i]) and
+                        st.session_state.game_state['resp_usuario'][i].strip().upper() == respuestas[i].strip().upper()
+                        )
+                        )
+            dif = st.session_state.game_state["user"].dif
+            st.session_state.game_state["user"].cant = cant * puntaje[dif]
+            st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
+            st.experimental_rerun()
+
+                
 
 def mensajeCorrecto(respuesta):
      """Esta funcion devuelve un mensaje con un fondo verde.
@@ -55,3 +111,10 @@ def mensajeIncorrecto(incorrecta):
         </div>
         """
     return mensaje
+
+def es_flotante(cadena):
+    try:
+        float(cadena)
+        return True
+    except ValueError:
+        return False

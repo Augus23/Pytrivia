@@ -11,7 +11,7 @@ st.markdown(
     """
     <style>
     .stApp {
-        background-color: rgb(167, 143, 66);;
+        background-color: #5D6E1E;;
     }
     </style>
     """,
@@ -76,9 +76,16 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
             # Escribir los datos del usuario
             writer.writerow(user)
         st.session_state.game_state["saved"] = True
-    if st.button("Volver a jugar"):
-        st.session_state.game_state["state"] = "NUEVO"
-        st.session_state.game_state["saved"] = False
-        st.experimental_rerun()
-    if st.button("Ver ranking"):
-        st.switch_page("pages/04Ranking.py") # acomodar link
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        if st.button("Volver a jugar",args=(50,50)):
+            st.session_state.game_state["state"] = "NUEVO"
+            st.session_state.game_state["saved"] = False
+            st.experimental_rerun()
+    with col2:
+        if st.button("Ver ranking"):
+            st.switch_page("pages/04Ranking.py") # acomodar link
+    with col3:
+        if st.button("Cerrar Sesión"):
+            del st.session_state['game_state']
+            st.experimental_rerun()

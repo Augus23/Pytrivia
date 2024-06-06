@@ -13,7 +13,7 @@ st.markdown(
     """ 
     <style>
     .stApp {
-        background-color: black;
+        background-color: #5BA8A0;
         color: black;
     }
      .stMarkdown p {

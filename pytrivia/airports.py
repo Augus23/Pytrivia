@@ -19,7 +19,16 @@ def preguntasair(dificultad):
     preg_resp,colu_rep = gen_quest.generate(df_reduced_var)
     match dificultad:
         case 'Facil':
-            preg_resp.append(gen_quest.gen_facil(df_reduced_var,colu_rep[1],colu_rep[0],preg_resp[0]))
+
+            for i in range(5):
+                nombre_columna = df_reduced_var.columns[colu_rep[0][i]]
+                iteraciones = df_reduced_var[nombre_columna].nunique()
+                iteraciones-=1
+                if(iteraciones < 5):
+                    incorrectas = gen_quest.gen_facil(df_reduced_var,preg_resp[0],colu_rep[1],colu_rep[0][i],iteraciones)
+                else:
+                    incorrectas = gen_quest.gen_facil(df_reduced_var,preg_resp[0],colu_rep[1],colu_rep[0][i],5)
+                preg_resp.append(incorrectas)
         case 'Medio':
             pistas = []
             for resp in preg_resp[0]:

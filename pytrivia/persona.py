@@ -16,4 +16,4 @@ class Persona():
         self._email = mail
     
     def __str__(self) :
-        return (f"Su nombre es {self.email} y la cantidad de respuestas correctas fue {self.cant}")
+        return (f"Su nombre es {self.email} y su puntaje fue {self.cant}")

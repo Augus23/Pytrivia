@@ -19,7 +19,8 @@ def iniciar(usuario): #"Censo","Conectividad a internet","Aeropuertos","Ciudades
             resp_quest = airports.preguntasair(dif)
             st.session_state.game_state["respuestas_correctas"] = resp_quest[0]
             st.session_state.game_state["preguntas"] = resp_quest[1]
-            st.session_state.game_state["incorrectas"] = resp_quest[2]
+            if dif != 'Dificil':
+                st.session_state.game_state["incorrectas"] = resp_quest[2]
         case "Ciudades":
             route = paths.cities_route
     st.session_state.game_state["state"] = "EN_PROCESO"
