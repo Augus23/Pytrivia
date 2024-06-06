@@ -50,7 +50,7 @@ with st.form("Selecciona segun que dificultad te gustaría ver el Ranking"):
     Dificultad = st.selectbox("Dificultades",['Facil','Medio','Dificil'],index=None)
     boton = st.form_submit_button("Solicitar")
 st.write(f'Top {ranks} jugadores:')
-if boton:
+if boton and Dificultad != None:
     mask = df_rank.dif==Dificultad
     df_reduced = df_rank[mask].copy()
     df_reduced = df_reduced.sort_values(by='cant',ascending=False)
