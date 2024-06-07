@@ -28,21 +28,19 @@ def generate(df_reduced_var: pd.DataFrame):
         preguntas.append(pregunta)
     return [respuestas,preguntas],[columnas,filas_repetidas]
 
-def gen_facil(df_reduced_var: pd.DataFrame,respuesta,filas_repetidas,columnas,iteracioness):
+def gen_facil(df_reduced_var: pd.DataFrame,respuesta,filas_repetidas,columnas,iteraciones):
     """Genera las demas opciones para la dificultad facil. La cual consta
     de seleccionar la opcion correcta. Por parámetro recibe: Las filas y columnas
     de el datafreme, el dataframe reducido, las filas repetidas. Para no repetir
     respuestas. Las columnas donde se sacaron las respuestas. Y las respuestas correctas"""
     filasycolu = df_reduced_var.shape
     incorrectas = []
-    for j in range(5): # Si la dif es facil selecciono preguntas para acompañar a la original y que el usuario seleccione
-        aux = []
+    for j in range(iteraciones): # Si la dif es facil selecciono preguntas para acompañar a la original y que el usuario seleccione
         row = random.choice(range(filasycolu[0]))
         while row in filas_repetidas or df_reduced_var.iloc[row,columnas] in respuesta:
             row = random.choice(range(filasycolu[0]))
         filas_repetidas.append(row)
-        aux.append(df_reduced_var.iloc[row,columnas])
-        incorrectas.append(aux)
+        incorrectas.append(df_reduced_var.iloc[row,columnas])
     return incorrectas
 
 def gen_medium(respuesta):
@@ -56,9 +54,9 @@ def gen_medium(respuesta):
         elif respuesta < 20:
             word_displayed = 'El numero se encuentra entre los valores 0 y 40'
         elif respuesta < 100:
-            word_displayed = f'El numero se encuentra entre los valores {respuesta - 10} y {respuesta + 20}'
+            word_displayed = f'El numero se encuentra entre los valores {respuesta - random.randint(10,90)} y {respuesta + random.randint(10,90)}'
         else:
-            word_displayed = f'El numero se encuentra entre los valores {respuesta - 70} y {respuesta + 80}'
+            word_displayed = f'El numero se encuentra entre los valores {respuesta - random.randint(40,100)} y {respuesta + random.randint(30,140)}'
         
     elif all(char in string.ascii_letters + ' ' for char in respuesta):
         # Pregunto si todos los car que la componen son letras o tienen un espacio en blanco

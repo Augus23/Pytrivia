@@ -13,9 +13,11 @@ def juego(usuario,pregunta,respuestas,incorrectas):
                 st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
                 st.write("Pistas:")
                 st.write(pregunta[i])
+                opciones = [respuestas[i]]
+                opciones.extend(incorrectas[i])
                 resp_usuario = st.radio( # Muesta las opciones posibles
                     f"Respuesta {i + 1}",
-                    [incorrectas[i][0],respuestas[i]],
+                    opciones,
                     index=None,
                     key=f"pregunta_{i}"
                 )
@@ -104,14 +106,22 @@ def mensajeIncorrecto(incorrecta):
     return mensaje
 
 def es_flotante(cadena):
+    """Este modulo comprueba si el parametro recibido,
+    es un numero flotante o no. Si lo es, devuelve true, si no
+    false."""
     try:
         float(cadena)
         return True
     except ValueError:
         return False
 def evaluar(respuestas,resp_usuario):
+    """Evalua si los parametros recibidos no son cadenas de caracteres
+    Para poder convertirlos a numeros flotantes y comprobar si son
+    iguales."""
     return( es_flotante(respuestas) and es_flotante(resp_usuario) 
            and float(respuestas) == float(resp_usuario))
 def no_numeros(respuestas,resp_usuario):
+    """Evalua si los parametros recibidos no son numeros flotantes
+    y si son iguales."""
     return(not es_flotante(resp_usuario) and not es_flotante(respuestas)
            and respuestas.strip().upper() and resp_usuario.strip().upper())
