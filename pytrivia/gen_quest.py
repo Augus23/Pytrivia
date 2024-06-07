@@ -37,7 +37,9 @@ def gen_facil(df_reduced_var: pd.DataFrame,respuesta,filas_repetidas,columnas,it
     incorrectas = []
     for j in range(iteraciones): # Si la dif es facil selecciono preguntas para acompañar a la original y que el usuario seleccione
         row = random.choice(range(filasycolu[0]))
-        while row in filas_repetidas or df_reduced_var.iloc[row,columnas] in respuesta:
+        while (row in filas_repetidas 
+               or df_reduced_var.iloc[row,columnas] in respuesta
+               or df_reduced_var.iloc[row,columnas] in incorrectas):
             row = random.choice(range(filasycolu[0]))
         filas_repetidas.append(row)
         incorrectas.append(df_reduced_var.iloc[row,columnas])
