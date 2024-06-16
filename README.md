@@ -6,7 +6,12 @@ apartado sobre la informacion de dataframes de la republica Argentina
 
 ## :hammer: Funcionalidades del proyecto
 
-- `Inicio`: Descripción de la funcionalidad del juego- `Datos`: Gráficos, tablas y mapas sobre los lagos y aeropuertos Argentinos- `Juego`: juego Pytrivia!- `Formulario de registro`: Resgitros de usuarios- `Ranking`: Top 15 usuarios con mayor puntaje- `Estadisticas`: Información estadística obtenida del uso del juego
+- `Inicio`: Descripción de la funcionalidad del juego
+- `Datos`: Gráficos, tablas y mapas sobre los lagos y aeropuertos Argentinos
+- `Juego`: juego Pytrivia!
+- `Formulario de registro`: Resgitros de usuarios
+- `Ranking`: Top 15 usuarios con mayor puntaje
+- `Estadisticas`: Información estadística obtenida del uso del juego
 
 ## 📁 Acceso al proyecto
 
