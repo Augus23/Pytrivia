@@ -124,4 +124,4 @@ def no_numeros(respuestas,resp_usuario):
     """Evalua si los parametros recibidos no son numeros flotantes
     y si son iguales."""
     return(not es_flotante(resp_usuario) and not es_flotante(respuestas)
-           and respuestas.strip().upper() and resp_usuario.strip().upper())
+           and respuestas.strip().upper() == resp_usuario.strip().upper())
