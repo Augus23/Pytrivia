@@ -2,7 +2,7 @@ import paths
 import pandas as pd
 from pytrivia import gen_quest
 
-def generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var:pd.DataFrame):
+def generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var):
     match dificultad:
         case 'Facil':
             inco = []
