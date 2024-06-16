@@ -32,7 +32,7 @@ generos = df_rank.groupby('dif')
 groupo = df_rank.groupby('dif') # Agrupo por dificultad
 df_nuevo = groupo.agg(
     cantidad=('cant', 'size'), #Contavilizo la cantidad por cada dificultad
-    promedio=('cant', 'mean') # Calculo promedio por dificultad
+    promedio=('puntaje', 'mean') # Calculo promedio por dificultad
 )
 st.subheader("En la siguiente tabla se ve la cantidad de jugadores que eligio cada dificultad")
 st.subheader("Y a su vez, el promedio de puntaje por dificultad")
@@ -40,7 +40,7 @@ st.dataframe(df_nuevo) # Imprimo mi dataframe
 
 # Inciso 10
 st.subheader('Los usuarios en racha son estos ')
-mask = df_rank[['date','cant']].apply(cumple_dias,axis=1,fecha_actual=datetime.now())
+mask = df_rank[['date','puntaje']].apply(cumple_dias,axis=1,fecha_actual=datetime.now())
 df_reduced = df_rank.loc[mask]
 df_reduced = df_reduced.sort_values(by='cant',ascending=False)
 df_reduced = df_reduced.reset_index(drop=True)
@@ -49,6 +49,7 @@ replace_columns = {
         '_email':'Usuario', 'date': 'Fecha de partida', 
         'tem': 'Tematica',
         'dif':'Dificultad',
-        'cant':'Puntaje'}
+        'cant':'Respuestas',
+        'puntaje': 'Puntaje'}
 df_final = df_reduced.rename(columns=replace_columns)
 st.dataframe(df_final)

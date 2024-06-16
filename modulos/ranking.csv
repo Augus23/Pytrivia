@@ -1,38 +1,37 @@
-_email,date,tem,dif,cant
-massi@hotmail.com,2024-05-30 17:46:39.943285,Aeropuertos,Facil,0
-Massiparzanese@gmail.com,2024-06-02 22:19:48.117303,Aeropuertos,Facil,4
-Massiparzanese@gmail.com,2024-06-05 09:47:44.250276,Aeropuertos,Facil,2
-Robert@gmail.com,2024-06-05 09:54:07.348818,Aeropuertos,Facil,2
-Robert@gmail.com,2024-06-05 09:54:07.348818,Aeropuertos,Facil,2
-roche@mail.,2024-06-05 10:23:47.065976,Aeropuertos,Facil,0
-Pedro_magliano@hotmal.com,2024-06-05 12:51:06.536041,Aeropuertos,Facil,3
-Robert@gmail.com,2024-06-05 12:55:56.052655,Aeropuertos,Facil,4
-Robert@gmail.com,2024-06-05 13:03:33.991556,Aeropuertos,Facil,5
-roche@mail.,2024-06-05 13:05:26.096843,Aeropuertos,Facil,0
-roche@mail.,2024-06-05 13:05:26.096843,Aeropuertos,Facil,0
-roche@mail.,2024-06-05 13:19:39.104089,Aeropuertos,Facil,5
-Pedro_magliano@hotmal.com,2024-06-05 13:40:35.877979,Aeropuertos,Facil,3
-roche@mail.,2024-06-05 18:59:01.350147,Aeropuertos,Facil,4
-Pedro_magliano@hotmal.com,2024-06-05 19:01:26.828069,Aeropuertos,Facil,0
-hola@hola.hola,2024-06-05 12:19:50.950728,Aeropuertos,Facil,0
-massi@hotmail.com,2024-06-06 08:50:41.587474,Aeropuertos,Dificil,0
-massi@hotmail.com,2024-06-06 09:05:06.223767,Aeropuertos,Dificil,2
-roche@mail.,2024-06-06 09:50:56.917175,Aeropuertos,Dificil,4
-massi@hotmail.com,2024-06-06 10:17:26.281229,Aeropuertos,Facil,5
-hola@hola.hola,2024-06-06 10:18:32.169150,Aeropuertos,Facil,4
-roche@mail.,2024-06-06 10:18:53.623893,Aeropuertos,Medio,4.5
-massi@hotmail.com,2024-06-06 10:22:05.225695,Aeropuertos,Dificil,0
-massi@hotmail.com,2024-06-06 10:22:05.225695,Aeropuertos,Dificil,4
-massi@hotmail.com,2024-06-06 10:22:05.225695,Aeropuertos,Dificil,2
-massi@hotmail.com,2024-06-06 10:28:22.659482,Aeropuertos,Facil,5
-roche@mail.,2024-06-06 10:28:40.162649,Aeropuertos,Medio,4.5
-massi@hotmail.com,2024-06-06 10:41:16.950788,Aeropuertos,Medio,3.0
-roche@mail.,2024-06-06 10:47:36.190811,Aeropuertos,Medio,3.0
-roche@mail.,2024-06-06 10:52:08.768539,Aeropuertos,Facil,4
-Pedro_magliano@hotmal.com,2024-06-06 16:36:27.354897,Aeropuertos,Facil,3
-Pedro_magliano@hotmal.com,2024-06-06 16:39:13.774837,Aeropuertos,Medio,3.0
-Pedro_magliano@hotmal.com,2024-06-06 16:57:16.984705,Aeropuertos,Dificil,0
-massi@hotmail.com,2024-06-06 20:53:50.694904,Aeropuertos,Facil,5
-Pedro_magliano@hotmal.com,2024-06-16 10:51:40.416931,Aeropuertos,Facil,3
-roche@mail.,2024-06-13 18:04:31.190249,Aeropuertos,Medio,3.0
-Pedro_magliano@hotmal.com,2024-06-16 10:53:57.944800,Aeropuertos,Facil,0
+_email,date,tem,dif,cant,puntaje,gen
+hola@hola.hola,2024-06-16 11:36:15.351828,Aeropuertos,Facil,5,5,Masculino
+Massiparzanese@gmail.com,2024-06-16 11:37:01.687413,Aeropuertos,Dificil,2,4,Masculino
+Robert@gmail.com,2024-06-16 11:38:48.845548,Aeropuertos,Medio,2,3.0,No binario
+hola@hola.hola,2024-06-16 11:42:50.348972,Aeropuertos,Medio,0,0.0,Masculino
+hola@hola.hola,2024-06-16 11:42:50.348972,Aeropuertos,Medio,0,0.0,Masculino
+hola@hola.hola,2024-06-16 11:42:50.348972,Aeropuertos,Medio,0,0.0,Masculino
+hola@hola.hola,2024-06-16 11:42:50.348972,Aeropuertos,Medio,0,0.0,Masculino
+hola@hola.hola,2024-06-16 11:42:50.348972,Aeropuertos,Medio,0,0.0,Masculino
+Robert@gmail.com,2024-06-16 11:48:28.302121,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 11:59:47.648772,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 11:59:47.648772,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 11:59:47.648772,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:02:57.885087,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:02:57.885087,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:02:57.885087,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:02:57.885087,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario
+Robert@gmail.com,2024-06-16 12:10:48.940641,Aeropuertos,Medio,0,0.0,No binario

@@ -1,12 +1,25 @@
 import streamlit as st
 
+def enviar_boton(cant):
+    """Este modulo se encarga de cargar la cantidad de respuestas 
+    correctas por el usuario y el puntaje segun su dificultad.
+    Ademas actualiza el session state con la informacion antes dicha
+    y hace un experimental_rerun para dirigirnos a otro estado del juego"""
+
+    puntaje = {"Facil":1,"Medio":1.5,"Dificil":2}
+    dif = st.session_state.game_state["user"].dif
+    st.session_state.game_state["user"].cant = cant
+    st.session_state.game_state["user"].puntaje = cant * puntaje[dif]
+    st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
+    st.experimental_rerun()
+    
 def juego(usuario,pregunta,respuestas,incorrectas):
     """Este modulo se encargaria del juego, dependiendo de la dificultad
     elegida, se podría usar para todos los temas. Recibe como parametros:
     el usuario,la pregunta, el nro de la pregunta, una lista de las respuestas
     de las 5 preguntas y las 5 posibilidades para la dif facil, que son incorrectas"""
+    
     cant = 0
-    puntaje = {"Facil":1,"Medio":1.5,"Dificil":2}
     if usuario.dif == "Facil": 
         with st.form("Inicia el juego!"):
             for i in range(5):
@@ -29,10 +42,7 @@ def juego(usuario,pregunta,respuestas,incorrectas):
             submit_button = st.form_submit_button("Enviar")
         if submit_button:
             cant = sum(1 for i in range(5) if st.session_state.game_state['resp_usuario'][i] == respuestas[i])
-            dif = st.session_state.game_state["user"].dif
-            st.session_state.game_state["user"].cant = cant * puntaje[dif]
-            st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
-            st.experimental_rerun()
+            enviar_boton(cant)
     elif usuario.dif == "Medio": 
         with st.form("Inicia el juego!"):
             for i in range(5):
@@ -54,10 +64,7 @@ def juego(usuario,pregunta,respuestas,incorrectas):
                     evaluar(st.session_state.game_state['resp_usuario'][i],respuestas[i])
                 ) or (no_numeros(st.session_state.game_state['resp_usuario'][i],respuestas[i]))
             )
-            dif = st.session_state.game_state["user"].dif
-            st.session_state.game_state["user"].cant = cant * puntaje[dif]
-            st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
-            st.experimental_rerun()
+            enviar_boton(cant)
     else:
         with st.form("Inicia el juego!"):
             for i in range(5):
@@ -78,12 +85,7 @@ def juego(usuario,pregunta,respuestas,incorrectas):
                         evaluar(st.session_state.game_state['resp_usuario'][i],respuestas[i])
                 ) or (no_numeros(st.session_state.game_state['resp_usuario'][i],respuestas[i]))
                         )
-            dif = st.session_state.game_state["user"].dif
-            st.session_state.game_state["user"].cant = cant * puntaje[dif]
-            st.session_state.game_state["state"] = "MOSTRAR_PUNTAJE"
-            st.experimental_rerun()
-
-                
+            enviar_boton(cant)
 
 def mensajeCorrecto(respuesta):
      """Esta funcion devuelve un mensaje con un fondo verde.
@@ -114,12 +116,14 @@ def es_flotante(cadena):
         return True
     except ValueError:
         return False
+    
 def evaluar(respuestas,resp_usuario):
     """Evalua si los parametros recibidos no son cadenas de caracteres
     Para poder convertirlos a numeros flotantes y comprobar si son
     iguales."""
     return( es_flotante(respuestas) and es_flotante(resp_usuario) 
            and float(respuestas) == float(resp_usuario))
+
 def no_numeros(respuestas,resp_usuario):
     """Evalua si los parametros recibidos no son numeros flotantes
     y si son iguales."""

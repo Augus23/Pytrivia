@@ -56,7 +56,7 @@ if boton and Dificultad != None:
 else:
     df_reduced = df_rank.copy()
 
-df_reduced = df_reduced.sort_values(by='cant',ascending=False)
+df_reduced = df_reduced.sort_values(by='puntaje',ascending=False)
 df_reduced = df_reduced.reset_index(drop=True)
 df_reduced.index = df_reduced.index + 1
 row_colu = df_reduced.shape
