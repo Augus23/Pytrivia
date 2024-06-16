@@ -1,4 +1,5 @@
 import streamlit as st
+import random
 
 def enviar_boton(cant):
     """Este modulo se encarga de cargar la cantidad de respuestas 

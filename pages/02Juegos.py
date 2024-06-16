@@ -87,7 +87,7 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
             st.experimental_rerun()
     with col2:
         if st.button("Ver ranking"):
-            st.switch_page("pages/04Ranking.py") # acomodar link
+            st.switch_page("pages/04Ranking.py")
     with col3:
         if st.button("Cerrar Sesión"):
             del st.session_state['game_state']

@@ -64,3 +64,7 @@ if row_colu[0] > ranks:
     st.dataframe(df_reduced.head(ranks))
 else:
     st.dataframe(df_reduced)
+
+if "game_state" in st.session_state and st.session_state.game_state["state"] != "NO_CREADO":
+    if st.button('Volver al juego'):
+        st.switch_page("pages/02Juegos.py")
