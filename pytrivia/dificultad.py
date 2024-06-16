@@ -22,13 +22,21 @@ def juego(usuario,pregunta,respuestas,incorrectas):
     
     cant = 0
     if usuario.dif == "Facil": 
+        if 'opciones_mezcladas' not in st.session_state:
+            st.session_state.opciones_mezcladas = []
         with st.form("Inicia el juego!"):
             for i in range(5):
                 st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
                 st.write("Pistas:")
                 st.write(pregunta[i])
-                opciones = [respuestas[i]]
-                opciones.extend(incorrectas[i])
+                # Verifica si las opciones ya están almacenadas en el estado de la sesión
+                if len(st.session_state.opciones_mezcladas) < 5:
+                    opciones = [respuestas[i]]
+                    opciones.extend(incorrectas[i])
+                    random.shuffle(opciones)
+                    st.session_state.opciones_mezcladas.append(opciones)
+                else:
+                    opciones = st.session_state.opciones_mezcladas[i]
                 resp_usuario = st.radio( # Muesta las opciones posibles
                     f"Respuesta {i + 1}",
                     opciones,
@@ -43,6 +51,7 @@ def juego(usuario,pregunta,respuestas,incorrectas):
             submit_button = st.form_submit_button("Enviar")
         if submit_button:
             cant = sum(1 for i in range(5) if st.session_state.game_state['resp_usuario'][i] == respuestas[i])
+            st.session_state['opciones_mezcladas'] = []
             enviar_boton(cant)
     elif usuario.dif == "Medio": 
         with st.form("Inicia el juego!"):

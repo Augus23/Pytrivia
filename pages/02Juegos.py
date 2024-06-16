@@ -20,7 +20,7 @@ st.markdown(
 )
 
 if "game_state" not in st.session_state:
-    st.session_state["game_state"] = {
+    st.session_state['game_state'] = {
         "state": "NO_CREADO",
         "user": None,
         "respuestas_correctas": [],

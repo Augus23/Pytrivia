@@ -15,7 +15,7 @@ def iniciar(usuario): #"Censo","Conectividad a internet","Aeropuertos","Ciudades
         case "Censo":
             resp_quest = tematicas.preguntascenso(dif)
         case "Conectividad a internet":
-            resp_quest = tematicas.preguntasconec(dif) #falta editar las columnas
+            resp_quest = tematicas.preguntasconec(dif)
         case "Aeropuertos":
             resp_quest = tematicas.preguntasair(dif)
         case "Ciudades":
@@ -25,4 +25,4 @@ def iniciar(usuario): #"Censo","Conectividad a internet","Aeropuertos","Ciudades
     if dif != 'Dificil':
         st.session_state.game_state["incorrectas"] = resp_quest[2]
     st.session_state.game_state["state"] = "EN_PROCESO"
-    st.rerun()
+    st.experimental_rerun()

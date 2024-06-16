@@ -61,7 +61,7 @@ def preguntasair(dificultad):
 def preguntasconec(dificultad):
     route = paths.conectivity_route
     df_conec = pd.read_csv(route)
-    df_reduced_var = df_conec[[]].copy() # Falta editar
+    df_reduced_var = df_conec[['Provincia','Localidad','4G','FIBRAOPTICA']].copy()
     df_reduced_var = df_reduced_var.dropna() # Me desago de las filas con valores Nulos
     preg_resp,colu_rep = gen_quest.generate(df_reduced_var)
     generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var)
