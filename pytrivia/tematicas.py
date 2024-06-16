@@ -9,7 +9,6 @@ def generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var):
             for i in range(5):
                 nombre_columna = df_reduced_var.columns[colu_rep[0][i]]
                 iteraciones = df_reduced_var[nombre_columna].nunique()
-                print(iteraciones)
                 iteraciones = iteraciones - 1
                 if(iteraciones < 2):
                     incorrectas = gen_quest.gen_facil(df_reduced_var,preg_resp[0],colu_rep[1],colu_rep[0][i],iteraciones)
