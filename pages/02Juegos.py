@@ -18,7 +18,13 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-
+st.sidebar.markdown("### Seccion Juegos")
+st.sidebar.markdown("""
+   Bienvenido al juego. En dicha sección podras 
+   participar de pytrivia, en el cual posees multiples
+   temáticas para jugar. Junto con varias
+   dificultades.
+""")
 if "game_state" not in st.session_state:
     st.session_state['game_state'] = {
         "state": "NO_CREADO",

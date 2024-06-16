@@ -9,7 +9,7 @@ def cumple_dias(fila,fecha_actual):
     o igual a 7"""
     ok = False
     fecha_fila = fila['date'] = pd.to_datetime(fila['date'])
-    cant = fila.cant
+    cant = fila.puntaje
     diferencia_dias = (fecha_actual - fecha_fila).days
     if int(diferencia_dias) <=7 and cant> 0:
         ok = True
@@ -42,7 +42,7 @@ st.dataframe(df_nuevo) # Imprimo mi dataframe
 st.subheader('Los usuarios en racha son estos ')
 mask = df_rank[['date','puntaje']].apply(cumple_dias,axis=1,fecha_actual=datetime.now())
 df_reduced = df_rank.loc[mask]
-df_reduced = df_reduced.sort_values(by='cant',ascending=False)
+df_reduced = df_reduced.sort_values(by='puntaje',ascending=False)
 df_reduced = df_reduced.reset_index(drop=True)
 df_reduced.index = df_reduced.index + 1
 replace_columns = {
