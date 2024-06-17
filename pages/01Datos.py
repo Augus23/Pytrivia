@@ -13,17 +13,22 @@ st.markdown(
     """ 
     <style>
     .stApp {
-        background-color: black;
-        color: black;
+        background-color: #5BA8A0;
+        color: white;
     }
      .stMarkdown p {
-        color: black;
+        color: white;
     }
     </style>
     """, 
     unsafe_allow_html=True
 )
-
+st.sidebar.markdown("### Seccion Datos")
+st.sidebar.markdown("""
+   Aquí encontraras la informacion de los datos
+   utilizados para el juego. Donde podrás interactuar
+   con mapas, graficos y más
+""")
 df_airports = pd.read_csv(paths.airports_route)
 df_lakes = pd.read_csv(paths.lakes_route)
 

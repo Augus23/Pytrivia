@@ -1,0 +1,55 @@
+import pandas as pd
+import paths
+import streamlit as st
+from datetime import datetime
+def cumple_dias(fila,fecha_actual):
+    """Este modulo recibe 2 fechas en formato datetime, lo que hace
+    es: extrae las fechas sin las horas, y hace la diferencia entre
+    ambas, y retorna true si la diferencia entre ambas es menor
+    o igual a 7"""
+    ok = False
+    fecha_fila = fila['date'] = pd.to_datetime(fila['date'])
+    cant = fila.puntaje
+    diferencia_dias = (fecha_actual - fecha_fila).days
+    if int(diferencia_dias) <=7 and cant> 0:
+        ok = True
+    return ok
+        
+
+
+
+route = paths.rank_route # Me traigo la ruta de mi archivo.csv
+df_rank= pd.read_csv(route) 
+
+# Inciso 8
+generos = df_rank.groupby('dif') 
+
+
+
+#Aqui hago uno de los incisos de imprimir estadisticas
+# Inciso 9
+
+groupo = df_rank.groupby('dif') # Agrupo por dificultad
+df_nuevo = groupo.agg(
+    cantidad=('cant', 'size'), #Contavilizo la cantidad por cada dificultad
+    promedio=('puntaje', 'mean') # Calculo promedio por dificultad
+)
+st.subheader("En la siguiente tabla se ve la cantidad de jugadores que eligio cada dificultad")
+st.subheader("Y a su vez, el promedio de puntaje por dificultad")
+st.dataframe(df_nuevo) # Imprimo mi dataframe
+
+# Inciso 10
+st.subheader('Los usuarios en racha son estos ')
+mask = df_rank[['date','puntaje']].apply(cumple_dias,axis=1,fecha_actual=datetime.now())
+df_reduced = df_rank.loc[mask]
+df_reduced = df_reduced.sort_values(by='puntaje',ascending=False)
+df_reduced = df_reduced.reset_index(drop=True)
+df_reduced.index = df_reduced.index + 1
+replace_columns = {
+        '_email':'Usuario', 'date': 'Fecha de partida', 
+        'tem': 'Tematica',
+        'dif':'Dificultad',
+        'cant':'Respuestas',
+        'puntaje': 'Puntaje'}
+df_final = df_reduced.rename(columns=replace_columns)
+st.dataframe(df_final)
