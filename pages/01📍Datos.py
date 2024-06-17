@@ -31,6 +31,15 @@ st.header("Conociendo nuestros datos")
 df_airports = pd.read_csv(paths.airports_route)
 df_lakes = pd.read_csv(paths.lakes_route)
 
+
+# reemplazo por un nombre mas corto para que se vea mejor en el grafico
+df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
+
+df_airports['prov_name'] = df_airports['prov_name'].replace('Buenos Aires, Ciudad Autónoma de','CABA')
+
+df_lakes['Ubicación'] = df_lakes['Ubicación'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
+
+
 mapas.crear_mapas(df_lakes, df_airports)
 
 barras.crear_barra(df_lakes, df_airports)

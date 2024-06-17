@@ -3,35 +3,76 @@ import plotly.graph_objects as go
 
 def crear_torta(df_lakes, df_airports):
 
-    st.subheader("Seleccione los tipos de lagos que quiere ver en el grafio de torta")
+    opcion = st.selectbox("",["Lagos" , "Aeropuertos"])
 
-    df_lakes_pie = df_lakes.groupby('Sup tamaño')['Ubicación'].nunique()
+    if opcion == "Lagos":
+        st.subheader("Lagos por provincia")
 
-    labels = df_lakes_pie.index
-    values = df_lakes_pie.values
+        df_lakes_pie = df_lakes.groupby('Ubicación')['Sup tamaño'].nunique()
 
-    grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,
-                            hoverinfo= 'all')] )
+        labels = df_lakes_pie.index
+        values = df_lakes_pie.values
 
-    grafico_torta.update_layout(
-        title="Grafico de torta dataset de lagos",
-        title_font=dict(size=20),
-        title_x=0.5,  # Centrar el título horizontalmente
-        width=700,
-        height=600,
-        plot_bgcolor='rgba(0,0,0,0)',
-        paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(size=14)
+        grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,
+                                hoverinfo= 'all')] )
+
+        grafico_torta.update_layout(
+            title="Grafico de torta dataset de lagos",
+            title_font=dict(size=20),
+            title_x=0.5,  # Centrar el título horizontalmente
+            width=700,
+            height=600,
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            font=dict(size=14)
+            )
+
+        colors = ['gold', 'mediumturquoise', 'darkorange']
+        grafico_torta.update_traces(
+            marker=dict(colors=colors),
+            textposition='inside'
         )
 
-    colors = ['gold', 'mediumturquoise', 'darkorange']
-    grafico_torta.update_traces(
-        marker=dict(colors=colors),
-        textposition='inside'
-    )
+        config = {
+        'displayModeBar': False  # Ocultar la barra de herramientas
+        }
 
-    config = {
-    'displayModeBar': False  # Ocultar la barra de herramientas
-    }
+        st.plotly_chart(grafico_torta, config=config)
+    else:
 
-    st.plotly_chart(grafico_torta, config=config)
+        # Agrupo por provincia la cantidad de aeropuertos con los que cuenta
+        df_airports_pie = df_airports.groupby('prov_name')['name'].nunique()
+
+        st.subheader("Aeropuertos por provincia")
+
+        # Las etiquetas del grafico van a ser el tipo de elevacion
+        labels = df_airports_pie.index
+
+        # Los porcentajes del grafico son en funcion de la cantidad de aeropuertos con determinado tipo de elevacion
+        values = df_airports_pie.values
+
+        grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,
+                                hoverinfo= 'all')] )
+
+        grafico_torta.update_layout(
+            title="Grafico de torta dataset de Aeropuertos",
+            title_font=dict(size=20),
+            title_x=0.5,  # Centrar el título horizontalmente
+            width=700,
+            height=600,
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            font=dict(size=14)
+            )
+
+        colors = ['blueviolet', 'violetred', 'blue']
+        grafico_torta.update_traces(
+            marker=dict(colors=colors),
+            textposition='inside'
+        )
+
+        config = {
+        'displayModeBar': False  # Ocultar la barra de herramientas
+        }
+
+        st.plotly_chart(grafico_torta, config=config)
