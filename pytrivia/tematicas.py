@@ -85,3 +85,19 @@ def preguntasciudades(dificultad):
     preg_resp,colu_rep = gen_quest.generate(df_reduced_var)
     generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var)
     return preg_resp # Devuelvo una lista con las respuestas de las 5 preguntas y las 5 preg.
+
+def preguntas_generales(dificultad,route,mask:list,reemplazo = None):
+    """Se encarga de generar las preguntas para cualquier Dataset.
+    Por parametro recibe la ruta del dataset, las columnas a 
+    utilizar, y en cualquier caso, los nombres que se quieren
+    reemplazar de las columnas"""
+    
+    df_general = pd.read_csv(route)
+    df_reduced_var = df_general[mask].copy()
+    df_reduced_var = df_reduced_var.dropna() # Me desago de las filas con valores Nulos
+    if reemplazo is not None: # Cambio los nombres de las columnas
+        df_reduced_var.rename(columns=reemplazo,inplace=True)
+    
+    preg_resp,colu_rep = gen_quest.generate(df_reduced_var)
+    generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var)
+    return preg_resp # Devuelvo una lista con las respuestas de las 5 preguntas y las 5 preg.
