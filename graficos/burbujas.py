@@ -3,15 +3,18 @@ import plotly.express as px
 import pandas as pd
 import paths
 
-def crear_burbuja():
-
-    df_lakes = pd.read_csv(paths.lakes_route)
+def crear_burbuja(df_lakes, df_airports):
 
     st.subheader("Grafico de burbujas")
 
     opcion_burbujas = st.selectbox("Seleccione la tematica del grafico" , ["Lagos por provincia" , "Aeropuertos por provincia"])
 
+    config = {
+        'displayModeBar': False  # Ocultar la barra de herramientas
+        }
+
     if opcion_burbujas == "Lagos por provincia":
+
         df_lakes['Ubicación'] = df_lakes['Ubicación'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
 
         df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
@@ -32,13 +35,11 @@ def crear_burbuja():
                 size=12,
                 color="Black"
             ))
-        
-        config = {
-        'displayModeBar': False  # Ocultar la barra de herramientas
-        }
-        
+
         st.plotly_chart(bubble_charts, config=config)
+    
     else:
+
         df_airports = df_airports.groupby('prov_name').size().reset_index(name = 'Airports')
 
         df_airports_bubbles = px.scatter(df_airports,x="prov_name", y="Airports",

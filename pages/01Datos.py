@@ -1,5 +1,7 @@
 import streamlit as st
 from graficos import mapas, barras, tortas, burbujas
+import paths
+import pandas as pd
 
 st.markdown(
     """ 
@@ -26,10 +28,13 @@ st.sidebar.markdown("""
 
 st.header("Conociendo nuestros datos")
 
-mapas.crear_mapas()
+df_airports = pd.read_csv(paths.airports_route)
+df_lakes = pd.read_csv(paths.lakes_route)
 
-barras.crear_barra()
+mapas.crear_mapas(df_lakes, df_airports)
+
+barras.crear_barra(df_lakes, df_airports)
                     
-tortas.crear_torta()
+tortas.crear_torta(df_lakes, df_airports)
 
-burbujas.crear_burbuja()
+burbujas.crear_burbuja(df_lakes, df_airports)

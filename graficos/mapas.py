@@ -4,7 +4,7 @@ import streamlit as st
 import pandas as pd
 from streamlit_folium import st_folium
 
-def crear_mapas():
+def crear_mapas(df_lakes, df_airports):
 
     def definir_color(valor):
         """ Esta..."""
@@ -34,9 +34,6 @@ def crear_mapas():
             ).add_to(mapa)
 
     st.subheader("Seleccione una elevacion de aeropuerto para mostrar en el mapa")
-
-    df_airports = pd.read_csv(paths.airports_route)
-    df_lakes = pd.read_csv(paths.lakes_route)
 
     m = folium.Map(
         location=(-35.457606, -65.346856),

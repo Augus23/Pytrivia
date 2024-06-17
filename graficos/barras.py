@@ -3,10 +3,7 @@ import plotly.graph_objects as go
 import pandas as pd
 import paths
 
-def crear_barra():
-
-    df_airports = pd.read_csv(paths.airports_route)
-    df_lakes = pd.read_csv(paths.lakes_route)
+def crear_barra(df_lakes, df_airports):
 
     df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
 
@@ -42,5 +39,5 @@ def crear_barra():
     config = {
     'displayModeBar': False  # Ocultar la barra de herramientas
     }
-    
+
     st.plotly_chart(fig_bar, config=config)

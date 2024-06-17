@@ -3,10 +3,7 @@ import plotly.graph_objects as go
 import pandas as pd
 import paths
 
-def crear_torta():
-    
-    df_airports = pd.read_csv(paths.airports_route)
-    df_lakes = pd.read_csv(paths.lakes_route)
+def crear_torta(df_lakes, df_airports):
 
     st.subheader("Seleccione los tipos de lagos que quiere ver en el grafio de torta")
 
