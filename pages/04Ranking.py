@@ -3,7 +3,7 @@ import paths
 import streamlit as st
 from pytrivia import dificultad
 import pandas as pd
-from pytrivia import dificultad
+
 route = paths.rank_route
 df_rank= pd.read_csv(route)
 
