@@ -1,0 +1,44 @@
+[
+    {
+        "Usuario":"Augusto",
+        "Nombre":"Augusto Laguna",
+        "Mail":"augus@tito.com",
+        "date":"1999-11-23",
+        "genero":"Masculino"
+    },
+    {
+        "Usuario":"Massi",
+        "Nombre":"Massimo Parzanese",
+        "Mail":"massi@mo.com",
+        "date":"2004-09-24",
+        "genero":"Masculino"
+    },
+    {
+        "Usuario":"Juan",
+        "Nombre":"Juan Roche",
+        "Mail":"juan@rocho.com",
+        "date":"2005-05-06",
+        "genero":"Masculino"
+    },
+    {
+        "Usuario":"Fran",
+        "Nombre":"Franco Turrin",
+        "Mail":"fran@turro.com",
+        "date":"2002-10-09",
+        "genero":"Masculino"
+    },
+    {
+        "Usuario":"prueba",
+        "Nombre":"prueba prueba",
+        "Mail":"prueba@prueba.com",
+        "date":"2002-07-17",
+        "genero":"No binario"
+    },
+    {
+        "Usuario":"Robertus",
+        "Nombre":"Rober god",
+        "Mail":"Robertinogod@gmail.com",
+        "date":"2002-07-17",
+        "genero":"Femenino"
+    }
+]
