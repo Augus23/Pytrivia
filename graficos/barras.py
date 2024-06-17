@@ -24,7 +24,7 @@ def crear_barra(df_lakes, df_airports):
     cantidades_por_provincia = df_airports_filtrado.groupby('prov_name').size().sort_values(ascending=False)
 
     fig_bar = go.Figure(data=go.Bar(x=cantidades_por_provincia.index, y=cantidades_por_provincia.values, 
-                        marker=dict(color='purple')))
+                        marker=dict(color='orange')))
 
     fig_bar.update_layout(
         title = "Cantidad de aeropuertos por Provincia de tipo " + opcion,
@@ -59,7 +59,7 @@ def crear_barra(df_lakes, df_airports):
     cantidades_por_provincia = df_lakes_filtrado.groupby('Ubicación').size().sort_values(ascending=False)
 
     fig_bar = go.Figure(data=go.Bar(x=cantidades_por_provincia.index, y=cantidades_por_provincia.values, 
-                        marker=dict(color='purple')))
+                        marker=dict(color='orange')))
     
     fig_bar.update_layout(
         title = "Cantidad de lagos con seuperficie de tipo " + opcion,
