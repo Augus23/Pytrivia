@@ -1,6 +1,6 @@
 import streamlit as st
 import paths
-from pytrivia import dificultad
+from pytrivia import preguntas_juego
 from pytrivia import tematicas
 from pytrivia import persona
 
