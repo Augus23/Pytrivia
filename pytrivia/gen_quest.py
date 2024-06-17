@@ -36,14 +36,17 @@ def gen_facil(df_reduced_var: pd.DataFrame,respuesta,filas_repetidas,columnas,it
     de el datafreme, el dataframe reducido, las filas repetidas. Para no repetir
     respuestas. Las columnas donde se sacaron las respuestas. Y las respuestas correctas"""
 
-    filasycolu = df_reduced_var.shape
     incorrectas = []
+    columna = df_reduced_var.columns[columnas]
+    df_aux = df_reduced_var.copy()
+    df_aux = df_aux[~df_aux[columna].isin(respuesta)]
+    filasycolu = df_aux.shape
     for j in range(iteraciones): # Si la dif es facil selecciono preguntas para acompañar a la original y que el usuario seleccione
         row = random.choice(range(filasycolu[0]))
-        while row in filas_repetidas or df_reduced_var.iloc[row,columnas] in respuesta:
+        while row in filas_repetidas:
             row = random.choice(range(filasycolu[0]))
         filas_repetidas.append(row)
-        incorrectas.append(df_reduced_var.iloc[row,columnas])
+        incorrectas.append(df_aux.iloc[row,columnas])
     return incorrectas
 
 def gen_medium(respuesta):

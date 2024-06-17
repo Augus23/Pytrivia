@@ -23,6 +23,11 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+st.sidebar.markdown("### Seccion Inicio")
+st.sidebar.markdown("""
+   Aquí encontraras datos sobre la página, la información
+   de cada sección y cómo navegar
+""")
 with st.container():
     st.subheader('Este juego consta de responder preguntas. La página cuenta con varias temáticas a la hora de jugar, siendo estas las siguientes:') 
     st.write('  • Lagos')

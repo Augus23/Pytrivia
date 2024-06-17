@@ -24,6 +24,10 @@ def generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var):
     
 
 def preguntaslagos(dificultad):
+    """Se encarga de generar las preguntas para los lagos, recibiendo la 
+    dificultad por parametro para ver que hacer a la hora de generar
+    posibles respuestas que no son correctas, o no. Depende del valor 
+    ingresado"""
     route = paths.lakes_route
     df_lagos = pd.read_csv(route)
     df_reduced_var = df_lagos[['Nombre','Ubicación','Profundidad máxima (m)','Profundidad media (m)']].copy()
@@ -78,6 +82,22 @@ def preguntasciudades(dificultad):
         'population': 'Poblacion en provincia',
         'population_proper':'Poblacion en ciudad'} # Cambio los nombres de las columnas
     df_reduced_var.rename(columns=replace_columns,inplace=True) # Con implace true para que se vea reflejado el cambio
+    preg_resp,colu_rep = gen_quest.generate(df_reduced_var)
+    generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var)
+    return preg_resp # Devuelvo una lista con las respuestas de las 5 preguntas y las 5 preg.
+
+def preguntas_generales(dificultad,route,mask:list,reemplazo = None):
+    """Se encarga de generar las preguntas para cualquier Dataset.
+    Por parametro recibe la ruta del dataset, las columnas a 
+    utilizar, y en cualquier caso, los nombres que se quieren
+    reemplazar de las columnas"""
+    
+    df_general = pd.read_csv(route)
+    df_reduced_var = df_general[mask].copy()
+    df_reduced_var = df_reduced_var.dropna() # Me desago de las filas con valores Nulos
+    if reemplazo is not None: # Cambio los nombres de las columnas
+        df_reduced_var.rename(columns=reemplazo,inplace=True)
+    
     preg_resp,colu_rep = gen_quest.generate(df_reduced_var)
     generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var)
     return preg_resp # Devuelvo una lista con las respuestas de las 5 preguntas y las 5 preg.

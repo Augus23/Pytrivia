@@ -17,6 +17,10 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+st.sidebar.markdown("### Seccion Ranking")
+st.sidebar.markdown("""Aqui encontrarás informacion sobre las partidas
+                    de cada persona que ha participado al menos
+                    1 vez en el juego pytrivia""")
 if "game_state" in st.session_state and st.session_state.game_state["state"] != "NO_CREADO":
     ranks = 5
     for i in range(5):
