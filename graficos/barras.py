@@ -8,7 +8,7 @@ def crear_barra(df_lakes, df_airports):
 
     # aeropuertos
 
-    st.subheader("Seleccione la elevacione que quiere ver en el grafico de barras")
+    st.subheader("Seleccione la elevacion que quiere ver en el grafico de barras")
 
     opcion = st.selectbox("",["Chico","Medio","Grande"])
 
@@ -19,12 +19,12 @@ def crear_barra(df_lakes, df_airports):
     elif opcion == "Grande":
         tipo_aeropuerto = "large_airport"
 
-    df_filtered = df_airports[df_airports['type'] == tipo_aeropuerto]
+    df_airports_filtrado = df_airports[df_airports['type'] == tipo_aeropuerto]
 
-    cantidades_por_provincia = df_filtered.groupby('prov_name').size().sort_values(ascending=False)
+    cantidades_por_provincia = df_airports_filtrado.groupby('prov_name').size().sort_values(ascending=False)
 
     fig_bar = go.Figure(data=go.Bar(x=cantidades_por_provincia.index, y=cantidades_por_provincia.values, 
-                        marker=dict(color='orange')))
+                        marker=dict(color='purple')))
 
     fig_bar.update_layout(
         title = "Cantidad de aeropuertos por Provincia de tipo " + opcion,
@@ -45,4 +45,33 @@ def crear_barra(df_lakes, df_airports):
 
     st.subheader('Seleccione el tipo de superficie que quiere ver en el grafico')
 
+    opcion = st.selectbox("",["Chico  ","Medio  ","Grande  "])
+
+    if opcion == "Chico  ":
+        tipo_superficie = "chico"
+    elif opcion == "Medio  ":
+        tipo_superficie = "medio"
+    elif opcion == "Grande  ":
+        tipo_superficie = "Grande"
+
+    df_lakes_filtrado = df_lakes[df_lakes['Sup tamaño'] == tipo_superficie]
+
+    cantidades_por_provincia = df_lakes_filtrado.groupby('Ubicación').size().sort_values(ascending=False)
+
+    fig_bar = go.Figure(data=go.Bar(x=cantidades_por_provincia.index, y=cantidades_por_provincia.values, 
+                        marker=dict(color='purple')))
     
+    fig_bar.update_layout(
+        title = "Cantidad de lagos con seuperficie de tipo " + opcion,
+        xaxis_title = 'Provincia',
+        yaxis_title = 'Cantidad',
+        xaxis = dict(tickangle=45),
+        plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='rgba(0,0,0,0)'
+    )
+
+    config = {
+    'displayModeBar': False  # Ocultar la barra de herramientas
+    }
+
+    st.plotly_chart(fig_bar, config=config)
