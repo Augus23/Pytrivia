@@ -40,8 +40,8 @@ def crear_torta(df_lakes, df_airports):
         st.plotly_chart(grafico_torta, config=config)
     else:
 
-        # Agrupo por tipo de elevacion, para obtener la cantidad de cada tipo
-        df_airports_pie = df_airports.groupby('prov_name')['elevation_name'].nunique()
+        # Agrupo por provincia la cantidad de aeropuertos con los que cuenta
+        df_airports_pie = df_airports.groupby('prov_name')['name'].nunique()
 
         st.subheader("Aeropuertos por provincia")
 

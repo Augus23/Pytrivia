@@ -2,6 +2,7 @@ import pandas as pd
 import paths
 import streamlit as st
 from datetime import datetime
+
 def cumple_dias(fila,fecha_actual):
     """Este modulo recibe 2 fechas en formato datetime, lo que hace
     es: extrae las fechas sin las horas, y hace la diferencia entre

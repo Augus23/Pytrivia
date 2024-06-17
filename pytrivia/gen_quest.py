@@ -11,9 +11,9 @@ def generate(df_reduced_var: pd.DataFrame):
 
     filasycolu = df_reduced_var.shape
     preguntas = []
-    filas_repetidas = []
     respuestas = []
     columnas = []
+    filas_repetidas = []
 
     for i in range(5):
         pregunta = {}
