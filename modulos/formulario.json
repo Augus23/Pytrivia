@@ -1,44 +1,44 @@
 [
     {
-        "Usuario": "Massi",
-        "Nombre": "Massi parza",
-        "Mail": "Massiparzanese@gmail.com",
-        "date": "2024-03-05",
-        "genero": "Masculino"
+        "Usuario":"Augusto",
+        "Nombre":"Augusto Laguna",
+        "Mail":"augus@tito.com",
+        "date":"1999-11-23",
+        "genero":"Masculino"
     },
     {
-        "Usuario": "R2D2",
-        "Nombre": "Coquimbo",
-        "Mail": "Robert@gmail.com",
-        "date": "2008-03-02",
-        "genero": "No binario"
+        "Usuario":"Massi",
+        "Nombre":"Massimo Parzanese",
+        "Mail":"massi@mo.com",
+        "date":"2004-09-24",
+        "genero":"Masculino"
     },
     {
-        "Usuario": "augustinho",
-        "Nombre": "augustolaguna",
-        "Mail": "hola@hola.hola",
-        "date": "1999-11-23",
-        "genero": "Masculino"
+        "Usuario":"Juan",
+        "Nombre":"Juan Roche",
+        "Mail":"juan@rocho.com",
+        "date":"2005-05-06",
+        "genero":"Masculino"
     },
     {
-        "Usuario": "rochche",
-        "Nombre": "juan roche",
-        "Mail": "roche@mail.",
-        "date": "2024-05-23",
-        "genero": "Masculino"
+        "Usuario":"Fran",
+        "Nombre":"Franco Turrin",
+        "Mail":"fran@turro.com",
+        "date":"2002-10-09",
+        "genero":"Masculino"
     },
     {
-        "Usuario": "asdsd",
-        "Nombre": "hola hola",
-        "Mail": "massi@hotmail.com",
-        "date": "2024-05-23",
-        "genero": "Masculino"
+        "Usuario":"prueba",
+        "Nombre":"prueba prueba",
+        "Mail":"prueba@prueba.com",
+        "date":"2002-07-17",
+        "genero":"No binario"
     },
     {
-        "Usuario": "Pedrocuca",
-        "Nombre": "Pedro Magliano",
-        "Mail": "Pedro_magliano@hotmal.com",
-        "date": "2024-05-30",
-        "genero": "Masculino"
+        "Usuario":"Robertus",
+        "Nombre":"Rober god",
+        "Mail":"Robertinogod@gmail.com",
+        "date":"2002-07-17",
+        "genero":"Femenino"
     }
 ]
