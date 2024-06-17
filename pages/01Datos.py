@@ -1,13 +1,9 @@
 import streamlit as st
-import matplotlib.pyplot as plt
 import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
 import paths
-import numpy as np
-import folium
-from streamlit_folium import st_folium
-from graphics import mapas
+from graficos import mapas
 
 st.markdown(
     """ 
@@ -29,86 +25,18 @@ st.sidebar.markdown("""
    utilizados para el juego. Donde podrás interactuar
    con mapas, graficos y más
 """)
+
 df_airports = pd.read_csv(paths.airports_route)
 df_lakes = pd.read_csv(paths.lakes_route)
+
+mapas.crearMapas()
 
 config = {
     'displayModeBar': False  # Ocultar la barra de herramientas
 }
 
-m = folium.Map(
-    location=(-35.457606, -65.346856),
-    control_scale=True,
-    zoom_start=5,
-    name = 'Mapa de Aeropuertos'
-)
-
 st.header("Conociendo nuestros datos")
 st.subheader("Seleccione una elevacion de aeropuerto para mostrar en el mapa")
-
-# mapa de aeropuertos
-
-coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name' , 'name']]
-
-opcion_bajo = st.checkbox("Bajo")
-opcion_medio = st.checkbox("Medio")
-opcion_alto = st.checkbox("Alto")
-
-opcion = []
-
-if opcion_bajo:
-    opcion.append(1)
-if opcion_medio:
-    opcion.append(2)
-if opcion_alto:
-    opcion.append(3)
-
-coordenadas.apply(mapas.add_marker, option = opcion, axis=1)
-
-st_folium(m, width=700, height=700)
-
-# mapa de lagos
-
-st.subheader("Seleccione un tamaño de lago para mostrar en el mapa")
-
-info_lakes = []
-
-for index,row in df_lakes.iterrows():
-    nombre = row['Nombre']
-    latitud, longitud = row['Coordenadas'].split('||')
-    tamaño = row['Sup tamaño']
-
-    info_lakes.append([nombre,float(latitud),float(longitud),tamaño]) 
-
-
-
-opcion_grande = st.checkbox("grande")
-opcion_medio = st.checkbox("medio")
-opcion_chico = st.checkbox("chico")
-
-opcion = []
-
-if opcion_chico:
-    opcion.append(1)
-if opcion_medio:
-    opcion.append(2)
-if opcion_grande:
-    opcion.append(3)
-
-
-
-
-mapa = folium.Map(
-    location=(-35.457606, -65.346857),
-    control_scale=True,
-    zoom_start=5,
-    name = 'Mapa de lagos'
-)
-
-for lake in info_lakes:
-    mapas.add_marker(lake,opcion)
-
-st_folium(mapa, width=700, height=700)
 
 # grafico de barras elevacion aeropuertos
 
