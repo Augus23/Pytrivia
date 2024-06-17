@@ -33,6 +33,8 @@ def crear_mapas():
             icon=folium.Icon(color=color)
             ).add_to(mapa)
 
+    st.subheader("Seleccione una elevacion de aeropuerto para mostrar en el mapa")
+
     df_airports = pd.read_csv(paths.airports_route)
     df_lakes = pd.read_csv(paths.lakes_route)
 
@@ -78,11 +80,9 @@ def crear_mapas():
         if tamaño:
             info_lakes.append([nombre,float(latitud),float(longitud),tamaño]) 
 
-
-
-    opcion_grande = st.checkbox("grande")
-    opcion_medio = st.checkbox("medio")
-    opcion_chico = st.checkbox("chico")
+    opcion_chico = st.checkbox("Chico")
+    opcion_medio = st.checkbox("Medio ")
+    opcion_grande = st.checkbox("Grande")
 
     opcion = []
 

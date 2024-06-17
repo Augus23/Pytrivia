@@ -2,7 +2,8 @@ import streamlit as st
 import plotly.express as px
 import pandas as pd
 import paths
-def crear_burbujas():
+
+def crear_burbuja():
 
     df_lakes = pd.read_csv(paths.lakes_route)
 
@@ -31,6 +32,11 @@ def crear_burbujas():
                 size=12,
                 color="Black"
             ))
+        
+        config = {
+        'displayModeBar': False  # Ocultar la barra de herramientas
+        }
+        
         st.plotly_chart(bubble_charts, config=config)
     else:
         df_airports = df_airports.groupby('prov_name').size().reset_index(name = 'Airports')
@@ -51,8 +57,5 @@ def crear_burbujas():
                 size=12,
                 color="Black"
         ))
-        config = {
-        'displayModeBar': False  # Ocultar la barra de herramientas
-        }
 
         st.plotly_chart(df_airports_bubbles, config=config)
