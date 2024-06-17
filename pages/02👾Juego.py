@@ -3,8 +3,8 @@ import paths
 import csv
 from pytrivia import persona as p
 from pytrivia import ingame 
-from pytrivia import dificultad
-import datetime
+from pytrivia import preguntas_juego
+from datetime import datetime
 import pandas as pd
 
 st.markdown(
@@ -48,22 +48,22 @@ if st.session_state.game_state["state"] == "NO_CREADO":
         genero = data.loc[data['Mail'] == usuario, 'genero'].values
         opcion = st.selectbox("Temática",["Lagos","Censo","Conectividad a internet","Aeropuertos","Ciudades"],index=None,placeholder="Seleccione tematica")
         if opcion != None:
-            dificultad = st.selectbox("Difucultad",["Facil","Medio","Dificil"],index=None,placeholder="Seleccione dificultad")   
-            if dificultad != None:
+            preguntas_juego = st.selectbox("Difucultad",["Facil","Medio","Dificil"],index=None,placeholder="Seleccione dificultad")   
+            if preguntas_juego != None:
                 jugar = st.button("Jugar")
                 if jugar:
-                    jugador = p.Persona(opcion,usuario,datetime.datetime.now(),dificultad,0,0,genero[0])
+                    jugador = p.Persona(opcion,usuario,datetime.datetime.now(),preguntas_juego,0,0,genero[0])
                     st.session_state.game_state["state"] = "NUEVO"
                     st.session_state.game_state["user"] = jugador
                     st.experimental_rerun()
     else: 
-        st.page_link("pages/03Formulario_de_Registro.py", label="Nuevo usuario", icon="📁")
+        st.page_link("pages/03👤Formulario_de_Registro.py", label="Nuevo usuario", icon="📁")
 
 elif st.session_state.game_state["state"] == "NUEVO":
     ingame.iniciar(st.session_state.game_state["user"])
     
 elif st.session_state.game_state["state"] == "EN_PROCESO":
-    dificultad.juego(
+    preguntas_juego.juego(
         st.session_state.game_state["user"],
         st.session_state.game_state["preguntas"],
         st.session_state.game_state["respuestas_correctas"],
@@ -74,8 +74,8 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
     st.write(f'Respuestas correctas: {st.session_state.game_state["respuestas_correctas"]}')
     st.write(st.session_state.game_state["resp_usuario"])
     st.write(st.session_state.game_state["user"])
+    user = vars(st.session_state['game_state']['user']) # Me lo crea en diccionario para guardar en csv
     if not st.session_state.game_state.get("saved", False):
-        user = vars(st.session_state['game_state']['user']) # Me lo crea en diccionario para guardar en csv
         with paths.rank_route.open(mode="a",newline='') as file:  # Usar modo "a" para agregar al archivo
             writer = csv.DictWriter(file,fieldnames=user.keys())    
             # Escribir el encabezado si el archivo está vacío
@@ -84,15 +84,23 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
             # Escribir los datos del usuario
             writer.writerow(user)
         st.session_state.game_state["saved"] = True
+    
+    df_rank = pd.read_csv(paths.rank_route)
+    df_reduced = df_rank.sort_values(by='puntaje', ascending=False).reset_index(drop=True)
+    df_reduced.index = df_reduced.index + 1
+    indice = df_reduced[pd.to_datetime(df_reduced['date']) == user['date']].index[0]
+    st.write(f'Tu posicion en el ranking mundial es {indice}!')
+
     col1, col2, col3 = st.columns(3)
     with col1:
         if st.button("Volver a jugar",args=(50,50)):
             st.session_state.game_state["state"] = "NUEVO"
+            st.session_state.game_state['user'].date = datetime.now()
             st.session_state.game_state["saved"] = False
             st.experimental_rerun()
     with col2:
         if st.button("Ver ranking"):
-            st.switch_page("pages/04Ranking.py")
+            st.switch_page("pages/04🥇Ranking.py")
     with col3:
         if st.button("Cerrar Sesión"):
             del st.session_state['game_state']
