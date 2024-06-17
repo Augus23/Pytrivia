@@ -9,10 +9,10 @@ st.markdown(
     <style>
     .stApp {
         background-color: #3B5284;
-        color: black;
+        color: white;
     }
      .stMarkdown p {
-        color: black;
+        color: white;
     }
     div.stButton > button {
         color: white ;
@@ -23,6 +23,11 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+st.sidebar.markdown("### Seccion Formulario de Registro")
+st.sidebar.markdown("- Todos los campos son obligatorios.")
+st.sidebar.markdown("""- Tu información personal será utilizada 
+                    únicamente con fines relacionados con nuestro servicio 
+                    y no será compartida con terceros sin tu consentimiento.""")
 st.header("Registro")
 with st.form("formulario:"):
     usuario = st.text_input('Nombre de Usuario',placeholder="Nombre de usuario")

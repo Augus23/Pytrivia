@@ -3,36 +3,72 @@ import paths
 import streamlit as st
 from pytrivia import dificultad
 import pandas as pd
+from pytrivia import dificultad
 route = paths.rank_route
 df_rank= pd.read_csv(route)
-for i in range(5):
-    st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
-    st.write("Pistas:")
-    st.write(st.session_state.game_state["preguntas"][i])
-    if st.session_state.game_state["resp_usuario"][i] == st.session_state.game_state["respuestas_correctas"][i]:
-        mensaje = dificultad.mensajeCorrecto(st.session_state.game_state["resp_usuario"][i])
-        st.write("Tu respuesta fue correcta")
-        st.markdown(mensaje,unsafe_allow_html=True)
-    else:
-        if pd.isna(st.session_state.game_state["resp_usuario"][i]):
-            mensaje = dificultad.mensajeIncorrecto("No hubo respuesta")
+
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-color: #5D6E1E;;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+st.sidebar.markdown("### Seccion Ranking")
+st.sidebar.markdown("""Aqui encontrarás informacion sobre las partidas
+                    de cada persona que ha participado al menos
+                    1 vez en el juego pytrivia""")
+if "game_state" in st.session_state and st.session_state.game_state["state"] != "NO_CREADO":
+    ranks = 5
+    for i in range(5):
+        st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
+        st.write("Pistas:")
+        st.write(st.session_state.game_state["preguntas"][i])
+        if (dificultad.evaluar(
+            st.session_state.game_state['resp_usuario'][i],
+            st.session_state.game_state['respuestas_correctas'][i])
+            )or (dificultad.no_numeros(st.session_state.game_state['resp_usuario'][i],
+                                        st.session_state.game_state['respuestas_correctas'][i])
+            ):
+            
+            mensaje = dificultad.mensajeCorrecto(st.session_state.game_state["resp_usuario"][i])
+            st.write("Tu respuesta fue correcta")
+            st.markdown(mensaje,unsafe_allow_html=True)
         else:
-            mensaje = dificultad.mensajeIncorrecto(st.session_state.game_state["resp_usuario"][i])
-        mensaje2 = dificultad.mensajeCorrecto(st.session_state.game_state["respuestas_correctas"][i])
-        st.write("La respuesta correcta era:")
-        st.markdown(mensaje2,unsafe_allow_html=True)
-        st.write("Tu respuesta fue:")
-        st.markdown(mensaje,unsafe_allow_html=True)
-    
+            if pd.isna(st.session_state.game_state["resp_usuario"][i]) or st.session_state.game_state["resp_usuario"][i] == "":
+                mensaje = dificultad.mensajeIncorrecto("No hubo respuesta")
+            else:
+                mensaje = dificultad.mensajeIncorrecto(st.session_state.game_state["resp_usuario"][i])
+            mensaje2 = dificultad.mensajeCorrecto(st.session_state.game_state["respuestas_correctas"][i])
+            st.write("La respuesta correcta es:")
+            st.markdown(mensaje2,unsafe_allow_html=True)
+            st.write("Tu respuesta fue:")
+            st.markdown(mensaje,unsafe_allow_html=True)
+else:
+    ranks = 15
+
 with st.form("Selecciona segun que dificultad te gustaría ver el Ranking"):
-    Dificultad = st.selectbox("Dificultades",['Facil','Medio','Dificil'] )
+    Dificultad = st.selectbox("Dificultades",['Facil','Medio','Dificil'],index=None)
     boton = st.form_submit_button("Solicitar")
-if boton:
+st.write(f'Top {ranks} jugadores:')
+if boton and Dificultad != None:
     mask = df_rank.dif==Dificultad
     df_reduced = df_rank[mask].copy()
-    df_reduced = df_reduced.sort_values(by='cant',ascending=False)
-    row_colu = df_reduced.shape
-    if row_colu[0] > 15:
-        st.dataframe(df_reduced).head(15)
-    else:
-        st.dataframe(df_reduced)
+else:
+    df_reduced = df_rank.copy()
+
+df_reduced = df_reduced.sort_values(by='puntaje',ascending=False)
+df_reduced = df_reduced.reset_index(drop=True)
+df_reduced.index = df_reduced.index + 1
+row_colu = df_reduced.shape
+if row_colu[0] > ranks:
+    st.dataframe(df_reduced.head(ranks))
+else:
+    st.dataframe(df_reduced)
+
+if "game_state" in st.session_state and st.session_state.game_state["state"] != "NO_CREADO":
+    if st.button('Volver al juego'):
+        st.switch_page("pages/02Juegos.py")
