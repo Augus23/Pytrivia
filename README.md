@@ -26,10 +26,10 @@ apartado sobre la informacion de dataframes de la republica Argentina
 Si queremos correr los incisos de jupyter desde un editor de codigo/texto, debemos abrir la carpeta del proyecto desde ahi, tener instaladas las extensiones en el editor, tanto de python como de jupyter. Y si queremos ejecutar Streamlit en la web para verlo, debemos ubicarnos donde esta el proyecto, abrir la consola que posean para el codigo(Power Shell, etc), activar nuevamente el entorno virtual y ejecutar el comando "streamlit run __init__.py"
 
 ## Integrantes:
-             Juan Andres Roche 46 636 885
-             Augusto Laguna 42 225 972
-             Massimo Parzanese 44 357 418
-             Franco Turrin 44 563 821
+            Juan Andres Roche 46 636 885
+            Augusto Laguna 42 225 972
+            Massimo Parzanese 44 357 418
+            Franco Turrin 44 563 821
 
 
 
