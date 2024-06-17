@@ -40,5 +40,12 @@
         "Mail": "Pedro_magliano@hotmal.com",
         "date": "2024-05-30",
         "genero": "Masculino"
+    },
+    {
+        "Usuario": "zizu ",
+        "Nombre": "zinedine zidane",
+        "Mail": "zinedine@gmail.com",
+        "date": "1976-02-18",
+        "genero": "No binario"
     }
 ]
