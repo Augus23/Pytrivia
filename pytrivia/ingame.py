@@ -12,7 +12,7 @@ def iniciar(usuario): #"Censo","Conectividad a internet","Aeropuertos","Ciudades
     match usuario.tem:
         case "Lagos":
             route = paths.lakes_route
-            columnas = ['Nombre','Ubicación','Profundidad máxima (m)','Profundidad media (m)']   
+            columnas = ['Nombre','Ubicación','Superficie (km²)','Sup tamaño']   
             # resp_quest = tematicas.preguntaslagos(dif)
             resp_quest = tematicas.preguntas_generales(dif,route,columnas)
         case "Censo":
