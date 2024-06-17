@@ -15,6 +15,8 @@ def crear_burbuja(df_lakes, df_airports):
 
     if opcion_burbujas == "Lagos por provincia":
 
+        # reemplazo por un nombre mas corto para que se vea mejor en el grafico
+
         df_lakes['Ubicación'] = df_lakes['Ubicación'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
 
         df_lakes_bubble = df_lakes.groupby('Ubicación').size().reset_index(name = 'Lagos')
@@ -39,6 +41,8 @@ def crear_burbuja(df_lakes, df_airports):
         st.plotly_chart(bubble_charts, config=config)
     
     else:
+        # reemplazo por un nombre mas corto para que se vea mejor en el grafico
+        df_airports['prov_name'] = df_airports['prov_name'].replace('Buenos Aires, Ciudad Autónoma de','CABA')
 
         df_airports = df_airports.groupby('prov_name').size().reset_index(name = 'Airports')
 
