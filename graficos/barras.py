@@ -4,10 +4,11 @@ import plotly.graph_objects as go
 def crear_barra(df_lakes, df_airports):
 
     df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
+    df_lakes['Ubicación']= df_lakes['Ubicación'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
 
-    provincias = df_airports['prov_name'].unique()
+    # aeropuertos
 
-    st.subheader("Seleccione la o las elevaciones que quiere ver en el grafico de barras")
+    st.subheader("Seleccione la elevacione que quiere ver en el grafico de barras")
 
     opcion = st.selectbox("",["Chico","Medio","Grande"])
 
@@ -23,7 +24,7 @@ def crear_barra(df_lakes, df_airports):
     cantidades_por_provincia = df_filtered.groupby('prov_name').size().sort_values(ascending=False)
 
     fig_bar = go.Figure(data=go.Bar(x=cantidades_por_provincia.index, y=cantidades_por_provincia.values, 
-                        marker=dict(color='green')))
+                        marker=dict(color='orange')))
 
     fig_bar.update_layout(
         title = "Cantidad de aeropuertos por Provincia de tipo " + opcion,
@@ -39,3 +40,9 @@ def crear_barra(df_lakes, df_airports):
     }
 
     st.plotly_chart(fig_bar, config=config)
+
+    # lagos
+
+    st.subheader('Seleccione el tipo de superficie que quiere ver en el grafico')
+
+    

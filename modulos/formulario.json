@@ -35,25 +35,10 @@
         "genero":"No binario"
     },
     {
-<<<<<<< HEAD
-        "Usuario": "Pedrocuca",
-        "Nombre": "Pedro Magliano",
-        "Mail": "Pedro_magliano@hotmal.com",
-        "date": "2024-05-30",
-        "genero": "Masculino"
-    },
-    {
-        "Usuario": "zizu ",
-        "Nombre": "zinedine zidane",
-        "Mail": "zinedine@gmail.com",
-        "date": "1976-02-18",
-        "genero": "No binario"
-=======
         "Usuario":"Robertus",
         "Nombre":"Rober god",
         "Mail":"Robertinogod@gmail.com",
         "date":"2002-07-17",
         "genero":"Femenino"
->>>>>>> aad672a43cee6ceb5688e6373d6d94340303ad1e
     }
 ]
