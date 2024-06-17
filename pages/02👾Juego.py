@@ -1,6 +1,5 @@
 import streamlit as st
 import paths
-import json
 import csv
 from pytrivia import persona as p
 from pytrivia import ingame 

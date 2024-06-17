@@ -1,9 +1,9 @@
 import streamlit as st
-import json
 from datetime import datetime
 import pandas as pd
 import paths
 from pytrivia import verificacion
+
 st.markdown(
     """
     <style>
