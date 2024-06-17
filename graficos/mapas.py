@@ -4,7 +4,7 @@ import streamlit as st
 import pandas as pd
 from streamlit_folium import st_folium
 
-def crearMapas():
+def crear_mapas():
 
     def definir_color(valor):
         """ Esta..."""

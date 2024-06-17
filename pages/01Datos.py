@@ -3,7 +3,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
 import paths
-from graficos import mapas
+from graficos import mapas, barras
 
 st.markdown(
     """ 
@@ -19,6 +19,7 @@ st.markdown(
     """, 
     unsafe_allow_html=True
 )
+
 st.sidebar.markdown("### Seccion Datos")
 st.sidebar.markdown("""
    Aquí encontraras la informacion de los datos
@@ -26,10 +27,10 @@ st.sidebar.markdown("""
    con mapas, graficos y más
 """)
 
+
 df_airports = pd.read_csv(paths.airports_route)
 df_lakes = pd.read_csv(paths.lakes_route)
 
-mapas.crearMapas()
 
 config = {
     'displayModeBar': False  # Ocultar la barra de herramientas
@@ -38,40 +39,11 @@ config = {
 st.header("Conociendo nuestros datos")
 st.subheader("Seleccione una elevacion de aeropuerto para mostrar en el mapa")
 
+mapas.crear_mapas()
+
 # grafico de barras elevacion aeropuertos
 
-df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
-
-provincias = df_airports['prov_name'].unique()
-
-st.subheader("Seleccione la o las elevaciones que quiere ver en el grafico de barras")
-
-opcion = st.selectbox("",["Chico","Medio","Grande"])
-
-if opcion == "Chico":
-    tipo_aeropuerto = "small_airport"
-elif opcion == "Medio":
-    tipo_aeropuerto = "medium_airport"
-elif opcion == "Grande":
-    tipo_aeropuerto = "large_airport"
-
-df_filtered = df_airports[df_airports['type'] == tipo_aeropuerto]
-
-cantidades_por_provincia = df_filtered.groupby('prov_name').size().sort_values(ascending=False)
-
-fig_bar = go.Figure(data=go.Bar(x=cantidades_por_provincia.index, y=cantidades_por_provincia.values, 
-                    marker=dict(color='green')))
-
-fig_bar.update_layout(
-    title = "Cantidad de aeropuertos por Provincia de tipo " + opcion,
-    xaxis_title = 'Provincia',
-    yaxis_title = 'Cantidad',
-    xaxis = dict(tickangle=45),
-    plot_bgcolor='rgba(0,0,0,0)',
-    paper_bgcolor='rgba(0,0,0,0)'
-)
-
-st.plotly_chart(fig_bar, config=config)
+barras.crear_barra()
                     
 
 # Grafico de torta
