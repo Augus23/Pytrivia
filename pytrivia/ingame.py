@@ -9,6 +9,7 @@ def iniciar(usuario): #"Censo","Conectividad a internet","Aeropuertos","Ciudades
     verificar la dificultad que eligio, y con un match, vemos que debemos
     hacer en caso de elegir determinada tematica"""
     dif = usuario.dif
+    resp_quest = []
     match usuario.tem:
         case "Lagos":
             route = paths.lakes_route

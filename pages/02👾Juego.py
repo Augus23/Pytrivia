@@ -4,7 +4,7 @@ import csv
 from pytrivia import persona as p
 from pytrivia import ingame 
 from pytrivia import preguntas_juego
-import datetime
+from datetime import datetime
 import pandas as pd
 
 st.markdown(
@@ -95,6 +95,7 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
     with col1:
         if st.button("Volver a jugar",args=(50,50)):
             st.session_state.game_state["state"] = "NUEVO"
+            st.session_state.game_state['user'].date = datetime.now()
             st.session_state.game_state["saved"] = False
             st.experimental_rerun()
     with col2:
