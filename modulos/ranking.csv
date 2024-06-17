@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 _email,date,tem,dif,cant,puntaje,gen
 hola@hola.hola,2024-06-16 11:36:15.351828,Aeropuertos,Facil,5,5,Masculino
 Massiparzanese@gmail.com,2024-06-16 11:37:01.687413,Aeropuertos,Dificil,2,4,Masculino
@@ -78,3 +79,5 @@ massi@hotmail.com,2024-06-16 23:16:31.875296,Ciudades,Medio,0,0.0,Masculino
 massi@hotmail.com,2024-06-17 00:20:26.303476,Conectividad a internet,Facil,0,0,Masculino
 zinedine@gmail.com,2024-06-17 09:52:18.251620,Censo,Medio,0,0.0,No binario
 zinedine@gmail.com,2024-06-17 09:52:18.251620,Censo,Medio,4,6.0,No binario
+=======
+>>>>>>> aad672a43cee6ceb5688e6373d6d94340303ad1e

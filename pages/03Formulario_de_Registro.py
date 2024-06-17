@@ -1,7 +1,7 @@
 import streamlit as st
 import json
 from datetime import datetime
-import os
+import pandas as pd
 import paths
 from pytrivia import verificacion
 st.markdown(
@@ -40,40 +40,29 @@ with st.form("formulario:"):
 if button:
     Resultado = verificacion.verificar_datos(nombre,usuario,mail)
     if Resultado[0]:
-        Person = {}
-        Person['Usuario'] = usuario
-        Person['Nombre'] = nombre
-        Person['Mail'] = mail
-        Person['date'] = str(date)
-        Person['genero'] = genero
+        person = {
+            'Usuario': usuario,
+            'Nombre': nombre,
+            'Mail': mail,
+            'date': str(date),
+            'genero': genero
+            }
         try:
-            form = open(paths.file_route)
+            data = pd.read_json(paths.file_route)
         except FileNotFoundError:
-            with paths.file_route.open(mode="w") as form:
-                Personas = []
-                Personas.append(Person)
-                json.dump(Personas,form,indent=4)
+            data = pd.DataFrame([person])
         else:
-            datos = list(json.load(form))
-            i = -1
-            for Per in range(len(datos)):
-                if Person['Mail'] == datos[Per]['Mail']:
-                    i = Per
-                    break
-            form.close()
-            if i == -1:
-                with paths.file_route.open(mode="w")as form:
-                    datos.append(Person)
-                    json.dump(datos,form,indent=4)
+            if person['Mail'] in data['Mail'].values:
+                index = data[data['Mail'] == person['Mail']].index[0]
+                data.at[index, 'Usuario'] = person['Usuario']
+                data.at[index, 'Nombre'] = person['Nombre']
+                data.at[index, 'date'] = person['date']
+                data.at[index, 'genero'] = person['genero']
             else:
-                with paths.file_route.open(mode="w")as form:
-                    Per = datos[i]
-                    Per['Nombre'] = Person['Nombre']
-                    Per['Usuario'] = Person['Usuario']
-                    Per['date'] = Person['date']
-                    Per['genero'] = Person['genero']
-                    datos[i] = Per
-                    json.dump(datos,form,indent=4)
+                new_data = pd.DataFrame([person])
+                data = pd.concat([data, new_data],ignore_index=True)
+                data['date'] = pd.to_datetime(data['date']).dt.strftime('%Y-%m-%d')
+        data.to_json(paths.file_route,orient='records',indent=4,date_format='iso')
     if(Resultado[0]):
         st.markdown(f''':green[{Resultado[1]}]''')
     else:
