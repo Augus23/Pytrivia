@@ -1,7 +1,5 @@
 import streamlit as st
 import plotly.graph_objects as go
-import pandas as pd
-import paths
 
 def crear_barra(df_lakes, df_airports):
 

@@ -1,7 +1,5 @@
 import folium
-import paths
 import streamlit as st
-import pandas as pd
 from streamlit_folium import st_folium
 
 def crear_mapas(df_lakes, df_airports):
