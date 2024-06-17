@@ -3,8 +3,6 @@ import plotly.graph_objects as go
 
 def crear_barra(df_lakes, df_airports):
 
-    df_airports['prov_name'] = df_airports['prov_name'].replace('Tierra del Fuego, Antártida e Islas del Atlántico Sur','Tierra del Fuego')
-
     provincias = df_airports['prov_name'].unique()
 
     st.subheader("Seleccione la o las elevaciones que quiere ver en el grafico de barras")
