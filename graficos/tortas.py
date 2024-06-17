@@ -1,5 +1,4 @@
 import streamlit as st
-import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
 import paths
@@ -35,7 +34,7 @@ def crear_torta():
         marker=dict(colors=colors),
         textposition='inside'
     )
-    
+
     config = {
     'displayModeBar': False  # Ocultar la barra de herramientas
     }
