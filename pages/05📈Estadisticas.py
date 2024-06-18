@@ -123,6 +123,8 @@ st.subheader(f'El promedio mensual es {prom_mensual}')
 
 #Inciso 5
 
+st.subheader('Top 10 usuarios')
+
 fechamin = st.date_input('fecha inferior ',
                          min_value=datetime(1900,1,1), max_value=datetime.today())
 fechamax = st.date_input('fecha superior ',
