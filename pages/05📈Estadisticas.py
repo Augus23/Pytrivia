@@ -42,7 +42,7 @@ st.subheader("Y a su vez, el promedio de puntaje por dificultad")
 st.dataframe(df_nuevo) # Imprimo mi dataframe
 
 # Inciso 10
-st.subheader('Los usuarios en racha son estos ')
+st.subheader('🔥 Usuarios en racha 🔥')
 mask = df_rank[['date','puntaje']].apply(cumple_dias,axis=1,fecha_actual=datetime.now())
 df_reduced = df_rank.loc[mask]
 df_reduced = df_reduced.sort_values(by='puntaje',ascending=False)
@@ -122,6 +122,20 @@ prom_mensual= fechas['cant'].sum() / meses if meses != 0 else 0
 
 st.subheader(f'El promedio mensual es {prom_mensual}')
 
+#Inciso 5
+
+st.subheader('Top 10 usuarios')
+
+fechamin = st.date_input('fecha inferior ',
+                         min_value=datetime(1900,1,1), max_value=datetime.today())
+fechamax = st.date_input('fecha superior ',
+                         min_value=datetime(1900,1,1), max_value=datetime.today())
+
+fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date < str(fechamax))]
+
+df_usuarios = fechas.groupby('_email')['cant'].sum()
+
+st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
 
 # Inciso 1
 
@@ -177,3 +191,4 @@ fig = px.bar(partidas_por_dia, x=partidas_por_dia.index, y=partidas_por_dia.valu
 
 # Mostrar el gráfico en Streamlit
 st.plotly_chart(fig)
+
