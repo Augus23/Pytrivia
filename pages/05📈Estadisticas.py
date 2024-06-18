@@ -41,7 +41,7 @@ st.subheader("Y a su vez, el promedio de puntaje por dificultad")
 st.dataframe(df_nuevo) # Imprimo mi dataframe
 
 # Inciso 10
-st.subheader('Los usuarios en racha son estos ')
+st.subheader('🔥 Usuarios en racha 🔥')
 mask = df_rank[['date','puntaje']].apply(cumple_dias,axis=1,fecha_actual=datetime.now())
 df_reduced = df_rank.loc[mask]
 df_reduced = df_reduced.sort_values(by='puntaje',ascending=False)
@@ -131,4 +131,5 @@ fechamax = st.date_input('fecha superior ',
 fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date < str(fechamax))]
 
 df_usuarios = fechas.groupby('_email')['cant'].sum()
+
 st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
