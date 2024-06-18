@@ -260,7 +260,7 @@ def filtrar_tem(df , tematica):
 personas = {}
 mostrar = {}
 for tem in tematicas['tem']: 
-    personas[tem] = filtrar_gen(df_ranking , tem)
+    personas[tem] = filtrar_tem(df_ranking , tem)
     mostrar[tem] = personas[tem]['cant']
 
 
