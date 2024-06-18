@@ -19,11 +19,13 @@ apartado sobre la informacion de dataframes de la republica Argentina
 2. Para poder utilizar y correr el codigo, lo primero que tenemos que poseer es cualquier editor de codigo(Visual Studio Code, Notepad, etc). También debemos instalar alguna versión de Python igual o superior a la 3.11.2. 
 2. Luego tenemos que crear un entorno virtual, dentro de la carpeta del proyecto abrir una terminal en esa ubicacion, usando el comando "python -m venv venv" creamos el entorno.
 3. Ademas debemos activar el entorno para poder instalar las librerias que vamos a necesitar, esto es diferente según si tengamos Linux o Windows. En caso de Windows el comando es "venv\Scripts\activate", y para Linux el comando es "source venv/bin/activate". 
-4. Sin desactivar el entorno, ahora tendremos que instalar las librerias que utilizaremos, las cuales son dos, Jupyter Notebook y Streamlit, para esto debemos realizar el comando, para Jupyter Notebook es "pip install jupyter", para Streamlit "pip install streamlit", para Pandas "pip install pandas", para folium "pip install folium", para matplotlib "pip install matplotlib" y para geopandas "pip install geopandas".
+4. Sin desactivar el entorno, ahora tendremos que instalar las librerias que utilizaremos, las cuales para ahorrarnos trabajo. En la consola utilizaremos el siguiente comando: 
+ "pip install -r requirements.txt"
+ El siguiente instalará todas las dependencias del proyecto(que se encuentran en requirements.txt)
 
 ## 🛠️ Abre y ejecuta el proyecto
 
-Si queremos correr los incisos de jupyter desde un editor de codigo/texto, debemos abrir la carpeta del proyecto desde ahi, tener instaladas las extensiones en el editor, tanto de python como de jupyter. Y si queremos ejecutar Streamlit en la web para verlo, debemos ubicarnos donde esta el proyecto, abrir la consola que posean para el codigo(Power Shell, etc), activar nuevamente el entorno virtual y ejecutar el comando "streamlit run __init__.py"
+Si queremos correr los incisos de jupyter desde un editor de codigo/texto, debemos abrir la carpeta del proyecto desde ahi, tener instaladas las extensiones en el editor, tanto de python como de jupyter. Y si queremos ejecutar Streamlit en la web para verlo, debemos ubicarnos donde esta el proyecto, abrir la consola que posean para el codigo(Power Shell, etc), activar nuevamente el entorno virtual y ejecutar el comando "streamlit run pytrivia_web.py"
 
 ## 👨‍💻 Integrantes: 
 - Juan Andres Roche 46 636 885 
