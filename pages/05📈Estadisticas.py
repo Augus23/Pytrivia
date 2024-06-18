@@ -245,4 +245,8 @@ if usuario1 != None:
         # Mostrar el gráfico en Streamlit
         st.subheader("Puntajes de usuarios")
         st.line_chart(df,color=["#Ffff00", "#0000FF"])
-        
+    
+# Inciso 8
+
+
+
