@@ -217,7 +217,7 @@ if usuario1 != None:
         data_nuevo = {
             'Partidas': juegos,
             str(usuario1): df_usuario1.squeeze(),  # Squeeze para convertir a Series si es necesario
-            str(usuario2): df_usuario2.squeeze()   # Squeeze para convertir a Series si es necesario
+            str(usuario2): df_usuario2.squeeze()   
         }
         df = pd.DataFrame(data_nuevo)
         # Establecer 'Partidas' como índice
