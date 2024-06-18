@@ -89,7 +89,7 @@ elif st.session_state.game_state["state"] == "MOSTRAR_PUNTAJE":
     df_reduced = df_rank.sort_values(by='puntaje', ascending=False).reset_index(drop=True)
     df_reduced.index = df_reduced.index + 1
     indice = df_reduced[pd.to_datetime(df_reduced['date']) == user['date']].index[0]
-    st.write(f'Tu posicion en el ranking mundial es {indice}!')
+    st.subheader(f'Tu posicion en el ranking mundial es {indice}!')
 
     col1, col2, col3 = st.columns(3)
     with col1:

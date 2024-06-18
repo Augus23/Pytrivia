@@ -18,7 +18,66 @@ def cumple_dias(fila,fecha_actual):
     if int(diferencia_dias) <=7 and cant> 0:
         ok = True
     return ok
-        
+
+
+# Inciso 1
+
+df_rankkk = pd.read_csv(paths.rank_route) 
+
+st.subheader('Cantidad usuarios por genero que jugaron pytrivia:')
+
+df_reduced_torta = df_rankkk.groupby('gen')['_email'].nunique()
+
+labels = df_reduced_torta.index
+values = df_reduced_torta.values
+
+grafico_torta = go.Figure(data=[go.Pie(labels=labels,values=values,
+                                       hole=0.4,hoverinfo='all')])
+
+grafico_torta.update_layout(
+            title='',
+            title_font=dict(size=20),
+            title_x=0.5,
+            width=700,
+            height=600,
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            font=dict(size=14)
+            )
+
+colores = ['gold', 'mediumturquoise', 'darkorange']
+grafico_torta.update_traces( marker=dict(colors=colores),
+            textposition='inside')
+
+config = {
+        'displayModeBar': False
+        }
+
+st.plotly_chart(grafico_torta, config=config)
+
+# Inciso 3
+
+df_reduced_barra = pd.DataFrame({'fecha':[],
+                                 'Dia de la semana':[]}) #Creo df con las columnas fecha y dia de semana
+
+df_reduced_barra['fecha'] = pd.to_datetime(df_rankkk['date']) #Paso los datos del ranking
+df_reduced_barra['Dia de la semana'] = df_reduced_barra['fecha'].dt.day_name() #Convierto a dia
+
+partidas_por_dia = df_reduced_barra['Dia de la semana'].value_counts().reindex(
+    ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+)
+
+# Crear el gráfico de barras
+fig = px.bar(partidas_por_dia, x=partidas_por_dia.index, y=partidas_por_dia.values,
+             labels={'x': 'Día de la semana', 'y': 'Cantidad de partidas'},
+             title='Cantidad de partidas realizadas por día de la semana')
+
+# Mostrar el gráfico en Streamlit
+st.plotly_chart(fig)
+
+
+
+
 
 
 
@@ -106,7 +165,7 @@ config = {
 st.plotly_chart(grafico_torta, config=config)
 
 
-# inciso 4
+# Inciso 4
 
 st.subheader('Ingrese las fechas de las cuales quiere saber el promedio mensual')
 
@@ -117,7 +176,7 @@ fechamax = st.date_input('fecha superior',
 
 meses = (fechamax.month - fechamin.month)
 
-fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date< str(fechamax))]
+fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date < str(fechamax))]
 
 prom_mensual= fechas['cant'].sum() / meses if meses != 0 else 0 
 
@@ -138,60 +197,20 @@ df_usuarios = fechas.groupby('_email')['cant'].sum()
 
 st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
 
-# Inciso 1
+# Inciso 6
 
-df_rankkk = pd.read_csv(paths.rank_route) 
+def calcular(valor):
+    incorrectas = 5 - valor
+    return incorrectas 
 
-st.subheader('Cantidad usuarios por genero que jugaron pytrivia:')
+df_tematicas = df_ranking.copy()
 
-df_reduced_torta = df_rankkk.groupby('gen')['_email'].nunique()
+df_tematicas['Incorrectas'] = df_tematicas['cant'].apply(calcular)
 
-labels = df_reduced_torta.index
-values = df_reduced_torta.values
+df_reducido = df_tematicas.groupby('tem')['Incorrectas'].sum()
 
-grafico_torta = go.Figure(data=[go.Pie(labels=labels,values=values,
-                                       hole=0.4,hoverinfo='all')])
-
-grafico_torta.update_layout(
-            title='',
-            title_font=dict(size=20),
-            title_x=0.5,
-            width=700,
-            height=600,
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)',
-            font=dict(size=14)
-            )
-
-colores = ['gold', 'mediumturquoise', 'darkorange']
-grafico_torta.update_traces( marker=dict(colors=colors),
-            textposition='inside')
-
-config = {
-        'displayModeBar': False
-        }
-
-st.plotly_chart(grafico_torta, config=config)
-
-# Inciso 3
-
-df_reduced_barra = pd.DataFrame({'fecha':[],
-                                 'Dia de la semana':[]}) #Creo df con las columnas fecha y dia de semana
-
-df_reduced_barra['fecha'] = pd.to_datetime(df_rankkk['date']) #Paso los datos del ranking
-df_reduced_barra['Dia de la semana'] = df_reduced_barra['fecha'].dt.day_name() #Convierto a dia
-
-partidas_por_dia = df_reduced_barra['Dia de la semana'].value_counts().reindex(
-    ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-)
-
-# Crear el gráfico de barras
-fig = px.bar(partidas_por_dia, x=partidas_por_dia.index, y=partidas_por_dia.values,
-             labels={'x': 'Día de la semana', 'y': 'Cantidad de partidas'},
-             title='Cantidad de partidas realizadas por día de la semana')
-
-# Mostrar el gráfico en Streamlit
-st.plotly_chart(fig)
+st.subheader('Tematicas ordenadas por dificultad')
+st.dataframe(df_reducido.sort_values(ascending= False))
 
 # Inciso 7
 
