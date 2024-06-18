@@ -245,8 +245,25 @@ if usuario1 != None:
         # Mostrar el gráfico en Streamlit
         st.subheader("Puntajes de usuarios")
         st.line_chart(df,color=["#Ffff00", "#0000FF"])
-    
+
 # Inciso 8
+tematicas = {'tem': ['Aeropuertos','Lagos','Censo','Conectividad a Internet']}
+
+def filtrar_tem(df , tematica):
+    df_filtrado = df[df['tem'] == tematica]
+    if df_filtrado is not None:
+        maximos_por_grupo = df_filtrado.groupby('gen').sum()
+        maximos_por_grupo = maximos_por_grupo.sort_values(by='cant' , ascending = False)
+        return dict(maximos_por_grupo)
+    return None
+
+personas = {}
+mostrar = {}
+for tem in tematicas['tem']: 
+    personas[tem] = filtrar_tem(df_ranking , tem)
+    mostrar[tem] = personas[tem]['cant']
 
 
-
+mostrar = pd.DataFrame(mostrar)
+st.dataframe(mostrar)
+        
