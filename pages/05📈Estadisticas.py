@@ -263,7 +263,10 @@ for tem in tematicas['tem']:
     personas[tem] = filtrar_tem(df_ranking , tem)
     mostrar[tem] = personas[tem]['cant']
 
-
 mostrar = pd.DataFrame(mostrar)
+
+mostrar = mostrar.idxmax(axis=1)
+mostrar = mostrar.rename()
+
 st.dataframe(mostrar)
         
