@@ -3,8 +3,6 @@ import plotly.graph_objects as go
 
 def crear_barra(df_lakes, df_airports):
 
-    provincias = df_airports['prov_name'].unique()
-
     st.subheader("Seleccione la elevacion que quiere ver en el grafico de barras")
 
     opcion = st.selectbox("",["Chico","Medio","Grande"])

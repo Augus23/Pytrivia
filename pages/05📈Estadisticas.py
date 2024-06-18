@@ -41,7 +41,7 @@ st.subheader("Y a su vez, el promedio de puntaje por dificultad")
 st.dataframe(df_nuevo) # Imprimo mi dataframe
 
 # Inciso 10
-st.subheader('Los usuarios en racha son estos ')
+st.subheader('🔥 Usuarios en racha 🔥')
 mask = df_rank[['date','puntaje']].apply(cumple_dias,axis=1,fecha_actual=datetime.now())
 df_reduced = df_rank.loc[mask]
 df_reduced = df_reduced.sort_values(by='puntaje',ascending=False)
@@ -104,7 +104,7 @@ config = {
 st.plotly_chart(grafico_torta, config=config)
 
 
-# inciso 4
+# Inciso 4
 
 st.subheader('Ingrese las fechas de las cuales quiere saber el promedio mensual')
 
@@ -115,10 +115,11 @@ fechamax = st.date_input('fecha superior',
 
 meses = (fechamax.month - fechamin.month)
 
-fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date< str(fechamax))]
+fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date < str(fechamax))]
 
 prom_mensual= fechas['cant'].sum() / meses if meses != 0 else 0 
 
 st.subheader(f'El promedio mensual es {prom_mensual}')
+
 
 
