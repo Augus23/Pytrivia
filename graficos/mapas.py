@@ -3,9 +3,10 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 def crear_mapas(df_lakes, df_airports):
+    """crear_mapas recibe los dos dataframes (el de lagos y el de aeropuertos) y a partir de estos crea los marcadores en ambos mapas"""
 
     def definir_color(valor):
-        """ Esta..."""
+        """ Esta funcion devuelve el color del marcador para ambos mapas, recibe un valor que sera un tamaño de lago o un tipo de elevacion"""
         if valor.lower() == 'bajo' or valor.lower() == 'chico': 
                 return 'red'
         if valor.lower() == 'medio':
@@ -14,6 +15,7 @@ def crear_mapas(df_lakes, df_airports):
                 return 'blue'
 
     def add_marker1(row, option):
+        """add_marker1 tiene como parametros una fila y una lista con los tipos de elevacion que el usuario quiere ver en el mapa y agrega un marcador al mapa del color que le retorne la funcion definir_color"""
         color = definir_color(row['elevation_name'])
         if row['elevation_name'] in option:
             folium.Marker(
@@ -23,10 +25,13 @@ def crear_mapas(df_lakes, df_airports):
             ).add_to(m)
             
     def add_marker2(row, option):
+        """add_marker2 tiene como parametros una fila y una lista con los tamaños de lago que el usuario quiere ver en el mapa y agrega un marcador al mapa del color que le retorne la funcion definir_color"""
         color = definir_color(row[3])
         if row[3].lower() in option:
             folium.Marker(
+            # row[1] y row[2] son las coordenadas del lago
             [row[1], row[2]],
+            # popup es el mensaje que sale al clickear el marcador (row[0] es nombre del lago)
             popup=row[0],
             icon=folium.Icon(color=color)
             ).add_to(mapa)
@@ -48,6 +53,8 @@ def crear_mapas(df_lakes, df_airports):
     opcion_medio = st.checkbox("Medio")
     opcion_alto = st.checkbox("Alto")
 
+
+    # Las opciones seleccionadas por el usuario
     opcion = []
 
     if opcion_bajo:
@@ -79,6 +86,8 @@ def crear_mapas(df_lakes, df_airports):
     opcion_medio = st.checkbox("Medio ")
     opcion_grande = st.checkbox("Grande")
 
+
+    # Las opciones seleccionadas por el usuario
     opcion = []
 
     if opcion_chico:

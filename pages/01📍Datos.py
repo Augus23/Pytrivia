@@ -28,6 +28,7 @@ st.sidebar.markdown("""
 
 st.header("Conociendo nuestros datos")
 
+# creamos los dataframes con los cuales trabajaremos para todos los graficos
 df_airports = pd.read_csv(paths.airports_route)
 df_lakes = pd.read_csv(paths.lakes_route)
 
