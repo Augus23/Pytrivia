@@ -266,8 +266,13 @@ for tem in tematicas['tem']:
 
 mostrar = pd.DataFrame(mostrar)
 
+nuevas_columnas = {'gen': 'Genero'}
+mostrar = mostrar.rename(columns= nuevas_columnas)
 mostrar = mostrar.idxmax(axis=1)
-mostrar = mostrar.rename()
+mostrar.name = 'Tematicas'
+
+
+st.subheader('Mejor tematica por genero')
 
 st.dataframe(mostrar)
         
