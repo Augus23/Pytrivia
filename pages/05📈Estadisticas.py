@@ -199,7 +199,7 @@ st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
 # Inciso 6
 
 def cant_incorrectas():
-    -
+    
 
 df_tematicas = df_ranking.apply()
 
