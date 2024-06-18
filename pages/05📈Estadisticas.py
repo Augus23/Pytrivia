@@ -16,9 +16,6 @@ def cumple_dias(fila,fecha_actual):
     if int(diferencia_dias) <=7 and cant> 0:
         ok = True
     return ok
-        
-
-
 
 route = paths.rank_route # Me traigo la ruta de mi archivo.csv
 df_rank= pd.read_csv(route) 
@@ -135,3 +132,10 @@ fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date < str(f
 df_usuarios = fechas.groupby('_email')['cant'].sum()
 
 st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
+
+# Inciso 6
+
+def cant_incorrectas():
+    -
+
+df_tematicas = df_ranking.apply()
