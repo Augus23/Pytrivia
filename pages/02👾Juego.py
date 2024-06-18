@@ -52,7 +52,7 @@ if st.session_state.game_state["state"] == "NO_CREADO":
             if preguntas_juego != None:
                 jugar = st.button("Jugar")
                 if jugar:
-                    jugador = p.Persona(opcion,usuario,datetime.datetime.now(),preguntas_juego,0,0,genero[0])
+                    jugador = p.Persona(opcion,usuario,datetime.now(),preguntas_juego,0,0,genero[0])
                     st.session_state.game_state["state"] = "NUEVO"
                     st.session_state.game_state["user"] = jugador
                     st.experimental_rerun()

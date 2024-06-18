@@ -3,6 +3,7 @@ import paths
 import streamlit as st
 from datetime import datetime
 import plotly.graph_objects as go
+import plotly.express as px
 
 def cumple_dias(fila,fecha_actual):
     """Este modulo recibe 2 fechas en formato datetime, lo que hace
@@ -122,3 +123,57 @@ prom_mensual= fechas['cant'].sum() / meses if meses != 0 else 0
 st.subheader(f'El promedio mensual es {prom_mensual}')
 
 
+# Inciso 1
+
+df_rankkk = pd.read_csv(paths.rank_route) 
+
+st.subheader('Cantidad usuarios por genero que jugaron pytrivia:')
+
+df_reduced_torta = df_rankkk.groupby('gen')['_email'].nunique()
+
+labels = df_reduced_torta.index
+values = df_reduced_torta.values
+
+grafico_torta = go.Figure(data=[go.Pie(labels=labels,values=values,
+                                       hole=0.4,hoverinfo='all')])
+
+grafico_torta.update_layout(
+            title='',
+            title_font=dict(size=20),
+            title_x=0.5,
+            width=700,
+            height=600,
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            font=dict(size=14)
+            )
+
+colores = ['gold', 'mediumturquoise', 'darkorange']
+grafico_torta.update_traces( marker=dict(colors=colors),
+            textposition='inside')
+
+config = {
+        'displayModeBar': False
+        }
+
+st.plotly_chart(grafico_torta, config=config)
+
+# Inciso 3
+
+df_reduced_barra = pd.DataFrame({'fecha':[],
+                                 'Dia de la semana':[]}) #Creo df con las columnas fecha y dia de semana
+
+df_reduced_barra['fecha'] = pd.to_datetime(df_rankkk['date']) #Paso los datos del ranking
+df_reduced_barra['Dia de la semana'] = df_reduced_barra['fecha'].dt.day_name() #Convierto a dia
+
+partidas_por_dia = df_reduced_barra['Dia de la semana'].value_counts().reindex(
+    ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+)
+
+# Crear el gráfico de barras
+fig = px.bar(partidas_por_dia, x=partidas_por_dia.index, y=partidas_por_dia.values,
+             labels={'x': 'Día de la semana', 'y': 'Cantidad de partidas'},
+             title='Cantidad de partidas realizadas por día de la semana')
+
+# Mostrar el gráfico en Streamlit
+st.plotly_chart(fig)
