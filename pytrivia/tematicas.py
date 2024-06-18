@@ -16,7 +16,10 @@ def generarpregs(dificultad,preg_resp,colu_rep,df_reduced_var):
                 elif preg_resp[0][i] == 'NO':
                     incorrectas = ['SI']
                 else:
-                    incorrectas = gen_quest.gen_facil(df_reduced_var,preg_resp[0],colu_rep[1],colu_rep[0][i],2)
+                    incorrectas = gen_quest.gen_facil(df_reduced_var,
+                                                      preg_resp[0],
+                                                      colu_rep[1],
+                                                      colu_rep[0][i],2)
                 inco.append(incorrectas)
             preg_resp.append(inco)
         case 'Medio':

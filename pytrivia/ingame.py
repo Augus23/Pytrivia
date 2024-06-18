@@ -18,7 +18,10 @@ def iniciar(usuario): #"Censo","Conectividad a internet","Aeropuertos","Ciudades
             resp_quest = tematicas.preguntas_generales(dif,route,columnas)
         case "Censo":
             route = paths.censo_route
-            columnas = ['Jurisdicción','Total de población','Varones Total de población','Mujeres Total de población']
+            columnas = ['Jurisdicción'
+                        ,'Total de población'
+                        ,'Varones Total de población'
+                        ,'Mujeres Total de población']
             # resp_quest = tematicas.preguntascenso(dif)
             resp_quest = tematicas.preguntas_generales(dif,route,columnas)
         case "Conectividad a internet":

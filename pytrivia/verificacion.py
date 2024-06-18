@@ -10,7 +10,8 @@ def verificar_datos(nombre,usuario,email):
     Respuesta= False
     # Validar nombre
     if len(nombre) > 3: # Un nombre no puede tener menos de tres caracteres(creo)
-        cumple = lambda nombre: all(c in string.ascii_letters  + " " for c in nombre)
+        cumple = lambda nombre: all(c in string.ascii_letters
+                                      + " " for c in nombre)
         if not cumple(nombre):
             mensaje += "Su nombre contiene caracteres no validos(@,/,#,2,3,etc)"
     else:
