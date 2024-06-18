@@ -4,6 +4,7 @@ import streamlit as st
 from datetime import datetime
 import plotly.graph_objects as go
 import plotly.express as px
+import matplotlib.pyplot as plt
 
 def cumple_dias(fila,fecha_actual):
     """Este modulo recibe 2 fechas en formato datetime, lo que hace
@@ -192,3 +193,37 @@ fig = px.bar(partidas_por_dia, x=partidas_por_dia.index, y=partidas_por_dia.valu
 # Mostrar el gráfico en Streamlit
 st.plotly_chart(fig)
 
+# Inciso 7
+
+data = pd.read_csv(paths.rank_route)
+data = data._email.unique()
+usuarios = data.tolist()
+st.subheader("Comparar 2 usuarios del sistema")
+usuario1 = st.selectbox("Usuario",usuarios,index=None,
+                        placeholder="Seleccione el primer usuario")
+if usuario1 != None:
+    usuarios.remove(usuario1)
+    usuario2 = st.selectbox("Usuario",usuarios,index=None
+                            ,placeholder="Seleccione el siguiente")
+    if usuario2 != None:
+        data = pd.read_csv(paths.rank_route)
+        data_reducido = data[['_email','puntaje']]
+        df_usuario1 = data.loc[data['_email'] == usuario1, ['puntaje']].reset_index(drop=True)
+        df_usuario2 = data.loc[data['_email'] == usuario2, ['puntaje']].reset_index(drop=True)
+        df_usuario1.index = df_usuario1.index + 1
+        df_usuario2.index = df_usuario2.index + 1
+        max_partidas = max(len(df_usuario1), len(df_usuario2))
+        juegos = list(range(1,max_partidas + 1))
+        data_nuevo = {
+            'Partidas': juegos,
+            str(usuario1): df_usuario1.squeeze(),  # Squeeze para convertir a Series si es necesario
+            str(usuario2): df_usuario2.squeeze()   # Squeeze para convertir a Series si es necesario
+        }
+        df = pd.DataFrame(data_nuevo)
+        # Establecer 'Partidas' como índice
+        df.set_index('Partidas', inplace=True)
+
+        # Mostrar el gráfico en Streamlit
+        st.subheader("Puntajes de usuarios")
+        st.line_chart(df,color=["#Ffff00", "#0000FF"])
+        
