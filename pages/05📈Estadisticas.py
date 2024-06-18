@@ -104,3 +104,21 @@ config = {
 st.plotly_chart(grafico_torta, config=config)
 
 
+# inciso 4
+
+
+
+fechamin = st.date_input('Ingrese desde cuando quiere saber el promedio mensual',
+                         min_value=datetime(1900,1,1), max_value=datetime.today())
+fechamax = st.date_input('Ingrese hasta cuando quiere saber el promedio mensual',
+                         min_value=datetime(1900,1,1), max_value=datetime.today())
+
+meses = (fechamax.month - fechamin.month)
+
+fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date< str(fechamax))]
+
+prom_mensual= fechas['cant'].sum() / meses if meses != 0 else 0 
+
+st.subheader(f'El promedio mensual es {prom_mensual}')
+
+
