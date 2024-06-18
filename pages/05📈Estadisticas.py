@@ -106,11 +106,11 @@ st.plotly_chart(grafico_torta, config=config)
 
 # inciso 4
 
+st.subheader('Ingrese las fechas de las cuales quiere saber el promedio mensual')
 
-
-fechamin = st.date_input('Ingrese desde cuando quiere saber el promedio mensual',
+fechamin = st.date_input('fecha inferior',
                          min_value=datetime(1900,1,1), max_value=datetime.today())
-fechamax = st.date_input('Ingrese hasta cuando quiere saber el promedio mensual',
+fechamax = st.date_input('fecha superior',
                          min_value=datetime(1900,1,1), max_value=datetime.today())
 
 meses = (fechamax.month - fechamin.month)
