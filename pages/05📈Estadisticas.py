@@ -115,6 +115,7 @@ replace_columns = {
         'cant':'Respuestas',
         'puntaje': 'Puntaje'}
 df_final = df_reduced.rename(columns=replace_columns)
+df_final = df_final.Usuario.unique()
 st.dataframe(df_final)
 
 
