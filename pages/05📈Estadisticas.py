@@ -2,6 +2,7 @@ import pandas as pd
 import paths
 import streamlit as st
 from datetime import datetime
+import plotly.graph_objects as go
 
 def cumple_dias(fila,fecha_actual):
     """Este modulo recibe 2 fechas en formato datetime, lo que hace
@@ -54,3 +55,52 @@ replace_columns = {
         'puntaje': 'Puntaje'}
 df_final = df_reduced.rename(columns=replace_columns)
 st.dataframe(df_final)
+
+
+
+# Inciso 2
+df_ranking = pd.read_csv(paths.rank_route)
+
+promedio = df_ranking['puntaje'].mean()
+
+mayores = 0
+menores = 0
+
+
+for index,row in df_ranking.iterrows():
+    if float(row['puntaje']) > promedio:
+        mayores += 1
+    elif float(row['puntaje']) < promedio:
+        menores += 1
+
+
+labels = ['Mayores' , 'Menores']
+values = [mayores, menores]
+
+grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,
+                                hoverinfo= 'all')] )
+
+grafico_torta.update_layout(
+    title="Porcentaje que superan el promedio",
+    title_font=dict(size=20),
+    title_x=0.5,  # Centrar el título horizontalmente
+    width=700,
+    height=600,
+    plot_bgcolor='rgba(0,0,0,0)',
+    paper_bgcolor='rgba(0,0,0,0)',
+    font=dict(size=14)
+    )
+
+colors = ['blueviolet', 'violetred', 'blue']
+grafico_torta.update_traces(
+    marker=dict(colors=colors),
+    textposition='inside'
+)
+
+config = {
+'displayModeBar': False  # Ocultar la barra de herramientas
+}
+
+st.plotly_chart(grafico_torta, config=config)
+
+

@@ -1,7 +1,7 @@
 import pandas as pd
 import paths
 import streamlit as st
-from pytrivia import dificultad
+from pytrivia import preguntas_juego
 import pandas as pd
 
 route = paths.rank_route
@@ -27,22 +27,22 @@ if "game_state" in st.session_state and st.session_state.game_state["state"] != 
         st.subheader(f"Pregunta nro {i + 1}") # Muestra la pregunta y unas "Pistas"
         st.write("Pistas:")
         st.write(st.session_state.game_state["preguntas"][i])
-        if (dificultad.evaluar(
+        if (st.session_state.game_state['resp_usuario'][i] != None) and( (preguntas_juego.evaluar(
             st.session_state.game_state['resp_usuario'][i],
             st.session_state.game_state['respuestas_correctas'][i])
-            )or (dificultad.no_numeros(st.session_state.game_state['resp_usuario'][i],
+            )or (preguntas_juego.no_numeros(st.session_state.game_state['resp_usuario'][i],
                                         st.session_state.game_state['respuestas_correctas'][i])
-            ):
+            )):
             
-            mensaje = dificultad.mensajeCorrecto(st.session_state.game_state["resp_usuario"][i])
+            mensaje = preguntas_juego.mensajeCorrecto(st.session_state.game_state["resp_usuario"][i])
             st.write("Tu respuesta fue correcta")
             st.markdown(mensaje,unsafe_allow_html=True)
         else:
             if pd.isna(st.session_state.game_state["resp_usuario"][i]) or st.session_state.game_state["resp_usuario"][i] == "":
-                mensaje = dificultad.mensajeIncorrecto("No hubo respuesta")
+                mensaje = preguntas_juego.mensajeIncorrecto("No hubo respuesta")
             else:
-                mensaje = dificultad.mensajeIncorrecto(st.session_state.game_state["resp_usuario"][i])
-            mensaje2 = dificultad.mensajeCorrecto(st.session_state.game_state["respuestas_correctas"][i])
+                mensaje = preguntas_juego.mensajeIncorrecto(st.session_state.game_state["resp_usuario"][i])
+            mensaje2 = preguntas_juego.mensajeCorrecto(st.session_state.game_state["respuestas_correctas"][i])
             st.write("La respuesta correcta es:")
             st.markdown(mensaje2,unsafe_allow_html=True)
             st.write("Tu respuesta fue:")
@@ -60,8 +60,7 @@ if boton and Dificultad != None:
 else:
     df_reduced = df_rank.copy()
 
-df_reduced = df_reduced.sort_values(by='puntaje',ascending=False)
-df_reduced = df_reduced.reset_index(drop=True)
+df_reduced = df_reduced.sort_values(by='puntaje',ascending=False).reset_index(drop=True)
 df_reduced.index = df_reduced.index + 1
 row_colu = df_reduced.shape
 if row_colu[0] > ranks:
@@ -71,4 +70,4 @@ else:
 
 if "game_state" in st.session_state and st.session_state.game_state["state"] != "NO_CREADO":
     if st.button('Volver al juego'):
-        st.switch_page("pages/02Juegos.py")
+        st.switch_page("pages/02👾Juego.py")

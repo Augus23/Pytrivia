@@ -45,10 +45,10 @@ def crear_torta(df_lakes, df_airports):
 
         st.subheader("Aeropuertos por provincia")
 
-        # Las etiquetas del grafico van a ser el tipo de elevacion
+        # Las etiquetas del grafico van a ser las provincias 
         labels = df_airports_pie.index
 
-        # Los porcentajes del grafico son en funcion de la cantidad de aeropuertos con determinado tipo de elevacion
+        # Los porcentajes del grafico son en funcion de la cantidad de aeropuertos por provincia
         values = df_airports_pie.values
 
         grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,

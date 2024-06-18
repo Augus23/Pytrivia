@@ -1,4 +1,5 @@
 _email,date,tem,dif,cant,puntaje,gen
+<<<<<<< HEAD
 prueba@prueba.com,2024-06-17 12:12:38.746234,Conectividad a internet,Facil,0,0,No binario
 massi@mo.com,2024-06-17 12:12:46.127532,Lagos,Facil,0,0,Masculino
 fran@turro.com,2024-06-17 12:21:32.773081,Lagos,Facil,0,0,Masculino
@@ -45,3 +46,12 @@ juan@rocho.com,2024-06-17 13:09:21.851567,Lagos,Facil,0,0,Masculino
 juan@rocho.com,2024-06-17 13:09:21.851567,Lagos,Facil,0,0,Masculino
 juan@rocho.com,2024-06-17 13:09:21.851567,Lagos,Facil,0,0,Masculino
 fran@turro.com,2024-06-17 17:26:31.492233,Censo,Facil,5,5,Masculino
+=======
+juan@rocho.com,2024-06-17 17:28:08.146375,Lagos,Facil,1,1,Masculino
+juan@rocho.com,2024-06-17 17:28:08.146375,Lagos,Facil,1,1,Masculino
+juan@rocho.com,2024-06-17 17:28:08.146375,Lagos,Facil,1,1,Masculino
+juan@rocho.com,2024-06-17 17:28:08.146375,Lagos,Facil,1,1,Masculino
+juan@rocho.com,2024-06-17 18:10:17.693575,Censo,Facil,3,3,Masculino
+juan@rocho.com,2024-06-17 18:10:17.693575,Censo,Facil,3,3,Masculino
+juan@rocho.com,2024-06-17 18:10:17.693575,Censo,Facil,5,5,Masculino
+>>>>>>> ab18e9ca59fb0d5a344698cf1a1d9daa4b074d95
