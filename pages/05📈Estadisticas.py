@@ -45,7 +45,7 @@ grafico_torta.update_layout(
             )
 
 colores = ['gold', 'mediumturquoise', 'darkorange']
-grafico_torta.update_traces( marker=dict(colors=colors),
+grafico_torta.update_traces( marker=dict(colors=colores),
             textposition='inside')
 
 config = {
@@ -198,8 +198,16 @@ st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
 
 # Inciso 6
 
-def cant_incorrectas():
-    
+def calcular(valor):
+    incorrectas = 5 - valor
+    return incorrectas 
 
-df_tematicas = df_ranking.apply()
+df_tematicas = df_ranking.copy()
+
+df_tematicas['Incorrectas'] = df_tematicas['cant'].apply(calcular)
+
+df_reducido = df_tematicas.groupby('tem')['Incorrectas'].sum()
+
+st.subheader('Tematicas ordenadas por dificultad')
+st.dataframe(df_reducido.sort_values(ascending= False))
 
