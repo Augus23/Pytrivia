@@ -121,4 +121,14 @@ prom_mensual= fechas['cant'].sum() / meses if meses != 0 else 0
 
 st.subheader(f'El promedio mensual es {prom_mensual}')
 
+#Inciso 5
 
+fechamin = st.date_input('fecha inferior ',
+                         min_value=datetime(1900,1,1), max_value=datetime.today())
+fechamax = st.date_input('fecha superior ',
+                         min_value=datetime(1900,1,1), max_value=datetime.today())
+
+fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date < str(fechamax))]
+
+df_usuarios = fechas.groupby('_email')['cant'].sum()
+st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
