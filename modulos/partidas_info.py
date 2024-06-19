@@ -183,6 +183,9 @@ def ejercicio6():
 # Inciso 7
 
 def ejercicio7():
+    """Se queda con los mails del ranking, deja que el usuario los 
+    seleccione. Y muestra en un grafico la evolucion de sus puntajes
+    a lo largo de sus partidas para compararlos"""
     data = df_ranking._email.unique()
     usuarios = data.tolist()
     usuario1 = st.selectbox("Usuario",usuarios,index=None,
@@ -213,6 +216,10 @@ def ejercicio7():
 # Inciso 8
 
 def ejercicio8():
+    """Llamo a la funcion filtrar_tem, que me filtra para cada
+    temática, las respuestas de cada gen, y luego me quedo con
+    el max de resp correctas de cada genero. Para crear un dataframe 
+    y luego mostrarlo en pantalla"""
     tematicas = {'tem': ['Aeropuertos','Lagos','Censo','Conectividad a Internet']}
 
     def filtrar_tem(df , tematica):
