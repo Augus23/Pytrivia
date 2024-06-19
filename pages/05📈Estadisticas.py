@@ -1,10 +1,6 @@
 import pandas as pd
 import paths
 import streamlit as st
-from datetime import datetime
-import plotly.graph_objects as go
-import plotly.express as px
-import matplotlib.pyplot as plt
 from modulos import partidas_info
 
 config = {
@@ -13,11 +9,15 @@ config = {
 
 
 try:
+    df_ranking = pd.read_csv(paths.rank_route)
+except FileNotFoundError:
+    st.subheader('No se cuenta con la informacion requerida')
+else:
     # Inciso 1
 
     st.subheader('Cantidad usuarios por genero que jugaron pytrivia:')
 
-    grafico_torta = partidas_info.ejercicio1()
+    grafico_torta = partidas_info.ejercicio1(df_ranking)
 
     st.plotly_chart(grafico_torta, config=config)
 
@@ -25,7 +25,7 @@ try:
 
     st.subheader('Porcentaje de partidas que tienen una puntuación superior a la media:')
 
-    grafico_torta = partidas_info.ejercicio2()
+    grafico_torta = partidas_info.ejercicio2(df_ranking)
 
     st.plotly_chart(grafico_torta, config=config)
 
@@ -33,7 +33,7 @@ try:
 
     st.subheader('Partidas por día de la semana:')
 
-    fig = partidas_info.ejercicio3()
+    fig = partidas_info.ejercicio3(df_ranking)
     # Mostrar el gráfico en Streamlit
     st.plotly_chart(fig)
 
@@ -41,7 +41,7 @@ try:
 
     st.subheader('Ingrese las fechas de las cuales quiere saber el promedio mensual')
 
-    prom_mensual = partidas_info.ejercicio4()
+    prom_mensual = partidas_info.ejercicio4(df_ranking)
 
     st.subheader(f'El promedio mensual es {prom_mensual}')
 
@@ -49,7 +49,7 @@ try:
 
     st.subheader('Top 10 usuarios')
 
-    df_usuarios = partidas_info.ejercicio5()
+    df_usuarios = partidas_info.ejercicio5(df_ranking)
 
     st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
 
@@ -57,7 +57,7 @@ try:
 
     st.subheader('Temáticas ordenadas por dificultad')
 
-    df_reducido = partidas_info.ejercicio6()
+    df_reducido = partidas_info.ejercicio6(df_ranking)
 
     # Ordenamos de forma descendente
     st.dataframe(df_reducido.sort_values(ascending= False))
@@ -66,11 +66,11 @@ try:
 
     st.subheader("Comparar 2 usuarios del sistema")
 
-    partidas_info.ejercicio7()
+    partidas_info.ejercicio7(df_ranking)
 
     # Inciso 8
 
-    mostrar = partidas_info.ejercicio8()
+    mostrar = partidas_info.ejercicio8(df_ranking)
 
     st.subheader('Mejor temática por genero')
 
@@ -82,7 +82,7 @@ try:
 
     st.subheader("Y a su vez, el promedio de puntaje por dificultad")
 
-    df_nuevo = partidas_info.ejercicio9()
+    df_nuevo = partidas_info.ejercicio9(df_ranking)
 
     st.dataframe(df_nuevo) # Imprimo mi dataframe
 
@@ -90,12 +90,10 @@ try:
     
     st.subheader('🔥 Usuarios en racha 🔥')
 
-    df_final = partidas_info.ejercicio10()
+    df_final = partidas_info.ejercicio10(df_ranking)
 
     st.dataframe(df_final)
-except FileNotFoundError:
-    
-    st.subheader('No se cuenta con la informacion requerida')
+
 
 
 
