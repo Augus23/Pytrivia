@@ -15,13 +15,18 @@ massi@mo.com,2024-06-18 12:55:17.708117,Aeropuertos,Facil,2,2,Masculino
 massi@mo.com,2024-06-18 12:55:33.791065,Aeropuertos,Facil,3,3,Masculino
 maxperez@example.com,2024-06-19 16:58:45.047940,Lagos,Dificil,0,0,Otros
 maxperez@example.com,2024-06-19 16:59:13.947728,Lagos,Dificil,1,2,Otros
-maxperez@example.com,2024-06-19 17:00:40.706708,Lagos,Dificil,0,0,Otros
-maxperez@example.com,2024-06-19 17:01:14.528956,Lagos,Medio,1,1.5,Otros
-maxperez@example.com,2024-06-19 17:02:23.929392,Lagos,Medio,1,1.5,Otros
-maxperez@example.com,2024-06-19 17:03:15.872116,Lagos,Facil,3,3,Otros
-maxperez@example.com,2024-06-19 17:03:56.923342,Censo,Facil,5,5,Otros
-maxperez@example.com,2024-06-19 17:04:25.218724,Censo,Medio,1,1.5,Otros
-maxperez@example.com,2024-06-19 17:05:33.616486,Censo,Dificil,0,0,Otros
-maxperez@example.com,2024-06-19 17:06:39.612836,Conectividad a internet,Facil,1,1,Otros
+maxperez@example.com,2024-06-17 17:00:40.706708,Lagos,Dificil,0,0,Otros
+maxperez@example.com,2024-06-17 17:01:14.528956,Lagos,Medio,1,1.5,Otros
+maxperez@example.com,2024-06-17 17:02:23.929392,Lagos,Medio,1,1.5,Otros
+maxperez@example.com,2024-06-17 17:03:15.872116,Lagos,Facil,3,3,Otros
+maxperez@example.com,2024-06-17 17:03:56.923342,Censo,Facil,5,5,Otros
+maxperez@example.com,2024-06-17 17:04:25.218724,Censo,Medio,1,1.5,Otros
+maxperez@example.com,2024-06-17 17:05:33.616486,Censo,Dificil,0,0,Otros
+maxperez@example.com,2024-06-17 17:06:39.612836,Conectividad a internet,Facil,1,1,Otros
 maxperez@example.com,2024-06-19 17:07:36.358295,Conectividad a internet,Medio,1,1.5,Otros
 maxperez@example.com,2024-06-19 17:08:55.659145,Conectividad a internet,Dificil,0,0,Otros
+anamgonzalez@example.com,2024-06-19 17:25:55.015156,Aeropuertos,Facil,4,4,Femenino
+Carlos.ramirez@example.com,2024-06-19 17:27:02.128693,Ciudades,Medio,0,0.0,Masculino
+Carlos.ramirez@example.com,2024-06-19 17:27:56.368304,Ciudades,Medio,1,1.5,Masculino
+miguel.fernandez@example.com,2024-06-19 17:34:23.338335,Censo,Dificil,2,4,No binario
+augus@tito.com,2024-06-17 17:41:19.307641,Aeropuertos,Facil,4,4,Masculino

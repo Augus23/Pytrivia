@@ -78,9 +78,7 @@ else:
                 
     # Inciso 9
 
-    st.subheader("En la siguiente tabla se ve la cantidad de jugadores que eligió cada dificultad")
-
-    st.subheader("Y a su vez, el promedio de puntaje por dificultad")
+    st.subheader('Cantidad de partidas y promedio de puntaje de cada dificultad')
 
     df_nuevo = partidas_info.ejercicio9(df_ranking)
 
