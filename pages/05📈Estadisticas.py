@@ -123,13 +123,13 @@ st.dataframe(df_final)
 # Inciso 2
 df_ranking = pd.read_csv(paths.rank_route)
 
-
+# Calculamos el porcentaje del puntaje
 promedio = df_ranking['puntaje'].mean()
 
 mayores = 0
 menores = 0
 
-
+# Calculamos la cantidad de puntajes sobre o debajo del promedio
 for index,row in df_ranking.iterrows():
     if float(row['puntaje']) > promedio:
         mayores += 1
@@ -140,9 +140,11 @@ for index,row in df_ranking.iterrows():
 labels = ['Mayores' , 'Menores']
 values = [mayores, menores]
 
+# Creamos la figura
 grafico_torta = go.Figure(data=[go.Pie(labels=labels, values=values, hole=0.4,
                                 hoverinfo= 'all')] )
 
+# Personalización de la figura
 grafico_torta.update_layout(
     title="Porcentaje que superan el promedio",
     title_font=dict(size=20),
@@ -154,6 +156,7 @@ grafico_torta.update_layout(
     font=dict(size=14)
     )
 
+# cambio de colores de la figura
 colors = ['blueviolet', 'violetred', 'blue']
 grafico_torta.update_traces(
     marker=dict(colors=colors),
@@ -164,6 +167,7 @@ config = {
 'displayModeBar': False  # Ocultar la barra de herramientas
 }
 
+# Mostrar torta en pantalla
 st.plotly_chart(grafico_torta, config=config)
 
 
@@ -171,15 +175,19 @@ st.plotly_chart(grafico_torta, config=config)
 
 st.subheader('Ingrese las fechas de las cuales quiere saber el promedio mensual')
 
+# Pedimos al usuario que ingrese el rango de fechas que desea
 fechamin = st.date_input('fecha inferior',
                          min_value=datetime(1900,1,1), max_value=datetime.today())
 fechamax = st.date_input('fecha superior',
                          min_value=datetime(1900,1,1), max_value=datetime.today())
 
+# Calculamos la diferencia de meses 
 meses = (fechamax.month - fechamin.month)
 
+# Me quedo con las fechas dentro del rango seleccionado por el usuario
 fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date < str(fechamax))]
 
+# Calculo el promedio mensual
 prom_mensual= fechas['cant'].sum() / meses if meses != 0 else 0 
 
 st.subheader(f'El promedio mensual es {prom_mensual}')
@@ -188,13 +196,16 @@ st.subheader(f'El promedio mensual es {prom_mensual}')
 
 st.subheader('Top 10 usuarios')
 
+# Pedimos al usuario que ingrese el rango de fechas que desea
 fechamin = st.date_input('fecha inferior ',
                          min_value=datetime(1900,1,1), max_value=datetime.today())
 fechamax = st.date_input('fecha superior ',
                          min_value=datetime(1900,1,1), max_value=datetime.today())
 
+# Me quedo con las fechas dentro del rango seleccionado por el usuario
 fechas = df_ranking[(df_ranking.date > str(fechamin)) & (df_ranking.date < str(fechamax))]
 
+# Agrupamos por mail y sumamos la cantidad de apariciones
 df_usuarios = fechas.groupby('_email')['cant'].sum()
 
 st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
