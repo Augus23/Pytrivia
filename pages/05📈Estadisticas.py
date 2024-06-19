@@ -75,18 +75,8 @@ fig = px.bar(partidas_por_dia, x=partidas_por_dia.index, y=partidas_por_dia.valu
 # Mostrar el gráfico en Streamlit
 st.plotly_chart(fig)
 
-
-
-
-
-
-
 route = paths.rank_route # Me traigo la ruta de mi archivo.csv
 df_rank= pd.read_csv(route) 
-
-# Inciso 8
-generos = df_rank.groupby('dif') 
-
 
 
 #Aqui hago uno de los incisos de imprimir estadisticas
