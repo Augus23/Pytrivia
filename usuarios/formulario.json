@@ -28,17 +28,31 @@
         "genero":"Masculino"
     },
     {
-        "Usuario":"prueba",
-        "Nombre":"prueba prueba",
-        "Mail":"prueba@prueba.com",
-        "date":"2002-07-17",
+        "Usuario":"Maria",
+        "Nombre":"Maria  gonzales",
+        "Mail":"anamgonzalez@example.com",
+        "date":"1985-05-09",
+        "genero":"Femenino"
+    },
+    {
+        "Usuario":"Carlos",
+        "Nombre":"Carlos Ramirez",
+        "Mail":"Carlos.ramirez@example.com",
+        "date":"1982-06-19",
+        "genero":"Masculino"
+    },
+    {
+        "Usuario":"Miguel",
+        "Nombre":"Miguel Fernandez",
+        "Mail":"miguel.fernandez@example.com",
+        "date":"1999-06-19",
         "genero":"No binario"
     },
     {
-        "Usuario":"Robertus",
-        "Nombre":"Rober god",
-        "Mail":"Robertinogod@gmail.com",
-        "date":"2002-07-17",
-        "genero":"Femenino"
+        "Usuario":"Maxi",
+        "Nombre":"Max perez",
+        "Mail":"maxperez@example.com",
+        "date":"1990-06-19",
+        "genero":"Otros"
     }
 ]
