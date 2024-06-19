@@ -10,14 +10,22 @@ df_ranking = pd.read_csv(paths.rank_route)
 
 # Inciso 1
 def ejercicio1():
+    """Esta funcion crea un grafico de torta de la cantidad 
+    de jugadores por genero"""
+
+    # se agrupa por genero la cantidad de jugadores
     df_reduced_torta = df_ranking.groupby('gen')['_email'].nunique()
 
+    # las etiquetas van a ser los generos 
     labels = df_reduced_torta.index
+    # los valores la cantidad de jugadores
     values = df_reduced_torta.values
 
+    # se crea la torta
     grafico_torta = go.Figure(data=[go.Pie(labels=labels,values=values,
                                        hole=0.4,hoverinfo='all')])
 
+    # personalizacion de la torta
     grafico_torta.update_layout(
             title='',
             title_font=dict(size=20),
@@ -29,6 +37,7 @@ def ejercicio1():
             font=dict(size=14)
             )
 
+    # para cambiar los colores
     colores = ['gold', 'mediumturquoise', 'darkorange']
     grafico_torta.update_traces( marker=dict(colors=colores),
             textposition='inside')
@@ -38,6 +47,8 @@ def ejercicio1():
 # Inciso 2
 
 def ejercicio2():
+    """Esta funcion crea un grafico de torta del porcentaje de partidas que 
+    superan la media de puntuacion"""
     # Calculamos el porcentaje del puntaje
     promedio = df_ranking['puntaje'].mean()
 
@@ -83,6 +94,8 @@ def ejercicio2():
 # Inciso 3
 
 def ejercicio3():
+    """Esta funcion crea un grafico de barras de la cantidad de partidas
+    de cada dia de la semana"""
     df_reduced_barra = pd.DataFrame({'fecha':[],
                                  'Dia de la semana':[]}) #Creo df con las columnas fecha y dia de semana
 
@@ -103,6 +116,10 @@ def ejercicio3():
 # Inciso 4
 
 def ejercicio4():
+    """Esta funcion pide al usuario dos fechas e imprime en pantalla
+    el promedio mensual de preguntas acertadas entre las fechas seleccionadas 
+    por el usuario"""
+
     # Pedimos al usuario que ingrese el rango de fechas que desea
     fechamin = st.date_input('fecha inferior',
                              min_value=datetime(1900,1,1), max_value=datetime.today())
@@ -123,6 +140,10 @@ def ejercicio4():
 # Inciso 5
 
 def ejercicio5():
+    """Esta funcion devuelve un dataframe con el top 10 de usuarios
+    con mayor cantidad de puntos acumulados entre 2 fechas ingresadas
+    por el usuario"""
+
     # Pedimos al usuario que ingrese el rango de fechas que desea
     fechamin = st.date_input('fecha inferior ',
                              min_value=datetime(1900,1,1), max_value=datetime.today())
@@ -140,6 +161,10 @@ def ejercicio5():
 # Inciso 6
 
 def ejercicio6():
+    """Esta funcion retorna un datraframe en el cual estan ordenados
+    por dificultad las tematicas, teniendo en cuanta la cantidad de
+    respuestas incorrectas"""
+    
     # Calculamos la cantidad de incorrectas
     def calcular(valor):
         incorrectas = 5 - valor

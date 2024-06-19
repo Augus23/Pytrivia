@@ -23,9 +23,11 @@ def crear_burbuja(df_lakes, df_airports):
         df_lakes_bubble = df_lakes.groupby('Ubicación')['Nombre'].nunique().reset_index(name = 'Lagos')
 
         # px.scatter es para crear el grafico de burbujas
+        
         bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
                         size = 'Lagos',
-                        hover_name="Ubicación")
+                        hover_name="Ubicación"
+                        )
 
         # personalizacion del grafico
         bubble_charts.update_layout(
