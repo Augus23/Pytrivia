@@ -1,0 +1,94 @@
+import pandas as pd
+import paths
+import streamlit as st
+from datetime import datetime
+import plotly.graph_objects as go
+import plotly.express as px
+import matplotlib.pyplot as plt
+from modulos import partidas_info
+
+config = {
+        'displayModeBar': False
+        }
+
+# Inciso 1
+
+st.subheader('Cantidad usuarios por genero que jugaron pytrivia:')
+
+grafico_torta = partidas_info.ejercicio1()
+
+st.plotly_chart(grafico_torta, config=config)
+
+# Inciso 2
+
+st.subheader('Porcentaje que superan el promedio:')
+
+grafico_torta = partidas_info.ejercicio2()
+
+st.plotly_chart(grafico_torta, config=config)
+
+# Inciso 3
+
+st.subheader('Partidas por dia de la semana:')
+
+fig = partidas_info.ejercicio3()
+# Mostrar el gráfico en Streamlit
+st.plotly_chart(fig)
+
+# Inciso 4
+
+st.subheader('Ingrese las fechas de las cuales quiere saber el promedio mensual')
+
+prom_mensual = partidas_info.ejercicio4()
+
+st.subheader(f'El promedio mensual es {prom_mensual}')
+
+#Inciso 5
+
+st.subheader('Top 10 usuarios')
+
+df_usuarios = partidas_info.ejercicio5()
+
+st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
+
+# Inciso 6
+
+st.subheader('Tematicas ordenadas por dificultad')
+
+df_reducido = partidas_info.ejercicio6()
+
+# Ordenamos de forma descendente
+st.dataframe(df_reducido.sort_values(ascending= False))
+
+# Inciso 7
+
+st.subheader("Comparar 2 usuarios del sistema")
+
+partidas_info.ejercicio7()
+
+# Inciso 8
+
+mostrar = partidas_info.ejercicio8()
+
+st.subheader('Mejor tematica por genero')
+
+st.dataframe(mostrar)
+        
+# Inciso 9
+
+st.subheader("En la siguiente tabla se ve la cantidad de jugadores que eligio cada dificultad")
+
+st.subheader("Y a su vez, el promedio de puntaje por dificultad")
+
+df_nuevo = partidas_info.ejercicio9()
+
+st.dataframe(df_nuevo) # Imprimo mi dataframe
+
+#Inciso 10
+st.subheader('🔥 Usuarios en racha 🔥')
+
+df_final = partidas_info.ejercicio10()
+
+st.dataframe(df_final)
+
+
