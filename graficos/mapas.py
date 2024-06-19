@@ -45,7 +45,6 @@ def crear_mapas(df_lakes, df_airports):
     st.subheader("Seleccione una elevacion de aeropuerto para mostrar en el mapa")
 
     # Se crea el mapa
-
     m = folium.Map(
         location=(-35.457606, -65.346856),
         control_scale=True,
@@ -54,11 +53,9 @@ def crear_mapas(df_lakes, df_airports):
     )
 
     # mapa de aeropuertos
-
     coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name' , 'name']]
 
     # Para que el usuario seleccione una opción
-
     opcion_bajo = st.checkbox("Bajo")
     opcion_medio = st.checkbox("Medio")
     opcion_alto = st.checkbox("Alto")
@@ -85,19 +82,16 @@ def crear_mapas(df_lakes, df_airports):
     info_lakes = []
 
     # Iteramos sobre cada fila del dataframe para dividir la columna coordenadas    
-
     for index,row in df_lakes.iterrows():
         nombre = row['Nombre']
         latitud, longitud = row['Coordenadas'].split('||')
         tamaño = row['Sup tamaño']
 
     # Me aseguro que haya un valor en tamaño
-
         if tamaño:
             info_lakes.append([nombre,float(latitud),float(longitud),tamaño]) 
 
     # Para que el usuario seleccione una opción
-
     opcion_chico = st.checkbox("Chico")
     opcion_medio = st.checkbox("Medio ")
     opcion_grande = st.checkbox("Grande")
@@ -114,7 +108,6 @@ def crear_mapas(df_lakes, df_airports):
         opcion.append('grande')
 
     # Se crea el mapa
-
     mapa = folium.Map(
         location=(-35.457606, -65.346857),
         control_scale=True,
@@ -122,6 +115,7 @@ def crear_mapas(df_lakes, df_airports):
         name = 'Mapa de lagos'
     )
 
+    # Se utiliza la función en cada lago 
     for lake in info_lakes:
         add_marker2(lake,opcion)
 

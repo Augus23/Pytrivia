@@ -123,6 +123,7 @@ st.dataframe(df_final)
 # Inciso 2
 df_ranking = pd.read_csv(paths.rank_route)
 
+
 promedio = df_ranking['puntaje'].mean()
 
 mayores = 0
