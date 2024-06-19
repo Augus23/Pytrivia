@@ -251,24 +251,43 @@ if usuario1 != None:
 tematicas = {'tem': ['Aeropuertos','Lagos','Censo','Conectividad a Internet']}
 
 def filtrar_tem(df , tematica):
+    
+    """Esta funcion lo que hace es recibir el dataframe de ranking y
+      una de las tematicas y devolver un diccionario el cual se tiene
+      por tematica las respuestas acertadas por cada genero"""
+    
     df_filtrado = df[df['tem'] == tematica]
+    maximos_por_grupo = None
     if df_filtrado is not None:
         maximos_por_grupo = df_filtrado.groupby('gen').sum()
         maximos_por_grupo = maximos_por_grupo.sort_values(by='cant' , ascending = False)
-        return dict(maximos_por_grupo)
-    return None
+        maximos_por_grupo = dict(maximos_por_grupo)
+    return maximos_por_grupo
 
-personas = {}
+generos = {}
 mostrar = {}
+
+# para cada tematica agrupa la suma de respuestas 
+# acertadas para cada genero
+
 for tem in tematicas['tem']: 
-    personas[tem] = filtrar_tem(df_ranking , tem)
-    mostrar[tem] = personas[tem]['cant']
+    generos[tem] = filtrar_tem(df_ranking , tem)
+    mostrar[tem] = generos[tem]['cant']
+   
+    # guarda en la columna tematica la cantidad de respuestas acertadas
+    # por cada genero 
+
 
 mostrar = pd.DataFrame(mostrar)
 
+# cambia el nombre de la columna
 nuevas_columnas = {'gen': 'Genero'}
 mostrar = mostrar.rename(columns= nuevas_columnas)
+
+# devuelve la tematica con mas aciertos para cada genero
 mostrar = mostrar.idxmax(axis=1)
+
+#cambia el nombre de la columna
 mostrar.name = 'Tematicas'
 
 
