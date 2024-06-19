@@ -90,3 +90,4 @@ st.subheader('🔥 Usuarios en racha 🔥')
 df_final = partidas_info.ejercicio10()
 
 st.dataframe(df_final)
+

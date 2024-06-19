@@ -235,6 +235,10 @@ def ejercicio8():
 # Inciso 9
 
 def ejercicio9():
+    """Agrupa por dificultad en el ranking de jugadores, luego crea un
+    dataframe con: la cantidad de respuestas para cada dificultad
+    y por ultimo saca un promedio de puntajes por dificultad. Y 
+    retorna dicho dataframe"""
     groupo = df_ranking.groupby('dif') # Agrupo por dificultad
     df_nuevo = groupo.agg(
         cantidad=('cant', 'size'), #Contavilizo la cantidad por cada dificultad
@@ -245,6 +249,10 @@ def ejercicio9():
 
 # Inciso 10
 def ejercicio10():
+    """Reduzco el dataframe, le aplico la funcion cumple dias a 
+    cada fila, y me quedo en un dataframe mas chico, aquellos que
+    cumplen la condicion. Luego renombro las columnas y me quedo
+    con cada usuario en racha"""
     
     def cumple_dias(fila,fecha_actual):
         """Este modulo recibe 2 fechas en formato datetime, lo que hace
