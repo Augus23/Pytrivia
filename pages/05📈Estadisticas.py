@@ -1,94 +1,99 @@
 import pandas as pd
 import paths
 import streamlit as st
-from datetime import datetime
-import plotly.graph_objects as go
-import plotly.express as px
-import matplotlib.pyplot as plt
 from modulos import partidas_info
 
 config = {
         'displayModeBar': False
         }
 
-# Inciso 1
 
-st.subheader('Cantidad usuarios por genero que jugaron pytrivia:')
+try:
+    df_ranking = pd.read_csv(paths.rank_route)
+except FileNotFoundError:
+    st.subheader('No se cuenta con la informacion requerida')
+else:
+    # Inciso 1
 
-grafico_torta = partidas_info.ejercicio1()
+    st.subheader('Cantidad usuarios por genero que jugaron pytrivia:')
 
-st.plotly_chart(grafico_torta, config=config)
+    grafico_torta = partidas_info.ejercicio1(df_ranking)
 
-# Inciso 2
+    st.plotly_chart(grafico_torta, config=config)
 
-st.subheader('Porcentaje de partidas que tienen una puntuación superior a la media:')
+    # Inciso 2
 
-grafico_torta = partidas_info.ejercicio2()
+    st.subheader('Porcentaje de partidas que tienen una puntuación superior a la media:')
 
-st.plotly_chart(grafico_torta, config=config)
+    grafico_torta = partidas_info.ejercicio2(df_ranking)
 
-# Inciso 3
+    st.plotly_chart(grafico_torta, config=config)
 
-st.subheader('Partidas por día de la semana:')
+    # Inciso 3
 
-fig = partidas_info.ejercicio3()
-# Mostrar el gráfico en Streamlit
-st.plotly_chart(fig)
+    st.subheader('Partidas por día de la semana:')
 
-# Inciso 4
+    fig = partidas_info.ejercicio3(df_ranking)
+    # Mostrar el gráfico en Streamlit
+    st.plotly_chart(fig)
 
-st.subheader('Ingrese las fechas de las cuales quiere saber el promedio mensual')
+    # Inciso 4
 
-prom_mensual = partidas_info.ejercicio4()
+    st.subheader('Ingrese las fechas de las cuales quiere saber el promedio mensual')
 
-st.subheader(f'El promedio mensual es {prom_mensual}')
+    prom_mensual = partidas_info.ejercicio4(df_ranking)
 
-#Inciso 5
+    st.subheader(f'El promedio mensual es {prom_mensual}')
 
-st.subheader('Top 10 usuarios')
+    #Inciso 5
 
-df_usuarios = partidas_info.ejercicio5()
+    st.subheader('Top 10 usuarios')
 
-st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
+    df_usuarios = partidas_info.ejercicio5(df_ranking)
 
-# Inciso 6
+    st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
 
-st.subheader('Temáticas ordenadas por dificultad')
+    # Inciso 6
 
-df_reducido = partidas_info.ejercicio6()
+    st.subheader('Temáticas ordenadas por dificultad')
 
-# Ordenamos de forma descendente
-st.dataframe(df_reducido.sort_values(ascending= False))
+    df_reducido = partidas_info.ejercicio6(df_ranking)
 
-# Inciso 7
+    # Ordenamos de forma descendente
+    st.dataframe(df_reducido.sort_values(ascending= False))
 
-st.subheader("Comparar 2 usuarios del sistema")
+    # Inciso 7
 
-partidas_info.ejercicio7()
+    st.subheader("Comparar 2 usuarios del sistema")
 
-# Inciso 8
+    partidas_info.ejercicio7(df_ranking)
 
-mostrar = partidas_info.ejercicio8()
+    # Inciso 8
 
-st.subheader('Mejor temática por genero')
+    mostrar = partidas_info.ejercicio8(df_ranking)
 
-st.dataframe(mostrar)
-        
-# Inciso 9
+    st.subheader('Mejor temática por genero')
 
-st.subheader("En la siguiente tabla se ve la cantidad de jugadores que eligió cada dificultad")
+    st.dataframe(mostrar)
+                
+    # Inciso 9
 
-st.subheader("Y a su vez, el promedio de puntaje por dificultad")
+    st.subheader("En la siguiente tabla se ve la cantidad de jugadores que eligió cada dificultad")
 
-df_nuevo = partidas_info.ejercicio9()
+    st.subheader("Y a su vez, el promedio de puntaje por dificultad")
 
-st.dataframe(df_nuevo) # Imprimo mi dataframe
+    df_nuevo = partidas_info.ejercicio9(df_ranking)
 
-#Inciso 10
-st.subheader('🔥 Usuarios en racha 🔥')
+    st.dataframe(df_nuevo) # Imprimo mi dataframe
 
-df_final = partidas_info.ejercicio10()
+    #Inciso 10
+    
+    st.subheader('🔥 Usuarios en racha 🔥')
 
-st.dataframe(df_final)
+    df_final = partidas_info.ejercicio10(df_ranking)
+
+    st.dataframe(df_final)
+
+
 
 

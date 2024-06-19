@@ -36,23 +36,38 @@ if "game_state" not in st.session_state:
     }
 
 if st.session_state.game_state["state"] == "NO_CREADO":
-    
-    data = pd.read_json(paths.file_route)
-
-    usuarios = data['Mail'].tolist()
-
+    usuarios = []
+    try:
+        data = pd.read_json(paths.file_route)
+        usuarios = data['Mail'].tolist()
+    except FileNotFoundError:
+        usuarios.append('No hay usuarios en el sistema')
     st.header("Bienvenido al juego de Pytrivia") 
-
-    usuario = st.selectbox("Usuario",usuarios,index=None,placeholder="Seleccione usuario")
-    if usuario != None:
+    usuario = st.selectbox("Usuario",usuarios,
+                            index=None,placeholder="Seleccione usuario")
+    if usuario != None and usuario != 'No hay usuarios en el sistema':
         genero = data.loc[data['Mail'] == usuario, 'genero'].values
-        opcion = st.selectbox("Temática",["Lagos","Censo","Conectividad a internet","Aeropuertos","Ciudades"],index=None,placeholder="Seleccione tematica")
+        opcion = st.selectbox("Temática",
+                                ["Lagos",
+                                "Censo",
+                                "Conectividad a internet",
+                                "Aeropuertos",
+                                "Ciudades"]
+                                ,index=None,placeholder="Seleccione tematica")
         if opcion != None:
-            preguntas_juego = st.selectbox("Difucultad",["Facil","Medio","Dificil"],index=None,placeholder="Seleccione dificultad")   
+            preguntas_juego = st.selectbox("Difucultad",
+                                            ["Facil","Medio","Dificil"],
+                                            index=None,
+                                            placeholder="Seleccione dificultad")   
             if preguntas_juego != None:
                 jugar = st.button("Jugar")
                 if jugar:
-                    jugador = p.Persona(opcion,usuario,datetime.now(),preguntas_juego,0,0,genero[0])
+                    jugador = p.Persona(opcion,usuario,
+                                        datetime.now(),
+                                        preguntas_juego,
+                                        0,
+                                        0,
+                                        genero[0])
                     st.session_state.game_state["state"] = "NUEVO"
                     st.session_state.game_state["user"] = jugador
                     st.experimental_rerun()

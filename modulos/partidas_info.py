@@ -4,11 +4,8 @@ import streamlit as st
 from datetime import datetime
 import plotly.graph_objects as go
 import plotly.express as px
-import matplotlib.pyplot as plt
 
-df_ranking = pd.read_csv(paths.rank_route) 
-
-def ejercicio1():
+def ejercicio1(df_ranking):
     """Esta funcion crea un grafico de torta de la cantidad 
     de jugadores por genero"""
 
@@ -43,7 +40,7 @@ def ejercicio1():
 
     return grafico_torta
 
-def ejercicio2():
+def ejercicio2(df_ranking):
     """Esta funcion crea un grafico de torta del porcentaje de partidas que 
     superan la media de puntuacion"""
     # Calculamos el porcentaje del puntaje
@@ -88,7 +85,7 @@ def ejercicio2():
 
     return grafico_torta
 
-def ejercicio3():
+def ejercicio3(df_ranking):
     """Esta funcion crea un grafico de barras de la cantidad de partidas
     de cada dia de la semana"""
     df_reduced_barra = pd.DataFrame({'fecha':[],
@@ -108,7 +105,7 @@ def ejercicio3():
     
     return fig
 
-def ejercicio4():
+def ejercicio4(df_ranking):
     """Esta funcion pide al usuario dos fechas e imprime en pantalla
     el promedio mensual de preguntas acertadas entre las fechas seleccionadas 
     por el usuario"""
@@ -130,7 +127,7 @@ def ejercicio4():
 
     return prom_mensual
 
-def ejercicio5():
+def ejercicio5(df_ranking):
     """Esta funcion devuelve un dataframe con el top 10 de usuarios
     con mayor cantidad de puntos acumulados entre 2 fechas ingresadas
     por el usuario"""
@@ -149,7 +146,7 @@ def ejercicio5():
 
     return df_usuarios
 
-def ejercicio6():
+def ejercicio6(df_ranking):
     """Esta funcion retorna un datraframe en el cual estan ordenados
     por dificultad las tematicas, teniendo en cuanta la cantidad de
     respuestas incorrectas"""
@@ -169,7 +166,7 @@ def ejercicio6():
 
     return df_reducido
 
-def ejercicio7():
+def ejercicio7(df_ranking):
     """Se queda con los mails del ranking, deja que el usuario los 
     seleccione. Y muestra en un grafico la evolucion de sus puntajes
     a lo largo de sus partidas para compararlos"""
@@ -200,7 +197,7 @@ def ejercicio7():
             st.subheader("Puntajes de usuarios")
             st.line_chart(df,color=["#Ffff00", "#0000FF"])
 
-def ejercicio8():
+def ejercicio8(df_ranking):
     """Llamo a la funcion filtrar_tem, que me filtra para cada
     temática, las respuestas de cada gen, y luego me quedo con
     el max de resp correctas de cada genero. Para crear un dataframe 
@@ -248,7 +245,7 @@ def ejercicio8():
 
     return mostrar
 
-def ejercicio9():
+def ejercicio9(df_ranking):
     """Agrupa por dificultad en el ranking de jugadores, luego crea un
     dataframe con: la cantidad de respuestas para cada dificultad
     y por ultimo saca un promedio de puntajes por dificultad. Y 
@@ -261,7 +258,7 @@ def ejercicio9():
 
     return df_nuevo
 
-def ejercicio10():
+def ejercicio10(df_ranking):
     """Reduzco el dataframe, le aplico la funcion cumple dias a 
     cada fila, y me quedo en un dataframe mas chico, aquellos que
     cumplen la condicion. Luego renombro las columnas y me quedo
