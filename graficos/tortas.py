@@ -2,7 +2,8 @@ import streamlit as st
 import plotly.graph_objects as go
 
 def crear_torta(df_lakes, df_airports):
-    """Esta funcion crea todos los graficos de torta de la seccion de datos, a partir de los dataframes de lagos y aeropuertos que recibe como parametro"""
+    """Esta funcion crea todos los graficos de torta de la seccion de datos, a partir de
+      los dataframes de lagos y aeropuertos que recibe como parametro"""
 
     # El usuario elija la tematica del grafico
     opcion = st.selectbox("",["Lagos" , "Aeropuertos"])
