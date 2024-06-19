@@ -8,7 +8,6 @@ import matplotlib.pyplot as plt
 
 df_ranking = pd.read_csv(paths.rank_route) 
 
-# Inciso 1
 def ejercicio1():
     """Esta funcion crea un grafico de torta de la cantidad 
     de jugadores por genero"""
@@ -43,8 +42,6 @@ def ejercicio1():
             textposition='inside')
 
     return grafico_torta
-
-# Inciso 2
 
 def ejercicio2():
     """Esta funcion crea un grafico de torta del porcentaje de partidas que 
@@ -91,8 +88,6 @@ def ejercicio2():
 
     return grafico_torta
 
-# Inciso 3
-
 def ejercicio3():
     """Esta funcion crea un grafico de barras de la cantidad de partidas
     de cada dia de la semana"""
@@ -112,8 +107,6 @@ def ejercicio3():
                  title='')
     
     return fig
-
-# Inciso 4
 
 def ejercicio4():
     """Esta funcion pide al usuario dos fechas e imprime en pantalla
@@ -137,8 +130,6 @@ def ejercicio4():
 
     return prom_mensual
 
-# Inciso 5
-
 def ejercicio5():
     """Esta funcion devuelve un dataframe con el top 10 de usuarios
     con mayor cantidad de puntos acumulados entre 2 fechas ingresadas
@@ -158,13 +149,11 @@ def ejercicio5():
 
     return df_usuarios
 
-# Inciso 6
-
 def ejercicio6():
     """Esta funcion retorna un datraframe en el cual estan ordenados
     por dificultad las tematicas, teniendo en cuanta la cantidad de
     respuestas incorrectas"""
-    
+
     # Calculamos la cantidad de incorrectas
     def calcular(valor):
         incorrectas = 5 - valor
@@ -179,8 +168,6 @@ def ejercicio6():
     df_reducido = df_tematicas.groupby('tem')['Incorrectas'].sum()
 
     return df_reducido
-
-# Inciso 7
 
 def ejercicio7():
     """Se queda con los mails del ranking, deja que el usuario los 
@@ -212,8 +199,6 @@ def ejercicio7():
             df.set_index('Partidas', inplace=True)
             st.subheader("Puntajes de usuarios")
             st.line_chart(df,color=["#Ffff00", "#0000FF"])
-
-# Inciso 8
 
 def ejercicio8():
     """Llamo a la funcion filtrar_tem, que me filtra para cada
@@ -249,7 +234,6 @@ def ejercicio8():
         # guarda en la columna tematica la cantidad de respuestas acertadas
         # por cada genero 
 
-
     mostrar = pd.DataFrame(mostrar)
 
     # cambia el nombre de la columna
@@ -264,8 +248,6 @@ def ejercicio8():
 
     return mostrar
 
-# Inciso 9
-
 def ejercicio9():
     """Agrupa por dificultad en el ranking de jugadores, luego crea un
     dataframe con: la cantidad de respuestas para cada dificultad
@@ -279,7 +261,6 @@ def ejercicio9():
 
     return df_nuevo
 
-# Inciso 10
 def ejercicio10():
     """Reduzco el dataframe, le aplico la funcion cumple dias a 
     cada fila, y me quedo en un dataframe mas chico, aquellos que
