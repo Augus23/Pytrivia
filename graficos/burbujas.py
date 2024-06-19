@@ -6,17 +6,17 @@ def crear_burbuja(df_lakes, df_airports):
     """Esta funcion crea a partir de los dataframes de lagos y aeropuertos
     el grafico de burbujas del apartado de datos"""
     
-    st.subheader("Grafico de burbujas")
+    st.subheader('Grafico de burbujas')
 
 
     # El usuario elije la tematica del grafico
-    opcion_burbujas = st.selectbox("Seleccione la tematica del grafico" , ["Lagos por provincia" , "Aeropuertos por provincia"])
+    opcion_burbujas = st.selectbox('Seleccione la tematica del grafico' , ['Lagos por provincia' , 'Aeropuertos por provincia'])
 
     config = {
         'displayModeBar': False  # Ocultar la barra de herramientas
         }
 
-    if opcion_burbujas == "Lagos por provincia":
+    if opcion_burbujas == 'Lagos por provincia':
 
         # Agrupo por provincia la cantidad de lagos que tienen
         # reset_index(name = 'Lagos') crea un indice con el nombre de columna 'Lagos'
@@ -24,23 +24,23 @@ def crear_burbuja(df_lakes, df_airports):
 
         # px.scatter es para crear el grafico de burbujas
         
-        bubble_charts = px.scatter(df_lakes_bubble,x="Ubicación", y="Lagos",
+        bubble_charts = px.scatter(df_lakes_bubble,x='Ubicación', y='Lagos',
                         size = 'Lagos',
-                        hover_name="Ubicación"
+                        hover_name='Ubicación'
                         )
 
         # personalizacion del grafico
         bubble_charts.update_layout(
-            title= "Grafico de Burbujas Interactivo",
+            title= 'Grafico de Burbujas Interactivo',
             xaxis_title='Provincia',
             yaxis_title='Cantidad de lagos',
             xaxis_tickangle=75,
             plot_bgcolor='rgba(0,0,0,0)',
             paper_bgcolor='rgba(0,0,0,0)',
             font=dict(
-                family="Arial",
+                family='Arial',
                 size=12,
-                color="Black"
+                color='Black'
             ))
 
         # se manda a imprimir en la pantalla
@@ -52,22 +52,22 @@ def crear_burbuja(df_lakes, df_airports):
         df_airports = df_airports.groupby('prov_name')['id'].nunique().reset_index(name = 'Airports')
 
         # con px.scatter se crea el grafico de burbujas
-        df_airports_bubbles = px.scatter(df_airports,x="prov_name", y="Airports",
+        df_airports_bubbles = px.scatter(df_airports,x='prov_name', y='Airports',
                         size = 'Airports',
-                        hover_name="prov_name")
+                        hover_name='prov_name')
 
         # personalizacion del grafico
         df_airports_bubbles.update_layout(
-            title= "Grafico de Burbujas Interactivo",
+            title= 'Grafico de Burbujas Interactivo',
             xaxis_title='Provincia',
             yaxis_title='Cantidad de Aeropuertos',
             xaxis_tickangle=75,
             plot_bgcolor='rgba(0,0,0,0)',
             paper_bgcolor='rgba(0,0,0,0)',
             font=dict(
-                family="Arial",
+                family='Arial',
                 size=12,
-                color="Black"
+                color='Black'
         ))
 
         # se imprime en pantalla

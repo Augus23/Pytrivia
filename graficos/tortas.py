@@ -6,10 +6,10 @@ def crear_torta(df_lakes, df_airports):
       los dataframes de lagos y aeropuertos que recibe como parametro"""
 
     # El usuario elija la tematica del grafico
-    opcion = st.selectbox("",["Lagos" , "Aeropuertos"])
+    opcion = st.selectbox('',['Lagos' , 'Aeropuertos'])
 
-    if opcion == "Lagos":
-        st.subheader("Lagos por provincia")
+    if opcion == 'Lagos':
+        st.subheader('Lagos por provincia')
 
         # agrupo por provincia la cantidad de lagos que tiene
         df_lakes_pie = df_lakes.groupby('Ubicación')['Nombre'].nunique()
@@ -25,7 +25,7 @@ def crear_torta(df_lakes, df_airports):
 
         # personalizacion de la figura
         grafico_torta.update_layout(
-            title="Grafico de torta dataset de lagos",
+            title='Grafico de torta dataset de lagos',
             title_font=dict(size=20),
             title_x=0.5,  # Centrar el título horizontalmente
             width=700,
@@ -52,7 +52,7 @@ def crear_torta(df_lakes, df_airports):
         # Agrupo por provincia la cantidad de aeropuertos con los que cuenta
         df_airports_pie = df_airports.groupby('prov_name')['name'].nunique()
 
-        st.subheader("Aeropuertos por provincia")
+        st.subheader('Aeropuertos por provincia')
 
         # Las etiquetas del grafico van a ser las provincias 
         labels = df_airports_pie.index
@@ -66,7 +66,7 @@ def crear_torta(df_lakes, df_airports):
 
         # personalizacion de la figura
         grafico_torta.update_layout(
-            title="Grafico de torta dataset de Aeropuertos",
+            title='Grafico de torta dataset de Aeropuertos',
             title_font=dict(size=20),
             title_x=0.5,  # Centrar el título horizontalmente
             width=700,

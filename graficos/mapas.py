@@ -42,7 +42,7 @@ def crear_mapas(df_lakes, df_airports):
             icon=folium.Icon(color=color)
             ).add_to(mapa)
 
-    st.subheader("Seleccione una elevacion de aeropuerto para mostrar en el mapa")
+    st.subheader('Seleccione una elevacion de aeropuerto para mostrar en el mapa')
 
     # Se crea el mapa
     m = folium.Map(
@@ -56,9 +56,9 @@ def crear_mapas(df_lakes, df_airports):
     coordenadas = df_airports[['latitude_deg' , 'longitude_deg', 'elevation_name' , 'name']]
 
     # Para que el usuario seleccione una opción
-    opcion_bajo = st.checkbox("Bajo")
-    opcion_medio = st.checkbox("Medio")
-    opcion_alto = st.checkbox("Alto")
+    opcion_bajo = st.checkbox('Bajo')
+    opcion_medio = st.checkbox('Medio')
+    opcion_alto = st.checkbox('Alto')
 
 
     # Las opciones seleccionadas por el usuario
@@ -77,7 +77,7 @@ def crear_mapas(df_lakes, df_airports):
 
     # mapa de lagos
 
-    st.subheader("Seleccione un tamaño de lago para mostrar en el mapa")
+    st.subheader('Seleccione un tamaño de lago para mostrar en el mapa')
 
     info_lakes = []
 
@@ -92,9 +92,9 @@ def crear_mapas(df_lakes, df_airports):
             info_lakes.append([nombre,float(latitud),float(longitud),tamaño]) 
 
     # Para que el usuario seleccione una opción
-    opcion_chico = st.checkbox("Chico")
-    opcion_medio = st.checkbox("Medio ")
-    opcion_grande = st.checkbox("Grande")
+    opcion_chico = st.checkbox('Chico')
+    opcion_medio = st.checkbox('Medio ')
+    opcion_grande = st.checkbox('Grande')
 
 
     # Las opciones seleccionadas por el usuario
