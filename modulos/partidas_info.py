@@ -114,7 +114,7 @@ def ejercicio4():
     por el usuario"""
 
     # Pedimos al usuario que ingrese el rango de fechas que desea
-    fechamin = st.date_input('fecha inferior',
+    fechamin = st.date_input('fecha inferior', value=datetime(2024,1,1),
                              min_value=datetime(1900,1,1), max_value=datetime.today())
     fechamax = st.date_input('fecha superior',
                              min_value=datetime(1900,1,1), max_value=datetime.today())
@@ -136,7 +136,7 @@ def ejercicio5():
     por el usuario"""
 
     # Pedimos al usuario que ingrese el rango de fechas que desea
-    fechamin = st.date_input('fecha inferior ',
+    fechamin = st.date_input('fecha inferior ', value=datetime(2024,1,1),
                              min_value=datetime(1900,1,1), max_value=datetime.today())
     fechamax = st.date_input('fecha superior ',
                              min_value=datetime(1900,1,1), max_value=datetime.today())
@@ -255,7 +255,7 @@ def ejercicio9():
     retorna dicho dataframe"""
     groupo = df_ranking.groupby('dif') # Agrupo por dificultad
     df_nuevo = groupo.agg(
-        cantidad=('cant', 'size'), #Contavilizo la cantidad por cada dificultad
+        cantidad=('cant', 'size'), # Contavilizo la cantidad por cada dificultad
         promedio=('puntaje', 'mean') # Calculo promedio por dificultad
     )
 

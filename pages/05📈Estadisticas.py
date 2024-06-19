@@ -21,7 +21,7 @@ st.plotly_chart(grafico_torta, config=config)
 
 # Inciso 2
 
-st.subheader('Porcentaje que superan el promedio:')
+st.subheader('Porcentaje de partidas que tienen una puntuación superior a la media:')
 
 grafico_torta = partidas_info.ejercicio2()
 
@@ -29,7 +29,7 @@ st.plotly_chart(grafico_torta, config=config)
 
 # Inciso 3
 
-st.subheader('Partidas por dia de la semana:')
+st.subheader('Partidas por día de la semana:')
 
 fig = partidas_info.ejercicio3()
 # Mostrar el gráfico en Streamlit
@@ -53,7 +53,7 @@ st.dataframe(df_usuarios.sort_values(ascending= False).head(10))
 
 # Inciso 6
 
-st.subheader('Tematicas ordenadas por dificultad')
+st.subheader('Temáticas ordenadas por dificultad')
 
 df_reducido = partidas_info.ejercicio6()
 
@@ -70,13 +70,13 @@ partidas_info.ejercicio7()
 
 mostrar = partidas_info.ejercicio8()
 
-st.subheader('Mejor tematica por genero')
+st.subheader('Mejor temática por genero')
 
 st.dataframe(mostrar)
         
 # Inciso 9
 
-st.subheader("En la siguiente tabla se ve la cantidad de jugadores que eligio cada dificultad")
+st.subheader("En la siguiente tabla se ve la cantidad de jugadores que eligió cada dificultad")
 
 st.subheader("Y a su vez, el promedio de puntaje por dificultad")
 
